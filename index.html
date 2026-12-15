@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docs Hub · 多项目文档与动画报告中心</title>
+  <style>
+    :root {
+      --background: #0b1120;
+      --card: #131c31;
+      --content: #1a2640;
+      --border: #2c3d5e;
+      --foreground: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-fg: #0b1120;
+      --success: #22c55e;
+      --warn: #f59e0b;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 26px 18px 56px;
+      background: radial-gradient(circle at 12% 8%, #162442 0%, var(--background) 56%);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    button, input { font: inherit; color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .row-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    h1 { margin: 0; font-size: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    h2 { margin: 0; font-size: 16px; }
+    .muted { color: var(--muted); font-size: 13px; margin: 0; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: #cbd5e1;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill.primary { border-color: rgba(56, 189, 248, 0.55); background: rgba(56, 189, 248, 0.12); color: #7dd3fc; }
+    .pill.green { border-color: rgba(34, 197, 94, 0.5); background: rgba(34, 197, 94, 0.12); color: #86efac; }
+    .pill.warn { border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.14); color: #fcd34d; }
+    .pill.purple { border-color: rgba(168, 85, 247, 0.55); background: rgba(168, 85, 247, 0.14); color: #d8b4fe; }
+
+    .stats-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .stat-chip {
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 108px;
+    }
+    .stat-chip .num { font-size: 18px; font-weight: 700; font-family: monospace; color: var(--primary); }
+
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+    .search-input {
+      width: 100%;
+      max-width: 380px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--content);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .filter-btn:hover { border-color: var(--primary); }
+    .filter-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--primary);
+      color: #bae6fd;
+      font-weight: 600;
+    }
+
+    .featured-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(19, 28, 49, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .project-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .project-head {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 760px) { .docs-grid { grid-template-columns: 1fr; } }
+
+    .doc-card {
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .doc-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .doc-title { font-size: 15px; font-weight: 700; margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 700;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="card">
+      <div class="row-between">
+        <div style="max-width:680px">
+          <h1>
+            <span id="site-title">Docs Hub · 多项目文档中心</span>
+            <span class="pill green">Public Docs Hub</span>
+          </h1>
+          <p id="site-subtitle" class="muted" style="margin-top:6px">正在加载项目清单...</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-chip">
+            <div class="muted" style="font-size:11px">接入项目</div>
+            <div id="stat-projects" class="num">-</div>
+          </div>
+          <div class="stat-chip">
+            <div class="muted" style="font-size:11px">收录文档</div>
+            <div id="stat-docs" class="num">-</div>
+          </div>
+          <div class="stat-chip">
+            <div class="muted" style="font-size:11px">最近更新</div>
+            <div id="stat-updated" class="num" style="font-size:14px; padding-top:4px">-</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="row-between">
+        <input id="search-input" class="search-input" type="search" placeholder="搜索项目名、文档标题、摘要或技术标签..." />
+        <div id="category-filters" class="row-gap"></div>
+      </div>
+      <div id="project-filters" class="row-gap"></div>
+    </section>
+
+    <section id="featured-wrap"></section>
+    <section id="projects-wrap" style="display:flex; flex-direction:column; gap:16px"></section>
+  </main>
+
+  <script>
+    (function () {
+      const CATEGORY_META = {
+        all: { label: '全部类型', pill: 'primary' },
+        animation: { label: '交互动画', pill: 'primary' },
+        architecture: { label: '架构流程图', pill: 'purple' },
+        guide: { label: '使用指南', pill: 'green' },
+        review: { label: 'Code Review', pill: 'warn' },
+        research: { label: '排查调研', pill: 'warn' },
+      };
+
+      const state = {
+        data: null,
+        projectId: 'all',
+        category: 'all',
+        query: '',
+      };
+
+      const el = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+
+      function docHref(doc) {
+        if (doc.format === 'html') return `./${doc.path}`;
+        return `./viewer.html?doc=${encodeURIComponent(doc.path)}`;
+      }
+
+      function renderFilters() {
+        const catHtml = Object.entries(CATEGORY_META)
+          .map(
+            ([key, meta]) =>
+              `<button class="filter-btn ${state.category === key ? 'active' : ''}" data-cat="${key}">${esc(meta.label)}</button>`,
+          )
+          .join('');
+        el('category-filters').innerHTML = catHtml;
+
+        const projects = state.data?.projects || [];
+        const projHtml = [
+          `<button class="filter-btn ${state.projectId === 'all' ? 'active' : ''}" data-proj="all">全部项目 (${projects.length})</button>`,
+          ...projects.map(
+            (p) =>
+              `<button class="filter-btn ${state.projectId === p.id ? 'active' : ''}" data-proj="${esc(p.id)}">${esc(p.name)} (${(p.docs || []).length})</button>`,
+          ),
+        ].join('');
+        el('project-filters').innerHTML = projHtml;
+      }
+
+      function matchesDoc(project, doc) {
+        if (state.category !== 'all' && doc.category !== state.category) return false;
+        const q = state.query.trim().toLowerCase();
+        if (!q) return true;
+        const hay = [
+          project.name,
+          project.id,
+          ...(project.tags || []),
+          doc.title,
+          doc.summary,
+          doc.path,
+        ]
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      }
+
+      function renderContent() {
+        const projects = state.data?.projects || [];
+        const featuredList = [];
+        for (const p of projects) {
+          for (const d of p.docs || []) {
+            if (d.featured) featuredList.push({ project: p, doc: d });
+          }
+        }
+
+        const showFeatured = state.projectId === 'all' && state.category === 'all' && !state.query.trim();
+        el('featured-wrap').innerHTML = showFeatured
+          ? featuredList
+              .map(
+                ({ project, doc }) => `
+              <div class="featured-card">
+                <div style="max-width:720px">
+                  <div class="doc-title">
+                    <span>🎬 ${esc(doc.title)}</span>
+                    <span class="pill primary">置顶推荐</span>
+                    <span class="pill">${esc(project.name)}</span>
+                  </div>
+                  <p class="muted">${esc(doc.summary)}</p>
+                </div>
+                <div class="row-gap">
+                  <a class="btn primary" href="${esc(docHref(doc))}">立即查看 →</a>
+                </div>
+              </div>`,
+              )
+              .join('')
+          : '';
+
+        const filteredProjects = projects
+          .filter((p) => state.projectId === 'all' || p.id === state.projectId)
+          .map((p) => ({ ...p, docs: (p.docs || []).filter((d) => matchesDoc(p, d)) }))
+          .filter((p) => p.docs.length > 0);
+
+        if (!filteredProjects.length) {
+          el('projects-wrap').innerHTML = '<div class="empty-state">没有匹配当前筛选条件的文档。</div>';
+          return;
+        }
+
+        el('projects-wrap').innerHTML = filteredProjects
+          .map((p) => {
+            const tagsHtml = (p.tags || []).map((t) => `<span class="pill">${esc(t)}</span>`).join('');
+            const docsHtml = p.docs
+              .map((d) => {
+                const meta = CATEGORY_META[d.category] || { label: d.category, pill: 'primary' };
+                const primaryBtnText = d.format === 'html' ? '打开交互页面 →' : '在线阅读 →';
+                const rawBtn =
+                  d.format === 'markdown'
+                    ? `<a class="btn" href="./${esc(d.path)}">查看原文</a>`
+                    : '';
+                return `
+                  <article class="doc-card">
+                    <div>
+                      <div class="doc-title">
+                        <span>${esc(d.title)}</span>
+                        <span class="pill ${meta.pill}">${esc(meta.label)}</span>
+                      </div>
+                      <p class="muted">${esc(d.summary)}</p>
+                      <div class="mono" style="margin-top:8px">${esc(d.path)} · ${esc(d.date || '')}</div>
+                    </div>
+                    <div class="row-gap">
+                      <a class="btn primary" href="${esc(docHref(d))}">${primaryBtnText}</a>
+                      ${rawBtn}
+                    </div>
+                  </article>`;
+              })
+              .join('');
+
+            return `
+              <section class="project-block">
+                <div class="project-head">
+                  <div class="row-between">
+                    <h2>${esc(p.name)} <span class="mono">(${esc(p.id)})</span></h2>
+                    <div class="row-gap">${tagsHtml}</div>
+                  </div>
+                  <p class="muted">${esc(p.description)}</p>
+                </div>
+                <div class="docs-grid">${docsHtml}</div>
+              </section>`;
+          })
+          .join('');
+      }
+
+      el('category-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        state.category = btn.dataset.cat;
+        renderFilters();
+        renderContent();
+      });
+
+      el('project-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-proj]');
+        if (!btn) return;
+        state.projectId = btn.dataset.proj;
+        renderFilters();
+        renderContent();
+      });
+
+      el('search-input').addEventListener('input', (e) => {
+        state.query = e.target.value || '';
+        renderContent();
+      });
+
+      fetch('./projects.json')
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((data) => {
+          state.data = data;
+          el('site-title').textContent = data.siteTitle || 'Docs Hub';
+          el('site-subtitle').textContent = data.siteSubtitle || '';
+          const projects = data.projects || [];
+          const totalDocs = projects.reduce((sum, p) => sum + (p.docs || []).length, 0);
+          el('stat-projects').textContent = String(projects.length);
+          el('stat-docs').textContent = String(totalDocs);
+          el('stat-updated').textContent = data.updatedAt || '-';
+          renderFilters();
+          renderContent();
+        })
+        .catch((err) => {
+          el('site-subtitle').textContent = `加载 projects.json 失败：${err}`;
+          el('projects-wrap').innerHTML = `<div class="empty-state">无法加载项目索引：${esc(String(err))}</div>`;
+        });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "siteTitle": "Docs Hub · 多项目文档与动画报告中心",
+  "siteSubtitle": "集中托管多个项目的交互动画报告、架构流程图、Code Review 与技术调研文档",
+  "updatedAt": "2026-12-15",
+  "projects": [
+    {
+      "id": "pokeafk-workbench",
+      "name": "PokeAFK 多账号工作台 & 浏览器插件",
+      "description": "面向 pokeafk.io 的 WXT + Vue 3 + 本地 Node Hub 多账号协同工具，包含自动打 NPC、任务追踪、挂机捕捉、CDP 真实输入驱动与多地区调度。",
+      "status": "active",
+      "tags": ["WXT", "Vue 3", "CDP Input", "State Machine", "Multi-Account"],
+      "docs": [
+        {
+          "id": "auto-npc-animated-report",
+          "title": "自动打 NPC 模式 · 交互动画报告",
+          "summary": "6 套可交互动画剧本（开局打开地图→NPCs→XP排序→采集建队→选中行→传送、12 步胜利闭环、战败重试 3 次跳过与补打、场景不可到达、道馆重赛与多地区切换、CDP 回退 DOM、风控熔断），含实时遥测与 6 候选点命中测试预览器。",
+          "category": "animation",
+          "format": "html",
+          "path": "projects/pokeafk-workbench/reports/auto-npc-animated-report.html",
+          "date": "2026-12-15",
+          "featured": true
+        },
+        {
+          "id": "operation-event-flowchart",
+          "title": "操作事件流程图（全量细致版）",
+          "summary": "涵盖跨端双向通信时序、tick() 主调度循环、CDP/DOM 输入派发管线、四大模式（assist / auto / quest / capture）细粒度流程图、道馆与多地区状态机及阈值速查表。",
+          "category": "architecture",
+          "format": "markdown",
+          "path": "projects/pokeafk-workbench/architecture/operation-event-flowchart.md",
+          "date": "2026-12-15",
+          "featured": false
+        },
+        {
+          "id": "map-auto-npc-guide",
+          "title": "地图自动打 NPC 使用文档",
+          "summary": "安装加载、游戏设置校验、四种模式操作说明、按地区设置今日目标、每日道馆重赛、任务追踪与挂机捕捉完整使用指南。",
+          "category": "guide",
+          "format": "markdown",
+          "path": "projects/pokeafk-workbench/guides/map-auto-npc-guide.md",
+          "date": "2026-12-14",
+          "featured": false
+        },
+        {
+          "id": "code-review-2026-12-14",
+          "title": "自动对战五阶段状态机 Code Review 报告",
+          "summary": "针对 queryVisible 节点遍历、verify 计时起点、调试日志配额保护、旧内核 :has() 兼容及重复结算等 10 项问题的定位与修复建议。",
+          "category": "review",
+          "format": "markdown",
+          "path": "projects/pokeafk-workbench/reports/code-review-2026-12-14.md",
+          "date": "2026-12-14",
+          "featured": false
+        },
+        {
+          "id": "tuning-login-investigation-2026-12-15",
+          "title": "扩展调优与登录失败排查调研报告",
+          "summary": "扩展自动化调优过程与目标站点登录状态异常排查分析调研记录。",
+          "category": "research",
+          "format": "markdown",
+          "path": "projects/pokeafk-workbench/reports/tuning-login-investigation-2026-12-15.md",
+          "date": "2026-12-15",
+          "featured": false
+        }
+      ]
+    }
+  ]
+}
