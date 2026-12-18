@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球利率周期全景深度研究报告（2026年12月版）</title>
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-card: #162033;
+      --bg-card-hover: #1d2a42;
+      --bg-subtle: #0f172a;
+      --border: #25344d;
+      --border-strong: #354b6e;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-blue: #60a5fa;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --accent-violet: #a78bfa;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-cyan: #0284c7;
+      --accent-blue: #2563eb;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --accent-violet: #7c3aed;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="light"] .topbar {
+      background: rgba(255, 255, 255, 0.92);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-cyan);
+      animation: pulseDot 2s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 8px var(--accent-cyan); }
+      50% { transform: scale(1.25); box-shadow: 0 0 18px var(--accent-cyan); }
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--bg-card-hover);
+      color: var(--accent-cyan);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .btn.primary:hover {
+      filter: brightness(1.1);
+      color: #ffffff;
+    }
+    .btn.active-pill {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+    .btn.hike-pill {
+      background: rgba(251, 113, 133, 0.16);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+    .btn.cut-pill {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      border-radius: 20px;
+      padding: 32px 28px;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.15), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(251, 113, 133, 0.12), transparent 50%),
+                  var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .badge.rose { background: rgba(251, 113, 133, 0.14); color: var(--accent-rose); border-color: rgba(251, 113, 133, 0.35); }
+    .badge.emerald { background: rgba(52, 211, 153, 0.14); color: var(--accent-emerald); border-color: rgba(52, 211, 153, 0.35); }
+    .badge.amber { background: rgba(251, 191, 36, 0.14); color: var(--accent-amber); border-color: rgba(251, 191, 36, 0.35); }
+    .badge.violet { background: rgba(167, 139, 250, 0.14); color: var(--accent-violet); border-color: rgba(167, 139, 250, 0.35); }
+
+    .hero h1 {
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+    .hero-sub {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 920px;
+      margin-bottom: 22px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 15px 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-cyan);
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .kpi-label span:last-child { white-space: nowrap; font-weight: 600; }
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .text-rose { color: var(--accent-rose); }
+    .text-emerald { color: var(--accent-emerald); }
+    .text-cyan { color: var(--accent-cyan); }
+    .text-amber { color: var(--accent-amber); }
+    .text-violet { color: var(--accent-violet); }
+
+    /* Sections */
+    .section {
+      margin-bottom: 36px;
+      scroll-margin-top: 76px;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .section-title-group h2 {
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-cyan);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Card & Layouts */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .grid-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(300px, 1.15fr) minmax(300px, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 860px) {
+      .grid-asymmetric { grid-template-columns: 1fr; }
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 11px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--bg-card-hover); }
+
+    /* Interactive Controls */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .slider-row {
+      margin-bottom: 14px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+    .slider-head strong {
+      color: var(--accent-cyan);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    /* Animated Bars */
+    .bar-row {
+      margin-bottom: 12px;
+    }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+    .bar-track {
+      height: 11px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* SVG & Canvas Containers */
+    .svg-stage {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .canvas-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Info Box */
+    .callout {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--accent-cyan);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .callout.rose { border-left-color: var(--accent-rose); }
+    .callout.emerald { border-left-color: var(--accent-emerald); }
+    .callout.amber { border-left-color: var(--accent-amber); }
+
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .detail-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+    .detail-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+    }
+
+    /* Clock Pulse Animation */
+    @keyframes sweepRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .clock-sweep {
+      transform-origin: 180px 180px;
+      animation: sweepRotate 14s linear infinite;
+    }
+    @keyframes ringPulse {
+      0% { r: 10; stroke-opacity: 0.9; }
+      100% { r: 24; stroke-opacity: 0; }
+    }
+    .node-pulse {
+      animation: ringPulse 2.2s ease-out infinite;
+    }
+
+    /* Metric Box */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .metric-mini {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+    .metric-mini .lbl { font-size: 11.5px; color: var(--text-muted); }
+    .metric-mini .val { font-size: 18px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    /* Sources */
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .source-group {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .source-group h4 {
+      font-size: 13.5px;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+    .source-group a {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      margin-bottom: 5px;
+      word-break: break-word;
+    }
+    .source-group a:hover {
+      color: var(--accent-cyan);
+      text-decoration: underline;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#overview" class="brand">
+        <span class="brand-dot"></span>
+        <span>全球利率周期全景深度研究 · 2026.12</span>
+      </a>
+      <nav class="nav-links" aria-label="报告导航">
+        <a href="#overview">全球现状</a>
+        <a href="#transmission">原因与传导</a>
+        <a href="#history">历史与点阵图</a>
+        <a href="#markets">股市与资产</a>
+        <a href="#realestate">中美房地产</a>
+        <a href="#livelihood">实体与民生</a>
+        <a href="#oil">石油与能源</a>
+        <a href="#gold">黄金与贵金属</a>
+        <a href="#sources">信源索引</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="btn" type="button" title="切换深浅色主题">切换浅色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero & Current Stage -->
+    <section id="overview" class="section">
+      <div class="hero">
+        <div class="hero-badges">
+          <span class="badge">数据基准日：2026年12月16日</span>
+          <span class="badge rose">美联储：二次加息中段 (4.00%–4.25%)</span>
+          <span class="badge emerald">中国央行：适度宽松 (5Y LPR 3.50%)</span>
+          <span class="badge amber">欧日央行：12月17–18日同步加息窗口</span>
+          <span class="badge violet">6路 Swarm 多维实证研究（含石油/黄金专题）</span>
+        </div>
+        <h1>加息与降息周期全景深度分析：宏观原因、历史镜鉴与股市/经济/地产/民生传导</h1>
+        <p class="hero-sub">
+          截至 2026 年 12 月中旬，全球利率周期出现罕见的<strong>“双峰反转与中美极致错位”</strong>：欧美 2024–2025 年的预防式降息在 2026 年中终结，美联储在主席凯文·沃什（Kevin Warsh）任内于 9 月与 12 月 9 日连续加息至 <strong>4.00%–4.25%</strong>，欧日央行紧随加息；中国则坚持“适度宽松”，10 年期国债收益率下探 <strong>1.52%</strong>，中美利差深度倒挂至 <strong>-342bp</strong>。本报告通过动态传导引擎、历史周期动画与交互式压力测算，全景拆解利率周期的底层机制与当前阶段应对。
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label"><span>美联储联邦基金利率</span><span class="text-rose">▲ +25bp</span></div>
+            <div class="kpi-val text-rose">4.00%–4.25%</div>
+            <div class="kpi-note">12月9日12-0全票加息；2027点阵图中值 4.6%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>美国 10年期国债收益率</span><span class="text-rose">逼近 5%</span></div>
+            <div class="kpi-val text-rose">4.94%</div>
+            <div class="kpi-note">12月7日触及 5.01%；10Y TIPS 实际利率 2.83%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>中国 LPR（1Y / 5Y+）</span><span class="text-emerald">历史低位</span></div>
+            <div class="kpi-val text-emerald">3.00% / 3.50%</div>
+            <div class="kpi-note">7D逆回购 1.40%；加权平均 RRR 约 6.2%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>中国 10年期国债 / 利差</span><span class="text-cyan">深度倒挂</span></div>
+            <div class="kpi-val text-cyan">1.52%</div>
+            <div class="kpi-note">中美10Y利差约 -337bp 至 -342bp</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>美国 30年期固定房贷</span><span class="text-amber">连续11周破7%</span></div>
+            <div class="kpi-val text-amber">7.23%</div>
+            <div class="kpi-note">较去年同期 +101bp；77.5%存量房贷 &lt; 6%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>欧央行 / 日央行基准利率</span><span class="text-violet">紧缩共振</span></div>
+            <div class="kpi-val text-violet">2.50% / 1.25%</div>
+            <div class="kpi-note">12/17 ECB预期→2.75%；12/18 BoJ预期→1.50%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>国际原油（Brent / WTI）</span><span class="text-rose">4月曾冲 $126.4</span></div>
+            <div class="kpi-val text-rose">$86.18 / $78.34</div>
+            <div class="kpi-note">霍尔木兹冲击倒逼加息；IEA估2027过剩250万桶/日</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>现货黄金 / 上海金 Au99.99</span><span class="text-amber">较峰值 -34.7%</span></div>
+            <div class="kpi-val text-amber">$3,658 / ¥795.9</div>
+            <div class="kpi-note">1月峰值 $5,598.6；金油比 46.7x · 金银比 86.8x</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Central Bank Cycle Clock -->
+      <div class="grid-asymmetric">
+        <div class="card">
+          <div class="card-title">
+            <span>全球主要央行利率周期时钟（2026年12月16日实时定位）</span>
+            <span class="badge">点击央行节点查看详情</span>
+          </div>
+          <div class="svg-stage" style="padding: 12px; display: flex; justify-content: center;">
+            <svg id="clockSvg" viewBox="0 0 360 360" width="350" height="350" style="max-width: 100%; height: auto;" role="img" aria-label="全球主要央行利率周期时钟">
+              <!-- Quadrant Backgrounds -->
+              <path d="M180,180 L180,25 A155,155 0 0,1 335,180 Z" fill="rgba(251,113,133,0.10)" />
+              <path d="M180,180 L335,180 A155,155 0 0,1 180,335 Z" fill="rgba(251,191,36,0.10)" />
+              <path d="M180,180 L180,335 A155,155 0 0,1 25,180 Z" fill="rgba(52,211,153,0.10)" />
+              <path d="M180,180 L25,180 A155,155 0 0,1 180,25 Z" fill="rgba(56,189,248,0.10)" />
+              <!-- Concentric Rings -->
+              <circle cx="180" cy="180" r="155" fill="none" stroke="var(--border-strong)" stroke-width="1.2" />
+              <circle cx="180" cy="180" r="108" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4" />
+              <circle cx="180" cy="180" r="60" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
+              <!-- Crosshairs -->
+              <line x1="180" y1="20" x2="180" y2="340" stroke="var(--border-strong)" stroke-width="1" />
+              <line x1="20" y1="180" x2="340" y2="180" stroke="var(--border-strong)" stroke-width="1" />
+              <!-- Radar Sweep -->
+              <g class="clock-sweep">
+                <path d="M180,180 L180,25 A155,155 0 0,1 245,40 Z" fill="rgba(56,189,248,0.12)" />
+                <line x1="180" y1="180" x2="180" y2="25" stroke="var(--accent-cyan)" stroke-width="1.5" stroke-opacity="0.6" />
+              </g>
+              <!-- Quadrant Labels -->
+              <text x="255" y="64" fill="var(--accent-rose)" font-size="12" font-weight="700" text-anchor="middle">I. 加息紧缩期</text>
+              <text x="255" y="80" fill="var(--text-muted)" font-size="10" text-anchor="middle">通胀反弹 / 防过热</text>
+              <text x="255" y="294" fill="var(--accent-amber)" font-size="12" font-weight="700" text-anchor="middle">II. 高息平台期</text>
+              <text x="255" y="310" fill="var(--text-muted)" font-size="10" text-anchor="middle">利率见顶 / 观察滞后</text>
+              <text x="105" y="294" fill="var(--accent-emerald)" font-size="12" font-weight="700" text-anchor="middle">III. 降息宽松期</text>
+              <text x="105" y="310" fill="var(--text-muted)" font-size="10" text-anchor="middle">预防微调 / 托底内需</text>
+              <text x="105" y="64" fill="var(--accent-cyan)" font-size="12" font-weight="700" text-anchor="middle">IV. 低息复苏期</text>
+              <text x="105" y="80" fill="var(--text-muted)" font-size="10" text-anchor="middle">信用扩张 / 估值修复</text>
+
+              <!-- Central Bank Nodes -->
+              <g class="cb-node" data-cb="fed" style="cursor:pointer;">
+                <circle cx="268" cy="118" r="14" fill="none" stroke="var(--accent-rose)" stroke-width="2" class="node-pulse" />
+                <circle cx="268" cy="118" r="12" fill="var(--accent-rose)" stroke="#fff" stroke-width="2" />
+                <text x="268" y="122" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">Fed</text>
+                <text x="268" y="143" fill="var(--text-primary)" font-size="11" font-weight="700" text-anchor="middle">4.00–4.25%</text>
+              </g>
+              <g class="cb-node" data-cb="ecb" style="cursor:pointer;">
+                <circle cx="218" cy="144" r="11" fill="var(--accent-amber)" stroke="#fff" stroke-width="2" />
+                <text x="218" y="148" fill="#111" font-size="9.5" font-weight="800" text-anchor="middle">ECB</text>
+                <text x="218" y="168" fill="var(--text-primary)" font-size="10" font-weight="700" text-anchor="middle">2.50%→2.75%</text>
+              </g>
+              <g class="cb-node" data-cb="boj" style="cursor:pointer;">
+                <circle cx="298" cy="158" r="11" fill="var(--accent-violet)" stroke="#fff" stroke-width="2" />
+                <text x="298" y="162" fill="#fff" font-size="9.5" font-weight="800" text-anchor="middle">BoJ</text>
+                <text x="298" y="178" fill="var(--text-primary)" font-size="10.5" font-weight="700" text-anchor="middle">1.25%→1.50%</text>
+              </g>
+              <g class="cb-node" data-cb="pboc" style="cursor:pointer;">
+                <circle cx="96" cy="238" r="14" fill="none" stroke="var(--accent-emerald)" stroke-width="2" class="node-pulse" />
+                <circle cx="96" cy="238" r="12" fill="var(--accent-emerald)" stroke="#fff" stroke-width="2" />
+                <text x="96" y="242" fill="#06281c" font-size="9" font-weight="800" text-anchor="middle">PBOC</text>
+                <text x="96" y="263" fill="var(--text-primary)" font-size="11" font-weight="700" text-anchor="middle">LPR 3.0/3.5%</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="card-title">
+              <span id="cbTitle">美联储（Fed）— 二次加息周期中段</span>
+              <span id="cbBadge" class="badge rose">紧缩加息</span>
+            </div>
+            <div class="tab-bar" id="cbTabs">
+              <button class="btn active-pill" data-cb="fed" type="button">美联储 Fed</button>
+              <button class="btn" data-cb="pboc" type="button">中国央行 PBOC</button>
+              <button class="btn" data-cb="ecb" type="button">欧洲央行 ECB</button>
+              <button class="btn" data-cb="boj" type="button">日本央行 BoJ</button>
+            </div>
+            <div id="cbBody" style="font-size: 14px; color: var(--text-secondary);"></div>
+          </div>
+          <div class="metric-strip" id="cbMetrics"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Causes & Animated Transmission Engine -->
+    <section id="transmission" class="section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2><span class="sec-num">02</span>加息降息核心原因与动态传导引擎</h2>
+          <p class="section-desc">政策利率通过无风险曲线与信用渠道，沿着“金融定价 → 交易量 → 资产估值 → 实体与民生”逐级放大传导</p>
+        </div>
+        <div class="tab-bar" style="margin-bottom:0;">
+          <button id="modeHikeBtn" class="btn hike-pill" type="button">加息紧缩模式</button>
+          <button id="modeCutBtn" class="btn" type="button">降息宽松模式</button>
+          <button id="modeAutoBtn" class="btn" type="button">自动循环演示：关</button>
+        </div>
+      </div>
+
+      <!-- Animated SVG Transmission Flow -->
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="card-title">
+          <span id="flowHeadline">当前模拟：加息紧缩传导链（抑制通胀与过热，推升全社会资金成本）</span>
+          <span id="flowTag" class="badge rose">紧缩脉冲流动中</span>
+        </div>
+        <div class="svg-stage">
+          <svg id="flowSvg" viewBox="0 0 960 320" width="100%" style="display:block; height:auto; min-height:220px;" role="img" aria-label="货币政策传导动态流程图">
+            <defs>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <!-- Curved Transmission Pipes -->
+            <path id="p1" d="M175,160 C235,160 250,95 320,95" fill="none" stroke="var(--border-strong)" stroke-width="2.5" />
+            <path id="p2" d="M175,160 C235,160 250,225 320,225" fill="none" stroke="var(--border-strong)" stroke-width="2.5" />
+            <path id="p3" d="M510,95 C580,95 590,52 665,52" fill="none" stroke="var(--border-strong)" stroke-width="2.2" />
+            <path id="p4" d="M510,95 C580,95 590,124 665,124" fill="none" stroke="var(--border-strong)" stroke-width="2.2" />
+            <path id="p5" d="M510,225 C580,225 590,196 665,196" fill="none" stroke="var(--border-strong)" stroke-width="2.2" />
+            <path id="p6" d="M510,225 C580,225 590,268 665,268" fill="none" stroke="var(--border-strong)" stroke-width="2.2" />
+
+            <!-- Moving Particles Layer -->
+            <g id="particleLayer" filter="url(#glow)"></g>
+
+            <!-- Node 0: Central Bank -->
+            <g transform="translate(20,115)">
+              <rect id="n0Rect" width="155" height="90" rx="12" fill="var(--bg-card)" stroke="var(--accent-rose)" stroke-width="2.2" />
+              <text x="77" y="28" fill="var(--text-primary)" font-size="13.5" font-weight="800" text-anchor="middle">央行基准利率</text>
+              <text id="n0Sub" x="77" y="52" fill="var(--accent-rose)" font-size="14" font-weight="800" text-anchor="middle">▲ 上调 (+25bp)</text>
+              <text id="n0Desc" x="77" y="73" fill="var(--text-muted)" font-size="11" text-anchor="middle">应对高通胀 / 经济过热</text>
+            </g>
+
+            <!-- Node 1: Financial Pricing -->
+            <g transform="translate(320,52)">
+              <rect id="n1Rect" width="190" height="86" rx="12" fill="var(--bg-card)" stroke="var(--accent-rose)" stroke-width="1.8" />
+              <text x="95" y="26" fill="var(--text-primary)" font-size="13" font-weight="700" text-anchor="middle">无风险利率与汇率</text>
+              <text id="n1Sub" x="95" y="48" fill="var(--accent-rose)" font-size="12.5" font-weight="700" text-anchor="middle">美债收益率↑ · 美元走强</text>
+              <text id="n1Desc" x="95" y="69" fill="var(--text-muted)" font-size="11" text-anchor="middle">融资成本上升 / 利差走阔</text>
+            </g>
+
+            <!-- Node 2: Credit & Liquidity -->
+            <g transform="translate(320,182)">
+              <rect id="n2Rect" width="190" height="86" rx="12" fill="var(--bg-card)" stroke="var(--accent-rose)" stroke-width="1.8" />
+              <text x="95" y="26" fill="var(--text-primary)" font-size="13" font-weight="700" text-anchor="middle">信贷供给与货币增速</text>
+              <text id="n2Sub" x="95" y="48" fill="var(--accent-rose)" font-size="12.5" font-weight="700" text-anchor="middle">银行惜贷 · 杠杆去化</text>
+              <text id="n2Desc" x="95" y="69" fill="var(--text-muted)" font-size="11" text-anchor="middle">融资融券与企业发债趋紧</text>
+            </g>
+
+            <!-- Downstream 4 Nodes -->
+            <g transform="translate(665,18)">
+              <rect id="d1Rect" width="275" height="66" rx="10" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1.5" />
+              <text x="14" y="25" fill="var(--text-primary)" font-size="13" font-weight="700">1. 股市估值与风格</text>
+              <text id="d1Text" x="14" y="47" fill="var(--accent-rose)" font-size="11.5" font-weight="600">DCF分母抬升杀长久期估值，ERP压缩转负</text>
+            </g>
+            <g transform="translate(665,92)">
+              <rect id="d2Rect" width="275" height="66" rx="10" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1.5" />
+              <text x="14" y="25" fill="var(--text-primary)" font-size="13" font-weight="700">2. 房地产与信贷</text>
+              <text id="d2Text" x="14" y="47" fill="var(--accent-rose)" font-size="11.5" font-weight="600">月供飙升冻结成交，CRE Cap Rate扩张跌估值</text>
+            </g>
+            <g transform="translate(665,166)">
+              <rect id="d3Rect" width="275" height="66" rx="10" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1.5" />
+              <text x="14" y="25" fill="var(--text-primary)" font-size="13" font-weight="700">3. 实体经济与企业</text>
+              <text id="d3Text" x="14" y="47" fill="var(--accent-rose)" font-size="11.5" font-weight="600">SME借贷破10%，破产重组激增，传统CapEx收缩</text>
+            </g>
+            <g transform="translate(665,240)">
+              <rect id="d4Rect" width="275" height="66" rx="10" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1.5" />
+              <text x="14" y="25" fill="var(--text-primary)" font-size="13" font-weight="700">4. 居民民生与分配</text>
+              <text id="d4Text" x="14" y="47" fill="var(--accent-amber)" font-size="11.5" font-weight="600">现金/MMF享4%红利，但高息信用卡与裁员挤压工薪</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Taylor Rule Simulator + Preventive vs Recessionary Cuts -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>泰勒规则（Taylor Rule）交互测算器</span>
+            <span class="badge">央行决策定量基准</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+            公式：<code>i = r* + π + 0.5×(π - 2.0%) + 0.5×(产出缺口)</code>。依据<strong>泰勒原则</strong>，通胀每上升 1%，名义利率需上调超过 1%（经典系数 1.5%）才能推高实际利率为经济降温。
+          </p>
+          <div class="tab-bar">
+            <button class="btn active-pill taylor-preset" data-pi="3.3" data-gap="1.2" data-r="1.4" type="button">美国 2026.12 (核心PCE 3.3%)</button>
+            <button class="btn taylor-preset" data-pi="3.7" data-gap="1.4" data-r="1.4" type="button">美国 2026.12 (CPI 3.7%)</button>
+            <button class="btn taylor-preset" data-pi="0.6" data-gap="-1.5" data-r="1.0" type="button">中国 2026.12 (CPI 0.6%)</button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>当前通胀率 π</span><strong id="tPiVal">3.3%</strong></div>
+            <input id="tPi" type="range" min="0" max="9" step="0.1" value="3.3" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>GDP 产出缺口 (y - y*)</span><strong id="tGapVal">+1.2%</strong></div>
+            <input id="tGap" type="range" min="-5" max="5" step="0.1" value="1.2" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>中性实际利率 r*</span><strong id="tRVal">1.4%</strong></div>
+            <input id="tR" type="range" min="0.5" max="3.0" step="0.1" value="1.4" />
+          </div>
+          <div class="metric-strip">
+            <div class="metric-mini">
+              <div class="lbl">泰勒规则建议名义利率</div>
+              <div class="val text-cyan" id="tNominal">5.95%</div>
+            </div>
+            <div class="metric-mini">
+              <div class="lbl">隐含实际利率 (i - π)</div>
+              <div class="val text-emerald" id="tReal">+2.65%</div>
+            </div>
+            <div class="metric-mini">
+              <div class="lbl">政策倾向判定</div>
+              <div class="val text-rose" id="tStance" style="font-size:15px;">强烈偏鹰/需加息</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>降息本质分水岭：预防式降息 vs 衰退式降息</span>
+          </div>
+          <div class="table-wrap" style="margin-bottom: 14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>对比维度</th>
+                  <th>预防式降息（软着陆）</th>
+                  <th>衰退式/危机式降息（硬着陆）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>触发背景</strong></td>
+                  <td>经济仍在扩张、通胀受控，提前微调防过度紧缩</td>
+                  <td>泡沫破裂、信贷危机爆发、失业率急升</td>
+                </tr>
+                <tr>
+                  <td><strong>降息节奏</strong></td>
+                  <td>渐进 25bp，累计通常 50–75bp</td>
+                  <td>急促 50–100bp 或紧急降息，直奔低位/零利率</td>
+                </tr>
+                <tr>
+                  <td><strong>经典案例</strong></td>
+                  <td>1995年 (6.0→5.5%)、2019年、2024–2025年</td>
+                  <td>2001年科网、2007–2008年次贷、2020年疫情</td>
+                </tr>
+                <tr>
+                  <td><strong>标普500表现</strong></td>
+                  <td class="text-emerald"><strong>100%上涨</strong>：12M均值 +15.0% / 24M +45.1%</td>
+                  <td class="text-rose"><strong>深度下跌</strong>：12M均值 -17.1% / 24M -31.1%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout amber">
+            <strong>六大核心触发器：</strong>① 通胀（Core PCE 锚定 2%）；② 就业（非农与失业率防工资-物价螺旋）；③ 产出缺口与经济过热；④ 金融系统性风险（银行挤兑/信用冻结）；⑤ 汇率与资本外流（如 2026 年底日元 161 附近面临干预预警）；⑥ 债务可持续性与财政协同。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Historical Cycles & 2026.12 Dot Plot -->
+    <section id="history" class="section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2><span class="sec-num">03</span>美联储历史经典周期复盘（1979–2027E）与最新点阵图</h2>
+          <p class="section-desc">47 年联邦基金利率演进动画：从沃尔克 20% 铁腕抗通胀到 2022–2026 罕见的“加息—降息—二次加息”双峰周期</p>
+        </div>
+        <div class="tab-bar" style="margin-bottom:0;">
+          <button id="playHistBtn" class="btn primary" type="button">▶ 播放历史演进动画</button>
+          <button id="resetHistBtn" class="btn" type="button">重置全景</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="tab-bar" id="cyclePills">
+          <button class="btn active-pill" data-cycle="all" type="button">全景 1979–2027E</button>
+          <button class="btn" data-cycle="volcker" type="button">1979–82 沃尔克 (20%)</button>
+          <button class="btn" data-cycle="soft94" type="button">1994–95 软着陆</button>
+          <button class="btn" data-cycle="dotcom" type="button">2000 互联网泡沫</button>
+          <button class="btn" data-cycle="gfc" type="button">2007–08 次贷危机</button>
+          <button class="btn" data-cycle="norm15" type="button">2015–19 正常化</button>
+          <button class="btn" data-cycle="twin26" type="button">2022–26 双峰周期</button>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="histCanvas"></canvas>
+        </div>
+        <div id="cycleDetailBox" class="callout" style="margin-top: 14px;">
+          <strong>2022–2026 本轮罕见双峰周期：</strong>2022.03–2023.07 激进加息至 5.25%–5.50% → 2024.09–2025.12 预防式降息 175bp 至 3.50%–3.75% → 2026 年受地缘能源冲击（布伦特原油 4 月飙至 $138.21）与 AI 投资推升通胀粘性（11 月 CPI 3.7%、10 月核心 PCE 3.3%），美联储于 9 月与 12 月 9 日重启加息至 <strong>4.00%–4.25%</strong>，2027 点阵图中值指向 <strong>4.6%</strong>。
+        </div>
+      </div>
+
+      <!-- 2026.12 FOMC Dot Plot + SEP -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>2026年12月 FOMC 点阵图（2027年末 18位官员投票分布）</span>
+            <span class="badge rose">鹰派上修 +50bp</span>
+          </div>
+          <div class="svg-stage" style="padding: 14px;">
+            <svg viewBox="0 0 480 215" width="100%" style="display:block; height:auto;" role="img" aria-label="2026年12月FOMC点阵图">
+              <!-- Gridlines -->
+              <line x1="65" y1="30" x2="450" y2="30" stroke="var(--border)" stroke-dasharray="3 3" />
+              <line x1="65" y1="75" x2="450" y2="75" stroke="var(--border)" stroke-dasharray="3 3" />
+              <line x1="65" y1="120" x2="450" y2="120" stroke="var(--border)" stroke-dasharray="3 3" />
+              <line x1="65" y1="165" x2="450" y2="165" stroke="var(--border)" stroke-dasharray="3 3" />
+              <text x="55" y="34" fill="var(--text-muted)" font-size="11" text-anchor="end">5.00%</text>
+              <text x="55" y="79" fill="var(--text-muted)" font-size="11" text-anchor="end">4.50%</text>
+              <text x="55" y="124" fill="var(--text-muted)" font-size="11" text-anchor="end">4.00%</text>
+              <text x="55" y="169" fill="var(--text-muted)" font-size="11" text-anchor="end">3.50%</text>
+
+              <!-- 4.875% row (8 officials) -->
+              <g fill="var(--accent-rose)">
+                <circle cx="95" cy="41" r="7" /><circle cx="120" cy="41" r="7" /><circle cx="145" cy="41" r="7" /><circle cx="170" cy="41" r="7" />
+                <circle cx="195" cy="41" r="7" /><circle cx="220" cy="41" r="7" /><circle cx="245" cy="41" r="7" /><circle cx="270" cy="41" r="7" />
+              </g>
+              <text x="290" y="45" fill="var(--accent-rose)" font-size="12" font-weight="700">8人 @ 4.875%（再加75bp）</text>
+
+              <!-- 4.625% row (9 officials - Median) -->
+              <g fill="var(--accent-amber)">
+                <circle cx="95" cy="64" r="7" /><circle cx="120" cy="64" r="7" /><circle cx="145" cy="64" r="7" /><circle cx="170" cy="64" r="7" />
+                <circle cx="195" cy="64" r="7" /><circle cx="220" cy="64" r="7" /><circle cx="245" cy="64" r="7" /><circle cx="270" cy="64" r="7" /><circle cx="295" cy="64" r="7" />
+              </g>
+              <text x="312" y="68" fill="var(--accent-amber)" font-size="12" font-weight="700">9人 @ 4.625%（中值 +50bp）</text>
+
+              <!-- Current level line 4.125% -->
+              <line x1="65" y1="109" x2="450" y2="109" stroke="var(--accent-cyan)" stroke-width="1.5" stroke-dasharray="6 4" />
+              <text x="445" y="103" fill="var(--accent-cyan)" font-size="11" font-weight="700" text-anchor="end">当前中值 4.125% (2026.12)</text>
+
+              <!-- 3.625% row (1 official) -->
+              <circle cx="95" cy="154" r="7" fill="var(--accent-emerald)" />
+              <text x="112" y="158" fill="var(--accent-emerald)" font-size="12" font-weight="700">1人 @ 3.625%（预计2027年转降息）</text>
+
+              <text x="255" y="198" fill="var(--text-muted)" font-size="11.5" text-anchor="middle">18位官员中 17位 预计 2027 年继续加息，长期中性利率中值上调至 3.4%</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>FOMC 2026年12月 SEP 宏观预测路径中位数</span>
+            <span class="badge">单位：%</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>核心预测指标</th>
+                  <th>2026E</th>
+                  <th>2027E</th>
+                  <th>2028E</th>
+                  <th>2029E / 长期</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>联邦基金利率中值</strong></td>
+                  <td class="text-rose"><strong>4.1%</strong></td>
+                  <td class="text-rose"><strong>4.6%</strong> (↑50bp)</td>
+                  <td>4.1%</td>
+                  <td>3.6% / 长期 <strong>3.4%</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>实际 GDP 增速</strong></td>
+                  <td class="text-emerald"><strong>2.9%</strong> (↑0.6)</td>
+                  <td>2.5% (↑0.1)</td>
+                  <td>2.1%</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td><strong>失业率</strong></td>
+                  <td>4.1%</td>
+                  <td>4.2%</td>
+                  <td>4.2%</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td><strong>PCE 通胀</strong></td>
+                  <td class="text-amber"><strong>3.7%</strong></td>
+                  <td>2.4%</td>
+                  <td>2.1%</td>
+                  <td>2029年回归 2.0%</td>
+                </tr>
+                <tr>
+                  <td><strong>核心 PCE 通胀</strong></td>
+                  <td class="text-amber"><strong>3.3%</strong></td>
+                  <td>2.7% (↑0.2)</td>
+                  <td>2.2%</td>
+                  <td>2029年回归 2.0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Equity Markets & Cross-Asset Rotation -->
+    <section id="markets" class="section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2><span class="sec-num">04</span>股市四阶段行业轮动、DCF/ERP 测算与大类资产联动</h2>
+          <p class="section-desc">分母端贴现率与分子端盈利的博弈：2026年底标普 500 静态 ERP 深度倒挂至 -0.67%，中美权益与股债汇金剧烈分化</p>
+        </div>
+      </div>
+
+      <!-- 4-Phase Equity Rotation Sandbox -->
+      <div class="grid-asymmetric" style="margin-bottom: 18px;">
+        <div class="card">
+          <div class="card-title">
+            <span>利率周期四阶段股市规律与板块轮动沙盘</span>
+            <span class="badge">切换阶段观察胜率</span>
+          </div>
+          <div class="tab-bar" id="phaseTabs">
+            <button class="btn active-pill" data-phase="hike" type="button">1. 加息初期/中后期</button>
+            <button class="btn" data-phase="pause" type="button">2. 高利率平台期</button>
+            <button class="btn" data-phase="softcut" type="button">3. 预防式降息(软着陆)</button>
+            <button class="btn" data-phase="hardcut" type="button">4. 衰退式降息(硬着陆)</button>
+            <button class="btn" data-phase="lowexp" type="button">5. 低利率复苏扩张</button>
+          </div>
+          <div id="phaseSummary" class="callout" style="margin-bottom: 16px;"></div>
+          <div id="phaseBars"></div>
+        </div>
+
+        <!-- DCF & ERP Live Calculator -->
+        <div class="card">
+          <div class="card-title">
+            <span>DCF 估值与股权风险溢价（ERP）实时压力测试</span>
+            <span class="badge rose">2026.12 ERP 转负</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+            静态 <code>ERP = (1 / PE) - 10Y美债收益率</code>。截至 2026.12.16，标普 500 PE 收缩 18.87% 至 <strong>23.41x</strong>（盈利收益率 4.27%），10Y 美债升至 <strong>4.94%</strong>，ERP 倒挂至 <strong>-0.67%</strong>。
+          </p>
+          <div class="slider-row">
+            <div class="slider-head"><span>10年期美债收益率 (r_f)</span><strong id="dcfRfVal">4.94%</strong></div>
+            <input id="dcfRf" type="range" min="1.5" max="6.5" step="0.02" value="4.94" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>指数市盈率 (PE)</span><strong id="dcfPeVal">23.41x</strong></div>
+            <input id="dcfPe" type="range" min="12" max="35" step="0.1" value="23.41" />
+          </div>
+          <div class="metric-strip">
+            <div class="metric-mini">
+              <div class="lbl">盈利收益率 (1/PE)</div>
+              <div class="val text-cyan" id="dcfEy">4.27%</div>
+            </div>
+            <div class="metric-mini">
+              <div class="lbl">静态股权风险溢价 ERP</div>
+              <div class="val text-rose" id="dcfErp">-0.67%</div>
+            </div>
+            <div class="metric-mini">
+              <div class="lbl">10年远期现金流现值系数</div>
+              <div class="val text-amber" id="dcfPv">0.617</div>
+            </div>
+          </div>
+          <div class="callout" id="dcfAdvice" style="margin-top: 14px;">
+            当 10Y 美债逼近 5% 且 3M 美债达 4.27%–4.39% 时，无风险票息对高估值成长股形成强分流；2026.10–12 纳指自高点 27,599.89 回撤约 15%–16%，全靠标普 500 滚动 EPS <strong>$295.52（+25.62%）</strong> 与巨额回购（2025年超 $1万亿）托底。
+          </div>
+        </div>
+      </div>
+
+      <!-- 2022-2026 Global Equity & Cross-Asset Table -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>2022–2026年底 中美核心股指跨周期表现</span>
+            <span class="badge">截至 2026年12月中旬</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>核心指数</th>
+                  <th>2022</th>
+                  <th>2023</th>
+                  <th>2024</th>
+                  <th>2025</th>
+                  <th>2026 YTD / 同比</th>
+                  <th>12月中旬点位</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>标普 500</strong></td>
+                  <td class="text-rose">-19.44%</td>
+                  <td class="text-emerald">+24.23%</td>
+                  <td class="text-emerald">+23.31%</td>
+                  <td class="text-emerald">+16.39%</td>
+                  <td class="text-emerald">+1.9% ~ +3.2%</td>
+                  <td>6,974.08</td>
+                </tr>
+                <tr>
+                  <td><strong>纳斯达克综合</strong></td>
+                  <td class="text-rose">-33.10%</td>
+                  <td class="text-emerald">+43.42%</td>
+                  <td class="text-emerald">+28.64%</td>
+                  <td class="text-emerald">+20.36%</td>
+                  <td class="text-amber">-0.2% ~ +0.9%</td>
+                  <td>23,198–23,448</td>
+                </tr>
+                <tr>
+                  <td><strong>罗素 2000 (TR)</strong></td>
+                  <td class="text-rose">-20.44%</td>
+                  <td class="text-emerald">+16.93%</td>
+                  <td class="text-emerald">+11.54%</td>
+                  <td class="text-emerald">+12.81%</td>
+                  <td class="text-emerald">+5.70% ~ +6.82%</td>
+                  <td>14,532.62 (TR)</td>
+                </tr>
+                <tr>
+                  <td><strong>恒生指数</strong></td>
+                  <td class="text-rose">-15.5%</td>
+                  <td class="text-rose">-13.8%</td>
+                  <td class="text-emerald">+17.7%</td>
+                  <td class="text-emerald">+27.8%</td>
+                  <td class="text-rose">同比 -13.7%</td>
+                  <td>22,126.36</td>
+                </tr>
+                <tr>
+                  <td><strong>沪深 300</strong></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td class="text-rose">近1年 -12.32%</td>
+                  <td>3,995.20</td>
+                </tr>
+                <tr>
+                  <td><strong>创业板指</strong></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td class="text-rose">-28.27%</td>
+                  <td>2,322.64</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:12.5px; color:var(--text-muted); margin-top:10px;">
+            <strong>跨境资金稳定器：</strong>2025年南向资金日均成交飙升至 1,211 亿港元（占港股现货 23%）；尽管 2026 年美联储二次加息压制离岸港股与恒生科技（3,573.13），但中国 11 月贸易顺差达 <strong>$1,175.4亿</strong>，人民币兑美元稳于 <strong>6.71–6.72</strong>，南向资金持续逢低托底核心资产。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>大类资产联动（股债汇金与大宗商品 · 2026.12）</span>
+          </div>
+          <div class="grid-2" style="gap: 12px;">
+            <div class="metric-mini">
+              <div class="lbl">现货黄金 (XAU/USD)</div>
+              <div class="val text-amber">$3,680–$3,730</div>
+              <div class="kpi-note">2026/1/29 历史峰值 $5,598.58，实际利率升至 2.83% 后回撤约 33%</div>
+            </div>
+            <div class="metric-mini">
+              <div class="lbl">美元指数 (DXY)</div>
+              <div class="val text-cyan">106.48</div>
+              <div class="kpi-note">鹰派加息推升利差；USD/JPY 162.09，EUR/USD 1.068</div>
+            </div>
+            <div class="metric-mini">
+              <div class="lbl">原油 (WTI / Brent)</div>
+              <div class="val text-rose">$75.9 / $88.1</div>
+              <div class="kpi-note">2026年4月地缘冲突推高 Brent 至 $138.21，成为二次加息导火索</div>
+            </div>
+            <div class="metric-mini">
+              <div class="lbl">工业金属（铜）</div>
+              <div class="val text-emerald">$5.37 / 磅</div>
+              <div class="kpi-note">AI 算力电力基建需求与供给偏紧支撑高位震荡</div>
+            </div>
+          </div>
+          <div class="callout emerald" style="margin-top: 14px;">
+            <strong>黄金铁律验证：</strong>2024–2025 年降息+央行购金+ETF 推动金价从 $2,624.50 飙至 $4,318.18 乃至 2026 初 $5,598.58；但 2026 下半年重启加息后，10Y TIPS 实际利率飙至 <strong>2.83%</strong>，无息黄金机会成本陡增，私人抛售压倒央行购金，证明<strong>剧烈紧缩转向期实际利率仍主导金价</strong>。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Real Estate & Credit Cycle -->
+    <section id="realestate" class="section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2><span class="sec-num">05</span>中美房地产与信贷周期：月供敏感度、锁定效应与 CRE 危机</h2>
+          <p class="section-desc">利率向地产传导存在 6–18 个月滞后：美国 7.23% 高息冻结交易并引爆写字楼违约；中国 3.50% LPR 叠加贴息推动二手放量与一线企稳</p>
+        </div>
+      </div>
+
+      <!-- Interactive Mortgage + Cap Rate Simulators -->
+      <div class="grid-2" style="margin-bottom: 18px;">
+        <div class="card">
+          <div class="card-title">
+            <span>30年期等额本息月供与购买力敏感度模拟器</span>
+            <div style="display:flex; gap:6px;">
+              <button id="currCny" class="btn active-pill" type="button" style="padding:4px 10px; font-size:12px;">人民币(万)</button>
+              <button id="currUsd" class="btn" type="button" style="padding:4px 10px; font-size:12px;">美元(万)</button>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <button class="btn mort-preset" data-curr="cny" data-amt="100" data-rate="4.65" type="button">中国2021末 4.65%</button>
+            <button class="btn active-pill mort-preset" data-curr="cny" data-amt="100" data-rate="3.05" type="button">中国2026首套 3.05%</button>
+            <button class="btn mort-preset" data-curr="cny" data-amt="100" data-rate="2.05" type="button">中国贴息后 ~2.05%</button>
+            <button class="btn mort-preset" data-curr="usd" data-amt="40" data-rate="2.65" type="button">美国2021低点 2.65%</button>
+            <button class="btn mort-preset" data-curr="usd" data-amt="40" data-rate="7.23" type="button">美国2026.12 7.23%</button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>贷款本金</span><strong id="mAmtVal">100 万元</strong></div>
+            <input id="mAmt" type="range" min="20" max="500" step="10" value="100" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>年化按揭利率</span><strong id="mRateVal">3.05%</strong></div>
+            <input id="mRate" type="range" min="1.5" max="8.5" step="0.01" value="3.05" />
+          </div>
+          <div class="metric-strip">
+            <div class="metric-mini">
+              <div class="lbl">每月月供（等额本息）</div>
+              <div class="val text-cyan" id="mMonthly">¥4,243</div>
+            </div>
+            <div class="metric-mini">
+              <div class="lbl">30年总利息支出</div>
+              <div class="val text-amber" id="mInterest">¥52.7万</div>
+            </div>
+            <div class="metric-mini">
+              <div class="lbl">若再加息 +100bp 月供增量</div>
+              <div class="val text-rose" id="mDelta">+¥560 (+13.2%)</div>
+            </div>
+          </div>
+          <div style="margin-top: 14px;">
+            <div class="bar-meta"><span>本金 vs 30年总利息占比</span><span id="mRatioText">本金 65.5% / 利息 34.5%</span></div>
+            <div class="bar-track" style="height: 14px; display:flex;">
+              <div id="mBarPrin" class="bar-fill" style="background: var(--accent-cyan); border-radius:0; width:65.5%;"></div>
+              <div id="mBarInt" class="bar-fill" style="background: var(--accent-rose); border-radius:0; width:34.5%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>美国商业地产（CRE）Cap Rate 估值压缩与 CMBS 违约率</span>
+            <span class="badge rose">$8,750亿 到期墙</span>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Cap Rate 扩张情景（基准 5.0% → 当前设定）</span><strong id="capVal">6.50%</strong></div>
+            <input id="capSlider" type="range" min="4.0" max="9.0" step="0.1" value="6.5" />
+          </div>
+          <div class="callout rose" id="capOutput" style="margin-bottom: 14px;">
+            物业净营业收入（NOI）不变时，Cap Rate 由 5.0% 扩张至 <strong>6.5%</strong>，物业估值将非线性收缩 <strong>-23.1%</strong>，触发银行 LTV 风控线与再融资资本金缺口（2026年11月到期 CMBS 中 68.9% 无法足额再融资）。
+          </div>
+          <div style="font-size:13px; font-weight:700; margin-bottom:8px;">2026年10月 美国各业态 CMBS 违约率（Trepp）</div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>写字楼 Office（特别服务率 16.60%，损失率 57.9%）</span><strong class="text-rose">12.33%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:92%; background:var(--accent-rose);"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>多户住宅 Multifamily</span><strong class="text-amber">8.09%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:62%; background:var(--accent-amber);"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>零售 Retail（整体 CMBS 违约率 7.87%）</span><strong class="text-amber">7.21%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:55%; background:var(--accent-amber);"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>酒店 Lodging</span><strong class="text-cyan">5.94%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:45%; background:var(--accent-cyan);"></div></div>
+          </div>
+          <div class="bar-row" style="margin-bottom:0;">
+            <div class="bar-meta"><span>工业物流 Industrial</span><strong class="text-emerald">1.10%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:10%; background:var(--accent-emerald);"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- US vs China Housing Mirror -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>美国房地产（2026年底：高息锁定与量缩价滞）</span>
+            <span class="badge rose">30Y房贷 7.23%</span>
+          </div>
+          <ul class="detail-list">
+            <li><strong>利率锁定效应（Lock-in Effect）：</strong>全美 <strong>77.5%</strong> 存量按揭利率低于 6%（存量均息仅 4.4%）；即便利率降至 6.0%，典型换房者月供仍跃升 61.7%，导致二手供给枯竭。</li>
+            <li><strong>成交量创 16 年新低：</strong>2026年11月成屋年化销量骤降至 <strong>349 万套</strong>（同比 -14.7%，2010年7月以来最低），库存去化周期升至 5.2 个月。</li>
+            <li><strong>名义僵持、实际连跌：</strong>11月成屋中位价 $409,400（同比 -0.1%），Case-Shiller 20城同比 +2.6%（芝加哥 +6.87%、西雅图 -1.88%），但扣除通胀后<strong>实际房价已连跌 16 个月</strong>。</li>
+            <li><strong>历史镜鉴（2008次贷）：</strong>固定利率制造“流动性冻结”，而 2004–2006 年加息引爆次级 ARM 重置曾引发 280 万套年度法拍的系统性出清。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <span>中国房地产（2026年底：二手放量、一线转正、投资探底）</span>
+            <span class="badge emerald">5Y LPR 3.50%</span>
+          </div>
+          <ul class="detail-list">
+            <li><strong>政策组合拳全开：</strong>5Y LPR 自 2021 末 4.65% 累计下调 115bp 至 <strong>3.50%</strong>；存量房贷批量降 50bp 惠及 5,000 万户（年省息 1,500 亿）；2026年1月存量公积金再降 25bp；10月起首套新发房贷享<strong>1%财政贴息（最长5年）</strong>，首付统一降至 15%。</li>
+            <li><strong>存量替代新房：</strong>2026年1–11月全国<strong>二手房网签面积 74,689 万㎡（同比 +11.7%）</strong>，正式反超新建商品房销售面积（66,377 万㎡，同比 -14.6%）。</li>
+            <li><strong>一线率先同比转正：</strong>2026年11月70城数据中，一线城市新房同比 <strong>+0.4%</strong>、二手同比 <strong>+0.5%</strong>（上海二手 +3.3%、深圳 +0.4%），二三线跌幅收窄但仍在磨底。</li>
+            <li><strong>出清瓶颈与日本镜鉴：</strong>1–11月开发投资同比 <strong>-22.1%</strong>、房企到位资金 -22.5%，需防资产负债表修复迟缓制约信用扩张。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Real Economy, Livelihood & Household Playbook -->
+    <section id="livelihood" class="section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2><span class="sec-num">06</span>实体经济、居民民生冲击与 2026–2027 家庭应对框架</h2>
+          <p class="section-desc">美国面临“4%现金红利与 22%信用卡/裁员潮”的剧烈撕裂；中国步入“定存破 1% 资产荒与预防性储蓄”时代</p>
+        </div>
+      </div>
+
+      <!-- Mirror Macro & Livelihood Comparison -->
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="card-title">
+          <span>中美实体经济与核心民生指标镜像对比（2026年底最新实证）</span>
+          <span class="badge">蓝色：中国 | 红色：美国</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核心维度</th>
+                <th>美国（二次加息 · 高利率环境）</th>
+                <th>中国（适度宽松 · 低利率环境）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>物价与通胀结构</strong></td>
+                <td class="text-rose">CPI <strong>+3.7%</strong> / 核心CPI <strong>+2.9%</strong> / 核心PCE <strong>+3.3%</strong>（服务黏性高）</td>
+                <td class="text-cyan">CPI <strong>+0.6%</strong> / 核心CPI <strong>+0.8%</strong> / PPI <strong>+5.3%</strong>（上游涨、终端弱）</td>
+              </tr>
+              <tr>
+                <td><strong>就业、裁员与薪资</strong></td>
+                <td>失业率 <strong>4.0%</strong>，11月非农 <strong>-6,000人</strong>，裁员 75,321人(环比 <strong>+71%</strong>)，<strong>实际时薪 -0.7%</strong></td>
+                <td>城镇调查失业率 <strong>5.1%</strong>；前三季度人均可支配收入实际 <strong>+4.4%</strong>，消费支出实际仅 <strong>+2.7%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>企业投资与破产</strong></td>
+                <td>Q3 GDP <strong>+4.3%</strong>（AI集中），但 Prime 升至 <strong>7.25%</strong>、SBA 7(a) <strong>10.25%</strong>，Subchapter V 破产 <strong>+46%</strong></td>
+                <td>1–11月固投 <strong>-8.9%</strong>、民间固投 <strong>-12.1%</strong>，但信息传输业投资 <strong>+32.0%</strong>、知识产权 <strong>+9.4%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>现金与无风险收益</strong></td>
+                <td class="text-emerald">MMF (Crane 100) <strong>3.82%</strong>、头部破 <strong>4.0%</strong>；MMF 总规模创纪录达 <strong>$8.09万亿</strong></td>
+                <td class="text-amber">工行1Y定存跌破1%至 <strong>0.95%</strong>（3Y 1.25%）；余额宝 <strong>~0.797%</strong>；触发“存款搬家”</td>
+              </tr>
+              <tr>
+                <td><strong>居民负债与信贷</strong></td>
+                <td class="text-rose">总负债 <strong>$19.1万亿</strong>；计息信用卡 APR <strong>22.36%</strong>；次级二手车贷 <strong>19.04%</strong>；学贷严重逾期 <strong>10.9%</strong></td>
+                <td class="text-emerald">前11月住户存款大增 <strong>+10.13万亿</strong>，住户贷款净减 <strong>-1.8万亿</strong>（主动提前还贷去杠杆）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Asymmetric Persona Switcher + Actionable Playbook -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>三大社会群体的非对称财富分配效应</span>
+            <span class="badge violet">点击切换群体画像</span>
+          </div>
+          <div class="tab-bar" id="personaTabs">
+            <button class="btn active-pill" data-p="asset" type="button">有产阶级 / 金融资产持有者</button>
+            <button class="btn" data-p="young" type="button">纯工薪 / 刚需年轻人</button>
+            <button class="btn" data-p="retire" type="button">靠利息养老退休群体</button>
+          </div>
+          <div id="personaContent"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>2026年底–2027年 普通家庭资产负债表应对框架</span>
+            <div style="display:flex; gap:6px;">
+              <button id="pbCnBtn" class="btn active-pill" type="button" style="padding:4px 10px; font-size:12px;">中国境内家庭</button>
+              <button id="pbUsBtn" class="btn" type="button" style="padding:4px 10px; font-size:12px;">美元/在美家庭</button>
+            </div>
+          </div>
+          <div id="playbookContent"></div>
+          <p style="font-size:11.5px; color:var(--text-muted); margin-top:12px;">
+            *注：以上基于截至 2026 年 12 月中旬的公开宏观利率数据整理，仅作客观逻辑框架参考，不构成个性化投资建议。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Crude Oil & Energy Inflation Cycle -->
+    <section id="oil" class="section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2><span class="sec-num">07</span>石油与能源通胀周期：双向因果、2026 霍尔木兹冲击与民生弹性</h2>
+          <p class="section-desc">2026 年 2 月底伊朗战争引发史上最大单次断供（-1,010 万桶/日），能源项贡献美国 CPI 涨幅的 77%，成为美联储二次加息的直接导火索</p>
+        </div>
+        <div class="tab-bar" style="margin-bottom:0;">
+          <button id="playOilBtn" class="btn primary" type="button">▶ 播放2026油价冲击动画</button>
+          <button id="resetOilBtn" class="btn" type="button">重置</button>
+        </div>
+      </div>
+
+      <!-- Oil Chart + Milestones -->
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="card-title">
+          <span>2024–2027F 国际原油（Brent / WTI）轨迹与地缘冲击复盘</span>
+          <span class="badge rose">12月16日收盘：Brent $86.18 / WTI $78.34</span>
+        </div>
+        <div class="tab-bar" id="oilPills">
+          <button class="btn active-pill" data-oil="all" type="button">全景 2024–2027F</button>
+          <button class="btn" data-oil="glut25" type="button">2025 过剩下行 ($61.4)</button>
+          <button class="btn" data-oil="hormuz" type="button">2026.02–04 封锁冲顶 ($126.4)</button>
+          <button class="btn" data-oil="truce" type="button">2026.06 临时停火 ($73.7)</button>
+          <button class="btn" data-oil="reignite" type="button">2026.10 冲突复燃 ($118)</button>
+          <button class="btn" data-oil="destruct" type="button">2026.12 需求破坏回稳</button>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="oilCanvas"></canvas>
+        </div>
+        <div id="oilDetailBox" class="callout amber" style="margin-top: 14px;">
+          <strong>2026 能源双向反馈闭环：</strong>2 月 28 日美以空袭伊朗引发霍尔木兹海峡实质封锁（流量由 2,000 万桶/日骤降至 270 万桶/日），4 月 30 日布伦特冲顶 <strong>$126.41/桶</strong>，直接倒逼美联储重启加息；随后高油价+高利率引发全球需求大幅萎缩（IEA 估 -270 万桶/日、EIA 估 -230 万桶/日），12 月 16 日回稳至 Brent <strong>$86.18</strong> / WTI <strong>$78.34</strong>，IEA 预计 2027 年转为日均过剩 <strong>250 万桶</strong>。
+        </div>
+      </div>
+
+      <!-- Oil Elasticity Simulator + Industry Winners/Losers -->
+      <div class="grid-2" style="margin-bottom: 18px;">
+        <div class="card">
+          <div class="card-title">
+            <span>油价变动对通胀与中美成品油民生量化模拟器</span>
+            <span class="badge">每 $10/桶 弹性测算</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+            基于美联储 FEDS Notes、EIA 与嘉信理财弹性模型：油价每持续上涨 <strong>$10/桶</strong>，滞后 2–4 周推升美国汽油价 <strong>$0.25–$0.30/加仑</strong>，一年内拉动美国总体 CPI 约 <strong>+0.45 个百分点</strong>。
+          </p>
+          <div class="slider-row">
+            <div class="slider-head"><span>国际油价相对基准变动幅度（Δ 美元/桶）</span><strong id="oilDeltaVal">+$25 / 桶</strong></div>
+            <input id="oilDeltaSlider" type="range" min="-30" max="60" step="1" value="25" />
+          </div>
+          <div class="metric-strip">
+            <div class="metric-mini">
+              <div class="lbl">美国零售汽油影响</div>
+              <div class="val text-rose" id="oilGasOut">+$0.69/加仑</div>
+            </div>
+            <div class="metric-mini">
+              <div class="lbl">美国总体 CPI 一年弹性</div>
+              <div class="val text-amber" id="oilCpiOut">+1.13 pp</div>
+            </div>
+            <div class="metric-mini">
+              <div class="lbl">中国 92号汽油理论弹性</div>
+              <div class="val text-cyan" id="oilCnOut">+¥1.15/升</div>
+            </div>
+          </div>
+          <div class="callout" style="margin-top: 14px;">
+            <strong>2026年12月中美成品油民生现状：</strong>美国全国普通汽油均价回落至 <strong>$3.46/加仑</strong>（5月峰值 $4.56），战后全美消费者累计多花 1,470 亿美元（户均超 <strong>$1,100</strong>）；中国 92 号汽油均价约 <strong>8.00 元/升</strong>，12 月 24 日收官调价窗口预计下调约 <strong>0.30 元/升</strong>（加满 50L 省 15–16 元）。
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>2026 能源冲击下的行业盈利分化与供需格局</span>
+            <span class="badge amber">美国产量 1,390 万桶/日</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>上游石油巨头（ExxonMobil / Chevron 2026 YTD）</span><strong class="text-emerald">+30% 以上</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:88%; background:var(--accent-emerald);"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>欧洲本土化肥/化工（Yara +21.6% / BASF +16.5%）</span><strong class="text-cyan">+16% ~ +22%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:66%; background:var(--accent-cyan);"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>汽车与下游制造（丰田预警成本与物流损失 $43 亿）</span><strong class="text-amber">显著承压</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:36%; background:var(--accent-amber);"></div></div>
+          </div>
+          <div class="bar-row" style="margin-bottom: 14px;">
+            <div class="bar-meta"><span>航空运输重灾区（Lufthansa -26.8% / easyJet -24.0%）</span><strong class="text-rose">-12% ~ -27%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:20%; background:var(--accent-rose);"></div></div>
+          </div>
+          <div class="metric-strip">
+            <div class="metric-mini">
+              <div class="lbl">2026E / 2027F 美国产量</div>
+              <div class="val text-cyan">13.9 → 14.3</div>
+              <div class="kpi-note">百万桶/日（历史新高）</div>
+            </div>
+            <div class="metric-mini">
+              <div class="lbl">EIA 2027 Brent 预测</div>
+              <div class="val text-emerald">$85.00</div>
+              <div class="kpi-note">WTI 预测 $78.85/桶</div>
+            </div>
+            <div class="metric-mini">
+              <div class="lbl">IEA 2027 供应过剩</div>
+              <div class="val text-amber">+250万桶/日</div>
+              <div class="kpi-note">OPEC+ 配额延至 2027</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Historical 5 Oil Crises Table -->
+      <div class="card">
+        <div class="card-title">
+          <span>历史五大石油危机与央行利率周期对照（1973–2026）</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>危机周期</th>
+                <th>核心导火索</th>
+                <th>油价极端波动</th>
+                <th>通胀与美联储利率应对</th>
+                <th>市场与经济后果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1973 / 1979 石油危机</strong></td>
+                <td>中东石油禁运、伊朗革命与两伊战争</td>
+                <td>$3→$12(+300%)；后冲近 $40</td>
+                <td>滞胀失控；沃尔克加息至 19%–20%</td>
+                <td>深度衰退，倒逼全球节能与非OPEC勘探</td>
+              </tr>
+              <tr>
+                <td><strong>2008 $147 峰值</strong></td>
+                <td>中印工业化需求爆发+投机+产能瓶颈</td>
+                <td>WTI 7月创 $147，年底暴跌至 $30</td>
+                <td>欧央行误判加息，美联储降息至零</td>
+                <td>压垮次贷周期，引发全球金融危机</td>
+              </tr>
+              <tr>
+                <td><strong>2020 负油价</strong></td>
+                <td>新冠封锁需求蒸发 + 俄沙价格战</td>
+                <td>WTI 4月跌至 <strong>-$37.63/桶</strong></td>
+                <td>紧急降息归零 + 无限 QE</td>
+                <td>极度宽松埋下 2021–2022 高通胀伏笔</td>
+              </tr>
+              <tr>
+                <td><strong>2022 俄乌冲突</strong></td>
+                <td>地缘战争、能源制裁与欧洲气荒</td>
+                <td>Brent 冲近 $130（盘中 $139）</td>
+                <td>美国 CPI 破 9%；累计加息 525bp</td>
+                <td>美股股债双杀，高息压低 2023–25 油价</td>
+              </tr>
+              <tr>
+                <td><strong>2026 霍尔木兹冲击</strong></td>
+                <td>2月28日美以空袭伊朗、海峡封锁</td>
+                <td>Brent $61→<strong>$126.41</strong>→12月 <strong>$86.18</strong></td>
+                <td>美国 CPI 3.7%；美联储 9/12 月二次加息至 4.0–4.25%</td>
+                <td>史上最大断供(-1,010万桶/日)叠加需求破坏</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Gold & Precious Metals Macro Strategy -->
+    <section id="gold" class="section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2><span class="sec-num">08</span>黄金与贵金属周期：双重定价框架、2026 过山车与宏观比价</h2>
+          <p class="section-desc">2026 年 1 月冲顶 $5,598.58 后因“石油冲击悖论”引发二次加息回撤 34.7% 至 $3,658；央行 Q3 逆势暴买 321.2 吨托底</p>
+        </div>
+        <div class="tab-bar" style="margin-bottom:0;">
+          <button id="playGoldBtn" class="btn primary" type="button">▶ 播放金价过山车动画</button>
+          <button id="goldUnitBtn" class="btn" type="button">当前：美元 XAU/USD</button>
+        </div>
+      </div>
+
+      <!-- Gold Chart + Dual Framework -->
+      <div class="grid-asymmetric" style="margin-bottom: 18px;">
+        <div class="card">
+          <div class="card-title">
+            <span id="goldChartTitle">2022–2026.12 现货黄金（XAU/USD，美元/盎司）历史级过山车</span>
+            <span class="badge amber">12月16日：$3,658 / 沪金 795.88元/克</span>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="goldCanvas"></canvas>
+          </div>
+          <div class="callout amber" style="margin-top: 14px;">
+            <strong>“石油冲击悖论”复盘：</strong>2026 年 1 月 29 日因地缘危机、DXY 跌至 96.22 与白银逼仓（$121.63），金价飙至 <strong>$5,598.58</strong>（沪金 <strong>1,256 元/克</strong>）；但 2 月底伊朗开战推高油价引发二次通胀，迫使沃什美联储重启加息，10Y TIPS 实际利率飙至 <strong>2.77%</strong>、DXY 升至 <strong>106.58</strong>，金价自高点深幅回撤 <strong>-34.7%</strong> 至 <strong>$3,658</strong>。
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>黄金双重定价框架博弈（2026年12月现状）</span>
+            <span class="badge violet">周期回归 vs 长期托底</span>
+          </div>
+          <div class="callout rose" style="margin-bottom: 12px;">
+            <strong>传统框架（短期周期主导者回归）：</strong>无息黄金与 10Y TIPS 实际利率及美元强负相关。2026 下半年 10Y TIPS 升至 <strong>2.77%–2.78%</strong>、DXY 破 <strong>106.58</strong>，机会成本陡增，COMEX 净多头 11 月大减 89 吨，北美 ETF 11 月流出 $11 亿，触发估值修正。
+          </div>
+          <div class="callout emerald" style="margin-bottom: 14px;">
+            <strong>新定价框架（长期结构性底部抬升）：</strong>美国联邦债务于 2026 年 8 月 19 日突破 <strong>40 万亿美元</strong>（2025 年净利息支出 $1.25 万亿占财政收入 18.5%）。全球央行已连续 <strong>17 年净购金</strong>，成为价格不敏感的战略买盘。
+          </div>
+          <div class="metric-strip">
+            <div class="metric-mini">
+              <div class="lbl">中国央行黄金储备(11月末)</div>
+              <div class="val text-amber">2,455.3 吨</div>
+              <div class="kpi-note">7,894万盎司 · 连续25个月增持</div>
+            </div>
+            <div class="metric-mini">
+              <div class="lbl">全球黄金 ETF (2026 1–11月)</div>
+              <div class="val text-emerald">+$400 亿</div>
+              <div class="kpi-note">总持仓 4,254吨 (+225吨)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Central Bank Buying + Rate Cycle Gold Tabs + Macro Ratios -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>全球央行“逢跌加速”购金节奏（WGC，吨） &amp; 利率四阶段规律</span>
+          </div>
+          <div style="margin-bottom: 14px;">
+            <div class="bar-row">
+              <div class="bar-meta"><span>2024 年全年（连续三年破千吨）</span><strong class="text-amber">1,092.4 吨</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%; background:var(--accent-amber);"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>2025 年全年（波兰 102 吨居首）</span><strong class="text-cyan">863.3 吨</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:79%; background:var(--accent-cyan);"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>2026 Q1 → Q2 → Q3 季度加速（前三季合计 675 吨，同比 +6%）</span><strong class="text-emerald">57 → 289 → 321.2 吨</strong></div>
+              <div class="bar-track" style="display:flex;">
+                <div class="bar-fill" style="width:9%; background:var(--text-muted); border-radius:0;"></div>
+                <div class="bar-fill" style="width:42%; background:var(--accent-cyan); border-radius:0;"></div>
+                <div class="bar-fill" style="width:49%; background:var(--accent-emerald); border-radius:0;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-bar" id="goldPhaseTabs">
+            <button class="btn active-pill" data-gp="hike" type="button">加息期(5次4涨)</button>
+            <button class="btn" data-gp="pause" type="button">高息暂停期</button>
+            <button class="btn" data-gp="soft" type="button">预防式降息</button>
+            <button class="btn" data-gp="recess" type="button">衰退式降息</button>
+          </div>
+          <div id="goldPhaseBox" class="callout"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>宏观比价温度计：金油比 &amp; 金银比（2026年12月中旬）</span>
+            <span class="badge rose">双重极值防御信号</span>
+          </div>
+          <div style="margin-bottom: 18px;">
+            <div class="bar-meta">
+              <span><strong>金油比（Gold/Oil Ratio）</strong> · 长期历史均值 15–20 倍</span>
+              <strong class="text-amber">44.2 – 46.7 倍（极度偏高）</strong>
+            </div>
+            <div class="bar-track" style="height: 14px;">
+              <div class="bar-fill" style="width:88%; background:linear-gradient(90deg, var(--accent-cyan), var(--accent-amber), var(--accent-rose));"></div>
+            </div>
+            <p style="font-size:12.5px; color:var(--text-secondary); margin-top:6px;">
+              按 12 月 16 日 $3,658 ÷ WTI $78.34 ≈ <strong>46.7 倍</strong>（历史均值 2.5 倍以上）。表明即便经历 35% 回调，黄金仍承载着远超工业能源的长期货币信用溢价与衰退对冲需求。
+            </p>
+          </div>
+          <div style="margin-bottom: 14px;">
+            <div class="bar-meta">
+              <span><strong>金银比（Gold/Silver Ratio）</strong> · 长期历史均值 &lt;60 倍</span>
+              <strong class="text-rose">86.8 – 87.0 倍（防御极值区）</strong>
+            </div>
+            <div class="bar-track" style="height: 14px;">
+              <div class="bar-fill" style="width:87%; background:linear-gradient(90deg, var(--accent-emerald), var(--accent-amber), var(--accent-rose));"></div>
+            </div>
+            <p style="font-size:12.5px; color:var(--text-secondary); margin-top:6px;">
+              1 月底白银逼仓至 $121.63 时金银比曾跌至 <strong>46 倍</strong>；随后白银暴跌 <strong>-65%</strong> 至 $42.33，金银比翻倍站上 86+，反映紧缩压制与全球工业放缓，白银补涨通常须待美联储加息见顶。
+            </p>
+          </div>
+          <div class="callout emerald">
+            <strong>历史超级周期坐标：</strong>1970s 滞胀（$35→$850，+2,300%）| 2000–2011 周期（加息期 +53%，次贷后冲顶 $1,921）| 2018–2020 转向（$1,283→$2,075）| 2022–2026 双框架博弈（$1,824→$5,598→$3,658）。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 9: Swarm Sources -->
+    <section id="sources" class="section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2><span class="sec-num">09</span>六维 Swarm 深度研究权威信源索引</h2>
+          <p class="section-desc">所有核心数据均交叉验证自美联储、BLS、BEA、EIA、IEA、WGC、Freddie Mac、NAR、Trepp、国家统计局、中国人民银行、上海黄金交易所、ECB、BoJ 与 HKEX</p>
+        </div>
+        <button id="toggleSourcesBtn" class="btn" type="button">收起信源列表</button>
+      </div>
+      <div id="sourcesPanel" class="source-grid">
+        <div class="source-group">
+          <h4>1. 宏观央行与利率周期</h4>
+          <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener noreferrer">Federal Reserve — FOMC Statement (Dec 9, 2026)</a>
+          <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm" target="_blank" rel="noopener noreferrer">Federal Reserve — Dec 2026 SEP &amp; Dot Plot</a>
+          <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">ECB — Key Interest Rates &amp; Dec 17 Outlook</a>
+          <a href="https://tradingeconomics.com/japan/interest-rate" target="_blank" rel="noopener noreferrer">Bank of Japan — Policy Rate Normalization (Dec 2026)</a>
+          <a href="https://www.bankofchina.com/fimarkets/lilv/fd32/201310/t20131031_2591219.html" target="_blank" rel="noopener noreferrer">中国银行 — 贷款市场报价利率（LPR）历史公布表</a>
+        </div>
+        <div class="source-group">
+          <h4>2. 股市与大类资产策略</h4>
+          <a href="https://www.macrotrends.net/2526/sp-500-historical-annual-returns" target="_blank" rel="noopener noreferrer">Macrotrends — S&amp;P 500 &amp; NASDAQ Annual Returns (1927–2026)</a>
+          <a href="https://tradewize.io/blog/stocks-after-fed-rate-cuts" target="_blank" rel="noopener noreferrer">TradeWize — Stocks After Fed Rate Cuts (1974–2026)</a>
+          <a href="https://www.hkexgroup.com/Media-Centre/Insight/Insight/2026/HKEX-Insight/Stock-Connect-2025-Review?sc_lang=en" target="_blank" rel="noopener noreferrer">HKEX Group — Stock Connect 2025 Review</a>
+          <a href="https://tradingeconomics.com/united-states/government-bond-yield" target="_blank" rel="noopener noreferrer">Trading Economics — US 10Y UST, DXY, Gold &amp; Commodities</a>
+          <a href="https://www.investing.com/analysis/golds-feddriven-selloff-exposes-the-limits-of-central-bank-buying-200693719" target="_blank" rel="noopener noreferrer">Investing.com — Gold's Fed-Driven Selloff (Dec 16, 2026)</a>
+        </div>
+        <div class="source-group">
+          <h4>3. 中美房地产与信贷周期</h4>
+          <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener noreferrer">Freddie Mac — Primary Mortgage Market Survey (Dec 10, 2026)</a>
+          <a href="https://www.nar.realtor/research-and-statistics/housing-statistics/existing-home-sales" target="_blank" rel="noopener noreferrer">NAR — Existing Home Sales Report (Nov 2026)</a>
+          <a href="https://www.realtor.com/research/locked-in-homeowners-nov-2026/" target="_blank" rel="noopener noreferrer">Realtor.com — Locked-In Homeowners Study (Nov 2026)</a>
+          <a href="https://www.trepp.com/trepptalk/cmbs-delinquency-rate-drops-15-basis-points-in-october-2026" target="_blank" rel="noopener noreferrer">Trepp — CMBS Delinquency Rate Report (Oct 2026)</a>
+          <a href="https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966081.html" target="_blank" rel="noopener noreferrer">国家统计局 — 2026年1–11月全国房地产市场基本情况</a>
+          <a href="https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261215_1966078.html" target="_blank" rel="noopener noreferrer">国家统计局 — 2026年11月70城商品住宅价格解读</a>
+        </div>
+        <div class="source-group">
+          <h4>4. 实体经济与民生指标</h4>
+          <a href="https://www.bls.gov/news.release/pdf/realer.pdf" target="_blank" rel="noopener noreferrer">BLS — Real Earnings &amp; Employment Situation (Nov 2026)</a>
+          <a href="https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026" target="_blank" rel="noopener noreferrer">BEA — Q3 2026 GDP Second Estimate (+4.3%)</a>
+          <a href="https://www.newyorkfed.org/microeconomics/hhdc" target="_blank" rel="noopener noreferrer">NY Fed — Household Debt and Credit Report (Q3 2026)</a>
+          <a href="https://www.ici.org/research/stats/mmf" target="_blank" rel="noopener noreferrer">ICI — Money Market Fund Assets ($8.09T, Dec 2026)</a>
+          <a href="https://www.news.cn/fortune/20261209/054b95d22f0a4e77aa736efc55298efb/c.html" target="_blank" rel="noopener noreferrer">国家统计局 — 2026年11月 CPI 与 PPI 官方解读</a>
+          <a href="https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1273763&amp;itemId=861&amp;generaltype=1" target="_blank" rel="noopener noreferrer">金融监管总局 — 居民购房贷款财政贴息政策通知</a>
+        </div>
+        <div class="source-group">
+          <h4>5. 国际原油与能源通胀</h4>
+          <a href="https://www.eia.gov/outlooks/steo/" target="_blank" rel="noopener noreferrer">U.S. EIA — Short-Term Energy Outlook (Dec 8, 2026)</a>
+          <a href="https://www.iea.org/reports/oil-market-report-december-2026" target="_blank" rel="noopener noreferrer">IEA — Oil Market Report (Dec 11, 2026)</a>
+          <a href="https://blogs.worldbank.org/en/opendata/strait-of-hormuz-disruption-sends-oil-prices-surging" target="_blank" rel="noopener noreferrer">World Bank — Strait of Hormuz Disruption Analysis</a>
+          <a href="https://www.nationthailand.com/news/world/40074723" target="_blank" rel="noopener noreferrer">Brent $86.18 / WTI $78.34 Settlement (Dec 16, 2026)</a>
+          <a href="https://gasprices.aaa.com/2026/12/" target="_blank" rel="noopener noreferrer">AAA Fuel Prices &amp; China 92# Gasoline Dec 2026</a>
+        </div>
+        <div class="source-group">
+          <h4>6. 黄金与贵金属宏观策略</h4>
+          <a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/central-banks" target="_blank" rel="noopener noreferrer">World Gold Council — Q3 2026 Central Banks &amp; ETF Flows</a>
+          <a href="https://www.sge.com.cn/sjzx/quotation_daily_new" target="_blank" rel="noopener noreferrer">上海黄金交易所 — Au99.99 每日行情 (2026-12-16)</a>
+          <a href="https://www.yicaiglobal.com/news/chinas-central-bank-hikes-gold-reserves-for-25th-straight-month" target="_blank" rel="noopener noreferrer">第一财经 — PBOC 连续25个月增持黄金 (7,894万盎司)</a>
+          <a href="https://fred.stlouisfed.org/series/dfii10" target="_blank" rel="noopener noreferrer">FRED — 10-Year TIPS Real Yield (DFII10, 2.77%)</a>
+          <a href="https://www.longtermtrends.com/gold-to-oil-ratio/" target="_blank" rel="noopener noreferrer">LongtermTrends &amp; Kitco — Gold/Oil &amp; Gold/Silver Ratios</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      全球加息降息周期多维度 Swarm 深度研究交互报告 · 零外部依赖单文件 HTML5 · 数据基准：2026年12月16日
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= 1. THEME TOGGLE ================= */
+      const themeBtn = document.getElementById('themeToggle');
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        themeBtn.textContent = t === 'dark' ? '切换浅色' : '切换深色';
+        try { localStorage.setItem('irc_theme', t); } catch (e) {}
+        drawHistoryChart(); if (typeof drawOilChart === "function") drawOilChart(); if (typeof drawGoldChart === "function") drawGoldChart();
+      }
+      themeBtn.addEventListener('click', function () {
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+
+      /* ================= 2. CENTRAL BANK CLOCK DETAILS ================= */
+      const cbData = {
+        fed: {
+          title: '美联储（Fed）— 二次加息周期中段',
+          badge: '紧缩加息',
+          badgeCls: 'badge rose',
+          body: '<p style="margin-bottom:10px;">在 2024.09–2025.12 累计降息 175bp 至 3.50%–3.75% 后，受地缘能源冲击与 AI 投资推升通胀粘性影响，新任主席<strong>凯文·沃什（Kevin Warsh）</strong>于 2026 年 9 月 16 日与 <strong>12 月 9 日</strong>（12-0 全票）两度加息各 25bp 至 <strong>4.00%–4.25%</strong>。</p><p>12 月最新点阵图将 2027 年底利率中值大幅上调 50bp 至 <strong>4.6%</strong>（18 位官员中 17 位看继续加息），长期中性利率上调至 3.4%，预计核心 PCE 至 2029 年才回归 2% 目标。</p>',
+          metrics: [
+            { l: '当前目标区间', v: '4.00–4.25%', c: 'text-rose' },
+            { l: '2027 点阵图中值', v: '4.60%', c: 'text-amber' },
+            { l: '11月 CPI / 核心PCE', v: '3.7% / 3.3%', c: 'text-cyan' }
+          ]
+        },
+        pboc: {
+          title: '中国央行（PBOC）— 坚持“适度宽松”与以我为主',
+          badge: '低息宽松',
+          badgeCls: 'badge emerald',
+          body: '<p style="margin-bottom:10px;">面对国内终端物价温和（11 月 CPI +0.6%）与地产投资深度调整，中国央行维持历史低利率：1 年期 LPR <strong>3.00%</strong>、5 年期以上 LPR <strong>3.50%</strong>、7 天逆回购利率 <strong>1.40%</strong>，金融机构加权平均存准率约 <strong>6.2%</strong>。</p><p>12 月中央经济工作会议重申“适度宽松”，市场预期 2027 年仍有 10–20bp 降息及 50bp 降准空间；11 月 15 日上调外汇存准率至 6% 平衡汇率，人民币稳于 <strong>6.71–6.72</strong>。</p>',
+          metrics: [
+            { l: '1Y / 5Y+ LPR', v: '3.00 / 3.50%', c: 'text-emerald' },
+            { l: '10年期国债收益率', v: '1.52%', c: 'text-cyan' },
+            { l: '中美10Y利差', v: '-342 bp', c: 'text-rose' }
+          ]
+        },
+        ecb: {
+          title: '欧洲央行（ECB）— 重返限制性加息通道',
+          badge: '12/17 加息窗口',
+          badgeCls: 'badge amber',
+          body: '<p style="margin-bottom:10px;">2025 年 6 月存款机制利率曾降至 2.00% 谷底；2026 年因能源与通胀反弹，ECB 已于 6 月 17 日与 9 月 16 日两次加息至 <strong>2.50%</strong>（MRO 2.65%，MLF 2.90%）。</p><p><strong>12 月 17 日（明日）议息会议</strong>市场定价 <strong>99.0%</strong> 概率再加息 25bp 至 <strong>2.75%</strong>，将突破 ECB 测算的 1.75%–2.50% 中性区间，重新步入限制性领域。</p>',
+          metrics: [
+            { l: '当前存款机制利率', v: '2.50%', c: 'text-amber' },
+            { l: '12月17日市场定价', v: '2.75% (99%)', c: 'text-rose' },
+            { l: '欧元区中性区间', v: '1.75–2.50%', c: 'text-cyan' }
+          ]
+        },
+        boj: {
+          title: '日本央行（BoJ）— 31年新高加息正常化进程',
+          badge: '12/18 加息窗口',
+          badgeCls: 'badge violet',
+          body: '<p style="margin-bottom:10px;">2026 年 10 月日本潜在通胀自 2013 年来首次触及 2% 目标，植田和男加快紧缩步伐：2025.01(0.50%) → 2025.12(0.75%) → 2026.06(1.00%) → 2026.09(<strong>1.25%</strong>)。</p><p><strong>12 月 17–18 日议息</strong>路透调查 70/70 经济学家一致预期加息至 <strong>1.50%</strong>（创 1995 年以来 31 年新高），但因美联储同步加息，日元仍在 <strong>161–162</strong> 附近承压，套息逆转风险高企。</p>',
+          metrics: [
+            { l: '当前隔夜拆借利率', v: '1.25%', c: 'text-violet' },
+            { l: '12月18日一致预期', v: '1.50% (97%)', c: 'text-rose' },
+            { l: 'USD/JPY 汇率', v: '161–162', c: 'text-amber' }
+          ]
+        }
+      };
+
+      function renderCB(key) {
+        const d = cbData[key];
+        document.getElementById('cbTitle').textContent = d.title;
+        const badge = document.getElementById('cbBadge');
+        badge.textContent = d.badge;
+        badge.className = d.badgeCls;
+        document.getElementById('cbBody').innerHTML = d.body;
+        document.getElementById('cbMetrics').innerHTML = d.metrics.map(function (m) {
+          return '<div class="metric-mini"><div class="lbl">' + m.l + '</div><div class="val ' + m.c + '">' + m.v + '</div></div>';
+        }).join('');
+        document.querySelectorAll('#cbTabs button').forEach(function (b) {
+          b.className = b.dataset.cb === key ? 'btn active-pill' : 'btn';
+        });
+      }
+      document.querySelectorAll('#cbTabs button, .cb-node').forEach(function (el) {
+        el.addEventListener('click', function () { renderCB(el.dataset.cb); });
+      });
+      renderCB('fed');
+
+      /* ================= 3. ANIMATED TRANSMISSION FLOW ENGINE ================= */
+      let flowMode = 'hike';
+      let autoFlowTimer = null;
+      let flowRaf = null;
+      const paths = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].map(function (id) { return document.getElementById(id); });
+      const particleLayer = document.getElementById('particleLayer');
+      const particles = [];
+
+      for (let i = 0; i < paths.length; i++) {
+        for (let j = 0; j < 3; j++) {
+          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c.setAttribute('r', '4.2');
+          particleLayer.appendChild(c);
+          particles.push({ el: c, path: paths[i], t: j / 3, speed: 0.0045 + (i % 2) * 0.0012 });
+        }
+      }
+
+      function setFlowMode(mode) {
+        flowMode = mode;
+        const isHike = mode === 'hike';
+        const color = isHike ? 'var(--accent-rose)' : 'var(--accent-emerald)';
+        document.getElementById('modeHikeBtn').className = isHike ? 'btn hike-pill' : 'btn';
+        document.getElementById('modeCutBtn').className = !isHike ? 'btn cut-pill' : 'btn';
+        document.getElementById('flowHeadline').textContent = isHike
+          ? '当前模拟：加息紧缩传导链（抑制通胀与过热，推升全社会资金成本）'
+          : '当前模拟：降息宽松传导链（降低融资门槛，提振流动性与资产估值）';
+        const tag = document.getElementById('flowTag');
+        tag.textContent = isHike ? '紧缩脉冲流动中' : '宽松脉冲流动中';
+        tag.className = isHike ? 'badge rose' : 'badge emerald';
+
+        ['n0Rect', 'n1Rect', 'n2Rect'].forEach(function (id) {
+          document.getElementById(id).setAttribute('stroke', color);
+        });
+        document.getElementById('n0Sub').textContent = isHike ? '▲ 上调 (+25bp)' : '▼ 下调 (-25bp)';
+        document.getElementById('n0Sub').setAttribute('fill', color);
+        document.getElementById('n0Desc').textContent = isHike ? '应对高通胀 / 经济过热' : '应对增长放缓 / 预防衰退';
+        document.getElementById('n1Sub').textContent = isHike ? '美债收益率↑ · 美元走强' : '国债收益率↓ · 本币趋缓';
+        document.getElementById('n1Sub').setAttribute('fill', color);
+        document.getElementById('n1Desc').textContent = isHike ? '融资成本上升 / 利差走阔' : '无风险折现率下行 / 信用修复';
+        document.getElementById('n2Sub').textContent = isHike ? '银行惜贷 · 杠杆去化' : '流动性充裕 · 信用扩张';
+        document.getElementById('n2Sub').setAttribute('fill', color);
+        document.getElementById('n2Desc').textContent = isHike ? '融资融券与企业发债趋紧' : '发债回购与居民按揭减负';
+
+        document.getElementById('d1Text').textContent = isHike
+          ? 'DCF分母抬升杀长久期估值，ERP压缩转负'
+          : '预防式降息戴维斯双击(12M +15%)；衰退式需防EPS下修';
+        document.getElementById('d1Text').setAttribute('fill', color);
+        document.getElementById('d2Text').textContent = isHike
+          ? '月供飙升冻结成交，CRE Cap Rate扩张跌估值'
+          : '月供减负刺激二手成交放量，房企债务压力边际缓和';
+        document.getElementById('d2Text').setAttribute('fill', color);
+        document.getElementById('d3Text').textContent = isHike
+          ? 'SME借贷破10%，破产重组激增，传统CapEx收缩'
+          : '企业财务费用下降，但若需求不足易现“宽货币弱信用”';
+        document.getElementById('d3Text').setAttribute('fill', color);
+        document.getElementById('d4Text').textContent = isHike
+          ? '现金/MMF享4%红利，但高息信用卡与裁员挤压工薪'
+          : '房贷减负利好刚需，但定存破1%/余额宝破0.8%冲击养老';
+        document.getElementById('d4Text').setAttribute('fill', isHike ? 'var(--accent-amber)' : 'var(--accent-cyan)');
+      }
+
+      function animateParticles() {
+        const fill = flowMode === 'hike' ? '#fb7185' : '#34d399';
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.t = (p.t + p.speed) % 1;
+          const len = p.path.getTotalLength();
+          const pt = p.path.getPointAtLength(p.t * len);
+          p.el.setAttribute('cx', pt.x.toFixed(1));
+          p.el.setAttribute('cy', pt.y.toFixed(1));
+          p.el.setAttribute('fill', fill);
+        }
+        flowRaf = requestAnimationFrame(animateParticles);
+      }
+
+      document.getElementById('modeHikeBtn').addEventListener('click', function () { setFlowMode('hike'); });
+      document.getElementById('modeCutBtn').addEventListener('click', function () { setFlowMode('cut'); });
+      document.getElementById('modeAutoBtn').addEventListener('click', function () {
+        const btn = document.getElementById('modeAutoBtn');
+        if (autoFlowTimer) {
+          clearInterval(autoFlowTimer);
+          autoFlowTimer = null;
+          btn.textContent = '自动循环演示：关';
+          btn.className = 'btn';
+        } else {
+          btn.textContent = '自动循环演示：开';
+          btn.className = 'btn active-pill';
+          autoFlowTimer = setInterval(function () {
+            setFlowMode(flowMode === 'hike' ? 'cut' : 'hike');
+          }, 4200);
+        }
+      });
+      setFlowMode('hike');
+      if (flowRaf) cancelAnimationFrame(flowRaf);
+      animateParticles();
+
+      /* ================= 4. TAYLOR RULE SIMULATOR ================= */
+      function updateTaylor() {
+        const pi = parseFloat(document.getElementById('tPi').value);
+        const gap = parseFloat(document.getElementById('tGap').value);
+        const rStar = parseFloat(document.getElementById('tR').value);
+        const nominal = rStar + pi + 0.5 * (pi - 2.0) + 0.5 * gap;
+        const real = nominal - pi;
+        document.getElementById('tPiVal').textContent = pi.toFixed(1) + '%';
+        document.getElementById('tGapVal').textContent = (gap >= 0 ? '+' : '') + gap.toFixed(1) + '%';
+        document.getElementById('tRVal').textContent = rStar.toFixed(1) + '%';
+        document.getElementById('tNominal').textContent = Math.max(0, nominal).toFixed(2) + '%';
+        document.getElementById('tReal').textContent = (real >= 0 ? '+' : '') + real.toFixed(2) + '%';
+        const st = document.getElementById('tStance');
+        if (nominal >= 4.5) { st.textContent = '偏鹰紧缩 / 需加息'; st.className = 'val text-rose'; }
+        else if (nominal >= 2.8) { st.textContent = '中性偏紧 / 观望'; st.className = 'val text-amber'; }
+        else { st.textContent = '宽松托底 / 宜降息'; st.className = 'val text-emerald'; }
+      }
+      ['tPi', 'tGap', 'tR'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', updateTaylor);
+      });
+      document.querySelectorAll('.taylor-preset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.taylor-preset').forEach(function (b) { b.className = 'btn taylor-preset'; });
+          btn.className = 'btn active-pill taylor-preset';
+          document.getElementById('tPi').value = btn.dataset.pi;
+          document.getElementById('tGap').value = btn.dataset.gap;
+          document.getElementById('tR').value = btn.dataset.r;
+          updateTaylor();
+        });
+      });
+      updateTaylor();
+
+      /* ================= 5. HISTORICAL FED FUNDS CANVAS CHART ================= */
+      const histPoints = [
+        { y: 1979.6, r: 11.0, lbl: '1979.08 沃尔克上任' },
+        { y: 1981.4, r: 19.5, lbl: '1981 峰值 19%–20%' },
+        { y: 1982.9, r: 8.5, lbl: '1982底 通胀降至4%' },
+        { y: 1984.6, r: 11.5, lbl: '1984 阶段反弹' },
+        { y: 1986.8, r: 6.0, lbl: '1986 回落' },
+        { y: 1989.3, r: 9.75, lbl: '1989 峰值' },
+        { y: 1992.8, r: 3.0, lbl: '1992 低点 3.0%' },
+        { y: 1994.1, r: 3.0, lbl: '1994.02 格林斯潘加息' },
+        { y: 1995.1, r: 6.0, lbl: '1995.02 峰值 6.0%' },
+        { y: 1995.95, r: 5.5, lbl: '1995.12 软着陆 5.5%' },
+        { y: 1999.4, r: 4.75, lbl: '1999.06 科网加息' },
+        { y: 2000.4, r: 6.5, lbl: '2000.05 峰值 6.5%' },
+        { y: 2003.5, r: 1.0, lbl: '2003.06 谷底 1.0%' },
+        { y: 2004.5, r: 1.0, lbl: '2004.06 地产过热加息' },
+        { y: 2006.5, r: 5.25, lbl: '2006.06 峰值 5.25%' },
+        { y: 2007.7, r: 5.25, lbl: '2007.09 次贷首降' },
+        { y: 2008.95, r: 0.125, lbl: '2008.12 零利率+QE' },
+        { y: 2015.9, r: 0.125, lbl: '2015.12 正常化首加' },
+        { y: 2018.95, r: 2.375, lbl: '2018.12 峰值 2.25–2.5%' },
+        { y: 2019.8, r: 1.625, lbl: '2019.10 预防三连降' },
+        { y: 2020.25, r: 0.125, lbl: '2020.03 疫情归零' },
+        { y: 2022.2, r: 0.125, lbl: '2022.03 抗通胀首加' },
+        { y: 2023.58, r: 5.375, lbl: '2023.07 峰值 5.25–5.5%' },
+        { y: 2024.7, r: 4.875, lbl: '2024.09 首降50bp' },
+        { y: 2025.95, r: 3.625, lbl: '2025.12 谷底 3.5–3.75%' },
+        { y: 2026.7, r: 3.875, lbl: '2026.09 重启加息' },
+        { y: 2026.95, r: 4.125, lbl: '2026.12 二度加息 4.0–4.25%' },
+        { y: 2027.95, r: 4.625, lbl: '2027E 点阵图中值 4.6%', proj: true }
+      ];
+
+      const cycleMeta = {
+        all: { min: 1979, max: 2028, text: '<strong>1979–2027E 全景：</strong>47 年间美联储历经 6 轮重大利率周期。2022–2026 本轮在 2024–2025 预防式降息后罕见于 2026 下半年重启加息至 <strong>4.00%–4.25%</strong>，点阵图指向 2027 年底 <strong>4.6%</strong>。' },
+        volcker: { min: 1979.5, max: 1983.5, text: '<strong>1979–1982 沃尔克抗通胀周期：</strong>面对 15% 滞胀危机，联邦基金利率飙升至 <strong>19%–20%</strong>，以深度衰退（硬着陆）为代价将通胀压降至约 4%，彻底重建美联储信誉。' },
+        soft94: { min: 1993.8, max: 1996.3, text: '<strong>1994–1995 格林斯潘软着陆：</strong>1994.02 由 3.0% 急升至 1995.02 的 <strong>6.0%</strong>，虽引发 1994 全球债灾，但 1995 下半年预防式微降至 5.5%，美国经济未衰退，成就教科书级软着陆。' },
+        dotcom: { min: 1999.2, max: 2003.8, text: '<strong>2000 互联网泡沫周期：</strong>1999–2000 加息至 <strong>6.50%</strong> 刺破科网泡沫，2001.01 起激进降息至 <strong>1.00%</strong>，经历温和衰退，但超低利率埋下后续地产泡沫伏笔。' },
+        gfc: { min: 2004.3, max: 2009.5, text: '<strong>2007–2008 次贷危机周期：</strong>2004–2006 升至 <strong>5.25%</strong> 引爆次级 ARM 重置违约；2007.09 起急降至 <strong>0%–0.25%</strong> 并开启 QE，标普 500 首降后 24 个月累计重挫。' },
+        norm15: { min: 2015.5, max: 2020.4, text: '<strong>2015–2019 正常化周期：</strong>渐进升至 <strong>2.25%–2.50%</strong>，2019 年因贸易摩擦与低通胀实施 3 次预防式降息至 1.50%–1.75%，接近软着陆但遭 2020 疫情外生打断。' },
+        twin26: { min: 2022.0, max: 2028.0, text: '<strong>2022–2026 双峰周期：</strong>0.25% → 5.50%（2023.07）→ 3.50%–3.75%（2025.12）→ 2026.09/12 重启加息至 <strong>4.00%–4.25%</strong>；受能源冲击与 AI 投资通胀驱动，2027 点阵图看 <strong>4.6%</strong>。' }
+      };
+
+      let activeCycle = 'all';
+      let histProgress = 1;
+      let histAnimRaf = null;
+
+      function drawHistoryChart() {
+        const canvas = document.getElementById('histCanvas');
+        const parent = canvas.parentElement;
+        const dpr = window.devicePixelRatio || 1;
+        const w = parent.clientWidth || 700;
+        const h = parent.clientHeight || 310;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+        const gridColor = isDark ? 'rgba(148,163,184,0.16)' : 'rgba(15,23,42,0.10)';
+        const textColor = isDark ? '#94a3b8' : '#64748b';
+        const lineColor = isDark ? '#38bdf8' : '#0284c7';
+        const projColor = '#fb7185';
+
+        ctx.clearRect(0, 0, w, h);
+        const pad = { l: 48, r: 24, t: 22, b: 36 };
+        const cw = w - pad.l - pad.r;
+        const ch = h - pad.t - pad.b;
+
+        function xOf(yr) { return pad.l + ((yr - 1979) / (2028.5 - 1979)) * cw; }
+        function yOf(rate) { return pad.t + ch - (rate / 21) * ch; }
+
+        // Highlight active cycle band
+        if (activeCycle !== 'all') {
+          const cm = cycleMeta[activeCycle];
+          const x1 = xOf(cm.min), x2 = xOf(cm.max);
+          ctx.fillStyle = isDark ? 'rgba(251,113,133,0.16)' : 'rgba(225,29,72,0.12)';
+          ctx.fillRect(x1, pad.t, Math.max(8, x2 - x1), ch);
+        }
+
+        // Grid Y
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.fillStyle = textColor;
+        ctx.strokeStyle = gridColor;
+        ctx.lineWidth = 1;
+        [0, 5, 10, 15, 20].forEach(function (v) {
+          const yy = yOf(v);
+          ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(w - pad.r, yy); ctx.stroke();
+          ctx.fillText(v + '%', 10, yy + 4);
+        });
+
+        // Grid X
+        [1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2026].forEach(function (yr) {
+          const xx = xOf(yr);
+          ctx.fillText(String(yr), xx - 14, h - 12);
+        });
+
+        // Draw animated path
+        const totalSegs = histPoints.length - 1;
+        const maxIdx = histProgress * totalSegs;
+
+        // Area fill
+        ctx.beginPath();
+        ctx.moveTo(xOf(histPoints[0].y), yOf(0));
+        for (let i = 0; i < histPoints.length; i++) {
+          if (i <= maxIdx) {
+            ctx.lineTo(xOf(histPoints[i].y), yOf(histPoints[i].r));
+          } else if (i - 1 < maxIdx) {
+            const frac = maxIdx - (i - 1);
+            const ix = histPoints[i - 1].y + frac * (histPoints[i].y - histPoints[i - 1].y);
+            const ir = histPoints[i - 1].r + frac * (histPoints[i].r - histPoints[i - 1].r);
+            ctx.lineTo(xOf(ix), yOf(ir));
+            ctx.lineTo(xOf(ix), yOf(0));
+            break;
+          }
+        }
+        if (histProgress >= 1) ctx.lineTo(xOf(histPoints[totalSegs].y), yOf(0));
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + ch);
+        grad.addColorStop(0, isDark ? 'rgba(56,189,248,0.28)' : 'rgba(2,132,199,0.22)');
+        grad.addColorStop(1, 'rgba(56,189,248,0.01)');
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Solid historical line + dashed 2027E projection
+        for (let i = 0; i < totalSegs; i++) {
+          if (i >= maxIdx) break;
+          const p0 = histPoints[i], p1 = histPoints[i + 1];
+          const frac = Math.min(1, maxIdx - i);
+          const x0 = xOf(p0.y), y0 = yOf(p0.r);
+          const x1 = xOf(p0.y + frac * (p1.y - p0.y));
+          const y1 = yOf(p0.r + frac * (p1.r - p0.r));
+          ctx.beginPath();
+          ctx.setLineDash(p1.proj ? [5, 4] : []);
+          ctx.strokeStyle = p1.proj ? projColor : lineColor;
+          ctx.lineWidth = p1.proj ? 2.6 : 2.4;
+          ctx.moveTo(x0, y0);
+          ctx.lineTo(x1, y1);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        // Key Peak/Trough Markers
+        const keyIndices = [1, 8, 11, 14, 22, 24, 26, 27];
+        keyIndices.forEach(function (idx) {
+          if (idx > maxIdx) return;
+          const pt = histPoints[idx];
+          const px = xOf(pt.y), py = yOf(pt.r);
+          ctx.beginPath();
+          ctx.arc(px, py, pt.proj || idx === 26 ? 4.8 : 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = pt.proj || idx === 26 ? projColor : '#fbbf24';
+          ctx.fill();
+        });
+
+        // Label 2026.12 & 2027E
+        if (maxIdx >= 26) {
+          ctx.fillStyle = projColor;
+          ctx.font = 'bold 11.5px system-ui, sans-serif';
+          ctx.fillText('2026.12: 4.13%', xOf(2026.95) - 96, yOf(4.125) - 18);
+        }
+        if (maxIdx >= 27) {
+          ctx.fillText('2027E: 4.6%', xOf(2027.95) - 70, yOf(4.625) - 34);
+        }
+      }
+
+      document.getElementById('playHistBtn').addEventListener('click', function () {
+        if (histAnimRaf) cancelAnimationFrame(histAnimRaf);
+        histProgress = 0;
+        function step() {
+          histProgress += 0.014;
+          if (histProgress >= 1) {
+            histProgress = 1;
+            drawHistoryChart();
+            histAnimRaf = null;
+            return;
+          }
+          drawHistoryChart();
+          histAnimRaf = requestAnimationFrame(step);
+        }
+        histAnimRaf = requestAnimationFrame(step);
+      });
+      document.getElementById('resetHistBtn').addEventListener('click', function () {
+        if (histAnimRaf) cancelAnimationFrame(histAnimRaf);
+        histProgress = 1;
+        activeCycle = 'all';
+        document.querySelectorAll('#cyclePills button').forEach(function (b) {
+          b.className = b.dataset.cycle === 'all' ? 'btn active-pill' : 'btn';
+        });
+        document.getElementById('cycleDetailBox').innerHTML = cycleMeta.all.text;
+        drawHistoryChart();
+      });
+      document.querySelectorAll('#cyclePills button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCycle = btn.dataset.cycle;
+          document.querySelectorAll('#cyclePills button').forEach(function (b) {
+            b.className = b.dataset.cycle === activeCycle ? 'btn active-pill' : 'btn';
+          });
+          document.getElementById('cycleDetailBox').innerHTML = cycleMeta[activeCycle].text;
+          histProgress = 1;
+          drawHistoryChart();
+        });
+      });
+      window.addEventListener('resize', drawHistoryChart);
+      drawHistoryChart();
+
+      /* ================= 6. EQUITY 4-PHASE ROTATION SANDBOX ================= */
+      const phaseData = {
+        hike: {
+          summary: '<strong>加息初期/中后期（当前2026.12美国所处二次紧缩段）：</strong>初期强劲名义盈利常支撑股市正收益，但激进或二次加息（2022、2026 Q4）引发长久期杀估值。历史上首次加息后 12 个月能源板块均值大涨 <strong>+19%</strong>。',
+          bars: [
+            { name: '能源与资源周期（首加后12M均值 +19%）', pct: 88, val: '强占优', col: 'var(--accent-emerald)' },
+            { name: '强现金流 AI / 科技巨头（分子EPS强对冲）', pct: 72, val: '抗跌分化', col: 'var(--accent-cyan)' },
+            { name: '本土价值小盘（2026罗素2000价值 +10.73%）', pct: 68, val: '风格轮动', col: 'var(--accent-amber)' },
+            { name: '银行金融（受债市浮亏与融资成本压制）', pct: 42, val: '中性承压', col: 'var(--accent-amber)' },
+            { name: '无盈利长久期成长 / 地产 REITs', pct: 22, val: '显著承压', col: 'var(--accent-rose)' }
+          ]
+        },
+        pause: {
+          summary: '<strong>高利率平台期（暂停加息）：</strong>政策利率见顶企稳、通胀缓和且经济未衰退。LPL Research 统计过去 50 年暂停期标普 500 均值 <strong>+6%</strong>；1989 年以来 6 次长暂停期均值高达 <strong>+13.1%</strong>。',
+          bars: [
+            { name: '金融与银行（净息差高位+信用稳定，长暂停超+15%）', pct: 90, val: '领涨 +15%+', col: 'var(--accent-emerald)' },
+            { name: '能源板块（长暂停期均值超 +15%）', pct: 86, val: '领涨 +15%+', col: 'var(--accent-emerald)' },
+            { name: '大盘科技成长（估值锚企稳）', pct: 76, val: '稳健上涨', col: 'var(--accent-cyan)' },
+            { name: '公用事业 / 红利', pct: 54, val: '温和修复', col: 'var(--accent-amber)' },
+            { name: '高杠杆弱基本面中小盘', pct: 32, val: '持续落后', col: 'var(--accent-rose)' }
+          ]
+        },
+        softcut: {
+          summary: '<strong>预防式降息（软着陆，如 1995、2019、2024.09）：</strong>1974–2026 年 5 次软着陆周期标普 500 <strong>100% 上涨</strong>，首降后 12 个月均值 <strong>+15.0%</strong>（2024.09 后 12M 涨 +18.0%），24 个月均值高达 <strong>+45.1%</strong>。',
+          bars: [
+            { name: '科技成长 / AI 算力与应用（估值+盈利双击）', pct: 94, val: '最强主线', col: 'var(--accent-emerald)' },
+            { name: '必选消费与优质可选消费', pct: 78, val: '稳健占优', col: 'var(--accent-cyan)' },
+            { name: '公用事业与高股息（无风险利率下行修复）', pct: 70, val: '估值抬升', col: 'var(--accent-cyan)' },
+            { name: '优质工业与顺周期', pct: 66, val: '温和反弹', col: 'var(--accent-amber)' },
+            { name: '纯防通胀能源品（若油价回落）', pct: 38, val: '相对跑输', col: 'var(--accent-rose)' }
+          ]
+        },
+        hardcut: {
+          summary: '<strong>衰退式/危机式降息（硬着陆，如 2001、2007）：</strong>盈利崩塌压倒估值利好，标普 500 首降后 12 个月均值暴跌 <strong>-17.1%</strong>，24 个月均值 <strong>-31.1%</strong>。防御板块成为唯一避风港。',
+          bars: [
+            { name: '必需消费（首降后12M跑赢大盘 +7.7 pp）', pct: 86, val: '绝对防御', col: 'var(--accent-emerald)' },
+            { name: '医疗健康与公用事业', pct: 76, val: '相对抗跌', col: 'var(--accent-cyan)' },
+            { name: '长久期国债（避险+降息大牛市）', pct: 90, val: '跨资产首选', col: 'var(--accent-emerald)' },
+            { name: '工业 / 可选消费 / 小盘股', pct: 25, val: '盈利重创', col: 'var(--accent-rose)' },
+            { name: '金融银行（跑输大盘 -8.2 pp，坏账+缩息差）', pct: 18, val: '核心重灾区', col: 'var(--accent-rose)' }
+          ]
+        },
+        lowexp: {
+          summary: '<strong>低利率复苏扩张期：</strong>流动性极度充裕、信用周期重启，收益率曲线牛陡转熊陡，权益市场迎来估值与盈利的全面“戴维斯双击”，高弹性板块胜率最高。',
+          bars: [
+            { name: '小盘股（Russell 2000，融资减负弹性最大）', pct: 92, val: '高弹性领涨', col: 'var(--accent-emerald)' },
+            { name: '半导体 / AI 应用与成长科技', pct: 88, val: '景气扩张', col: 'var(--accent-emerald)' },
+            { name: '可选消费与顺周期制造', pct: 80, val: '需求回暖', col: 'var(--accent-cyan)' },
+            { name: '银行与非银金融（信用扩张修复）', pct: 72, val: '估值修复', col: 'var(--accent-cyan)' },
+            { name: '纯防御公用事业与现金类资产', pct: 30, val: '跑输弹性板块', col: 'var(--accent-amber)' }
+          ]
+        }
+      };
+
+      function renderPhase(key) {
+        const p = phaseData[key];
+        document.getElementById('phaseSummary').innerHTML = p.summary;
+        document.getElementById('phaseBars').innerHTML = p.bars.map(function (b) {
+          return '<div class="bar-row"><div class="bar-meta"><span>' + b.name + '</span><strong style="color:' + b.col + '">' + b.val + '</strong></div>' +
+                 '<div class="bar-track"><div class="bar-fill" style="width:' + b.pct + '%; background:' + b.col + ';"></div></div></div>';
+        }).join('');
+        document.querySelectorAll('#phaseTabs button').forEach(function (b) {
+          b.className = b.dataset.phase === key ? 'btn active-pill' : 'btn';
+        });
+      }
+      document.querySelectorAll('#phaseTabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () { renderPhase(btn.dataset.phase); });
+      });
+      renderPhase('hike');
+
+      /* ================= 7. DCF & ERP CALCULATOR ================= */
+      function updateDcf() {
+        const rf = parseFloat(document.getElementById('dcfRf').value);
+        const pe = parseFloat(document.getElementById('dcfPe').value);
+        const ey = (100 / pe);
+        const erp = ey - rf;
+        const pv = 1 / Math.pow(1 + rf / 100, 10);
+        document.getElementById('dcfRfVal').textContent = rf.toFixed(2) + '%';
+        document.getElementById('dcfPeVal').textContent = pe.toFixed(2) + 'x';
+        document.getElementById('dcfEy').textContent = ey.toFixed(2) + '%';
+        const erpEl = document.getElementById('dcfErp');
+        erpEl.textContent = (erp >= 0 ? '+' : '') + erp.toFixed(2) + '%';
+        erpEl.className = erp < 0 ? 'val text-rose' : (erp < 1.5 ? 'val text-amber' : 'val text-emerald');
+        document.getElementById('dcfPv').textContent = pv.toFixed(3);
+      }
+      document.getElementById('dcfRf').addEventListener('input', updateDcf);
+      document.getElementById('dcfPe').addEventListener('input', updateDcf);
+      updateDcf();
+
+      /* ================= 8. MORTGAGE & CAP RATE SIMULATORS ================= */
+      let mortCurr = 'cny';
+      function calcMonthly(principal, annualRate) {
+        const r = annualRate / 100 / 12;
+        const n = 360;
+        if (r === 0) return principal / n;
+        const pow = Math.pow(1 + r, n);
+        return principal * (r * pow) / (pow - 1);
+      }
+      function updateMortgage() {
+        const amtWan = parseFloat(document.getElementById('mAmt').value);
+        const rate = parseFloat(document.getElementById('mRate').value);
+        const sym = mortCurr === 'cny' ? '¥' : '$';
+        const unit = mortCurr === 'cny' ? ' 万元' : ' 万美元';
+        document.getElementById('mAmtVal').textContent = amtWan + unit;
+        document.getElementById('mRateVal').textContent = rate.toFixed(2) + '%';
+        const P = amtWan * 10000;
+        const m = calcMonthly(P, rate);
+        const mPlus = calcMonthly(P, rate + 1.0);
+        const totalPay = m * 360;
+        const totalInt = totalPay - P;
+        const delta = mPlus - m;
+        const deltaPct = (delta / m) * 100;
+        const prinPct = (P / totalPay) * 100;
+        const intPct = 100 - prinPct;
+
+        document.getElementById('mMonthly').textContent = sym + Math.round(m).toLocaleString();
+        document.getElementById('mInterest').textContent = sym + (totalInt / 10000).toFixed(1) + '万';
+        document.getElementById('mDelta').textContent = '+' + sym + Math.round(delta).toLocaleString() + ' (+' + deltaPct.toFixed(1) + '%)';
+        document.getElementById('mRatioText').textContent = '本金 ' + prinPct.toFixed(1) + '% / 利息 ' + intPct.toFixed(1) + '%';
+        document.getElementById('mBarPrin').style.width = prinPct.toFixed(1) + '%';
+        document.getElementById('mBarInt').style.width = intPct.toFixed(1) + '%';
+      }
+      document.getElementById('currCny').addEventListener('click', function () {
+        mortCurr = 'cny';
+        document.getElementById('currCny').className = 'btn active-pill';
+        document.getElementById('currUsd').className = 'btn';
+        updateMortgage();
+      });
+      document.getElementById('currUsd').addEventListener('click', function () {
+        mortCurr = 'usd';
+        document.getElementById('currUsd').className = 'btn active-pill';
+        document.getElementById('currCny').className = 'btn';
+        updateMortgage();
+      });
+      document.querySelectorAll('.mort-preset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.mort-preset').forEach(function (b) { b.className = 'btn mort-preset'; });
+          btn.className = 'btn active-pill mort-preset';
+          mortCurr = btn.dataset.curr;
+          document.getElementById('currCny').className = mortCurr === 'cny' ? 'btn active-pill' : 'btn';
+          document.getElementById('currUsd').className = mortCurr === 'usd' ? 'btn active-pill' : 'btn';
+          document.getElementById('mAmt').value = btn.dataset.amt;
+          document.getElementById('mRate').value = btn.dataset.rate;
+          updateMortgage();
+        });
+      });
+      document.getElementById('mAmt').addEventListener('input', updateMortgage);
+      document.getElementById('mRate').addEventListener('input', updateMortgage);
+      updateMortgage();
+
+      // Cap Rate Simulator
+      function updateCapRate() {
+        const cap = parseFloat(document.getElementById('capSlider').value);
+        document.getElementById('capVal').textContent = cap.toFixed(2) + '%';
+        const chg = ((5.0 / cap) - 1) * 100;
+        const box = document.getElementById('capOutput');
+        box.className = chg < 0 ? 'callout rose' : 'callout emerald';
+        box.innerHTML = '物业净营业收入（NOI）不变时，Cap Rate 由 5.00% 变动至 <strong>' + cap.toFixed(2) + '%</strong>，物业估值将非线性变化 <strong>' + (chg >= 0 ? '+' : '') + chg.toFixed(1) + '%</strong>' +
+          (chg < 0 ? '，易击穿银行 LTV 风控线并形成再融资资本金缺口（2026年11月到期 CMBS 中 68.9% 无法足额再融资）。' : '，显著修复商业地产估值与抵押品安全垫。');
+      }
+      document.getElementById('capSlider').addEventListener('input', updateCapRate);
+      updateCapRate();
+
+      /* ================= 9. PERSONA & HOUSEHOLD PLAYBOOK ================= */
+      const personaData = {
+        asset: {
+          us: '<strong>美国高利率（显著受益）：</strong>早期锁定 3%–4% 超低固定房贷的存量业主免受加息冲击，同时手握超 $3.13万亿 零售 MMF 与近 5% 美债享无风险现金流，叠加 AI 权益增值，财富进一步集中。',
+          cn: '<strong>中国低利率（分化承压）：</strong>高股息权益与长久期利率债受益于 10Y 国债下破 1.6%，但居民最大宗存量资产——房地产估值调整拖累家庭净资产，优质高息再投资标的稀缺。'
+        },
+        young: {
+          us: '<strong>美国高利率（最大受损者）：</strong>直面 <strong>7.23%</strong> 高房贷（锁定效应推高门槛）、<strong>22.36%</strong> 计息信用卡 APR、<strong>10.9%</strong> 学贷严重逾期与实际时薪 <strong>-0.7%</strong> 的全面挤压。',
+          cn: '<strong>中国低利率（负债减负但预期偏慎）：</strong>新购首套享 <strong>3.05% 利率 + 1% 财政贴息</strong> 历史低成本，房租同比 -0.6%；但核心痛点转为职场竞争与收入增长预期偏谨慎。'
+        },
+        retire: {
+          us: '<strong>美国高利率（名义现金流改善，但受通胀侵蚀）：</strong>4%+ 货币基金与近 5% 国债带来体面利息收入，但 3.7% CPI 与粘性医疗服务通胀仍大幅吞噬实际购买力。',
+          cn: '<strong>中国低利率（严峻“利息缩水”冲击）：</strong>国有大行 3 年定存从 2.6%–2.8% 腰斩至 <strong>1.25%</strong>（1Y 0.95%、余额宝 0.797%），百万本金年息缩水过半，需严防误入高风险伪固收陷阱。'
+        }
+      };
+
+      function renderPersona(key) {
+        const d = personaData[key];
+        document.getElementById('personaContent').innerHTML =
+          '<div class="callout rose" style="margin-bottom:12px;">' + d.us + '</div>' +
+          '<div class="callout emerald">' + d.cn + '</div>';
+        document.querySelectorAll('#personaTabs button').forEach(function (b) {
+          b.className = b.dataset.p === key ? 'btn active-pill' : 'btn';
+        });
+      }
+      document.querySelectorAll('#personaTabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () { renderPersona(btn.dataset.p); });
+      });
+      renderPersona('asset');
+
+      const playbookData = {
+        cn: '<ul class="detail-list">' +
+            '<li><strong>理财分层（破除唯定存论）：</strong>3–6 个月应急金留高流动性工具；1–3 年闲钱配置低波 R2 固收/短债/同业存单基金；长期资金适度多元配置红利低波与宽基，严防任何“保本高息(&gt;3.5%)”骗局。</li>' +
+            '<li><strong>负债管理（善用贴息、理性还贷）：</strong>刚需首套可利用 2026.10 起 1% 财政贴息（最长5年），但月供收入比宜控在 30%–35% 以内；存量高息负债若持续高于稳健理财收益，保留应急金后可适度提前还贷。</li>' +
+            '<li><strong>消费防御：</strong>在终端 CPI 温和(+0.6%)但部分科技硬件/上游涨价的环境下，优先投资技能升级与健康保障，避免非必要消费贷。</li></ul>',
+        us: '<ul class="detail-list">' +
+            '<li><strong>理财配置（锁定高息现金、控长债久期）：</strong>将闲置资金从近零息支票账户转入 <strong>4.0%+</strong> 政府 MMF / HYSA / 短债 T-Bills；鉴于 2027 点阵图指向 4.6%，采用短中期债券阶梯（Bond Ladder）严控长久期浮亏。</li>' +
+            '<li><strong>负债清零（消灭高息循环债）：</strong>计息信用卡 APR 达 <strong>22.36%</strong>、次级车贷 13%–21%，优先清偿等价于锁定 20%+ 税后无风险收益；购房切忌赌“明年大幅降息再转按揭”，须按 7.23% 测算安全垫。</li>' +
+            '<li><strong>现金流防御：</strong>面对实际时薪负增长(-0.7%)与 AI 重组裁员波动（11月 +71%），应急储备建议从 3 个月提高至 6–9 个月生活费，削减粘性非必需服务订阅。</li></ul>'
+      };
+      function renderPlaybook(region) {
+        document.getElementById('playbookContent').innerHTML = playbookData[region];
+        document.getElementById('pbCnBtn').className = region === 'cn' ? 'btn active-pill' : 'btn';
+        document.getElementById('pbUsBtn').className = region === 'us' ? 'btn active-pill' : 'btn';
+      }
+      document.getElementById('pbCnBtn').addEventListener('click', function () { renderPlaybook('cn'); });
+      document.getElementById('pbUsBtn').addEventListener('click', function () { renderPlaybook('us'); });
+      renderPlaybook('cn');
+
+      /* ================= 10. OIL ANIMATED CHART & ELASTICITY ================= */
+      const oilPts = [
+        { x: 0, b: 80.56, w: 76.60, lbl: '2024均价' },
+        { x: 1, b: 74.58, w: 70.12, lbl: '2024年底' },
+        { x: 2, b: 69.04, w: 65.40, lbl: '2025均价' },
+        { x: 3, b: 61.35, w: 57.26, lbl: '2025年底' },
+        { x: 4, b: 101.0, w: 86.0, lbl: '2026.03封锁' },
+        { x: 5, b: 126.41, w: 114.58, lbl: '2026.04.30峰值' },
+        { x: 6, b: 73.74, w: 69.63, lbl: '2026.06停火' },
+        { x: 7, b: 118.0, w: 101.41, lbl: '2026.10复燃' },
+        { x: 8, b: 86.18, w: 78.34, lbl: '2026.12.16' },
+        { x: 9, b: 85.00, w: 78.85, lbl: '2027F(EIA)', proj: true }
+      ];
+      const oilMeta = {
+        all: { lo: 0, hi: 9, text: '<strong>2024–2027F 全景：</strong>2025 年因 OPEC+ 退坡与美油增产跌至 $61.35；2026 年 2 月底伊朗战争引发史上最大断供（-1,010 万桶/日），4 月 30 日 Brent 冲顶 <strong>$126.41</strong>；12 月 16 日回稳至 <strong>$86.18 / $78.34</strong>，2027 年 EIA 预测均值 $85.00。' },
+        glut25: { lo: 2, hi: 3, text: '<strong>2025 过剩周期：</strong>OPEC+ 提前解除 220 万桶/日自愿减产，美国产量升至 1,370 万桶/日，Brent 全年跌 17.74% 收于 <strong>$61.35</strong>，WTI 收 <strong>$57.26</strong>。' },
+        hormuz: { lo: 3.8, hi: 5.2, text: '<strong>2026.02–04 霍尔木兹封锁冲顶：</strong>2 月 28 日美以空袭伊朗，海峡日通行量从 2,000 万桶暴跌至 270 万桶，3 月全球断供 <strong>1,010 万桶/日</strong>，4 月 30 日 Brent 触及 <strong>$126.41</strong>、WTI 触及 <strong>$114.58</strong>。' },
+        truce: { lo: 5.6, hi: 6.4, text: '<strong>2026.06 临时停火暴跌：</strong>美伊经斡旋短暂达成停火协议，油轮恢复通行，6 月 24 日 Brent 急跌至 <strong>$73.74</strong>、WTI 跌破 $70 至 <strong>$69.63</strong>。' },
+        reignite: { lo: 6.7, hi: 7.4, text: '<strong>2026.10 停火破裂二次冲高：</strong>美军恢复封锁与最严制裁，10 月商船遇袭频发，Brent 二度逼近 <strong>$118</strong>、WTI 破百至 <strong>$101.41</strong>，彻底锁定美联储加息路径。' },
+        destruct: { lo: 7.7, hi: 9, text: '<strong>2026.12 需求破坏主导回落：</strong>高油价+高利率造成 2026 全球需求萎缩 <strong>230–270 万桶/日</strong>，12 月 16 日 Brent 收 <strong>$86.18</strong>、WTI 收 <strong>$78.34</strong>，IEA 预计 2027 转为日均过剩 250 万桶。' }
+      };
+      let activeOil = 'all', oilProg = 1, oilRaf = null;
+
+      function drawOilChart() {
+        const canvas = document.getElementById('oilCanvas');
+        if (!canvas) return;
+        const parent = canvas.parentElement;
+        const dpr = window.devicePixelRatio || 1;
+        const w = parent.clientWidth || 700, h = parent.clientHeight || 310;
+        canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+        const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
+        const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+        const gridCol = isDark ? 'rgba(148,163,184,0.16)' : 'rgba(15,23,42,0.10)';
+        const txtCol = isDark ? '#94a3b8' : '#64748b';
+        ctx.clearRect(0, 0, w, h);
+        const pad = { l: 50, r: 28, t: 26, b: 38 };
+        const cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
+        function xOf(i) { return pad.l + (i / 9) * cw; }
+        function yOf(v) { return pad.t + ch - ((v - 45) / 90) * ch; }
+
+        if (activeOil !== 'all') {
+          const m = oilMeta[activeOil];
+          ctx.fillStyle = isDark ? 'rgba(251,191,36,0.15)' : 'rgba(217,119,6,0.12)';
+          ctx.fillRect(xOf(m.lo), pad.t, Math.max(12, xOf(m.hi) - xOf(m.lo)), ch);
+        }
+
+        ctx.font = '11px system-ui, sans-serif'; ctx.fillStyle = txtCol; ctx.strokeStyle = gridCol; ctx.lineWidth = 1;
+        [50, 70, 90, 110, 130].forEach(function (v) {
+          const yy = yOf(v);
+          ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(w - pad.r, yy); ctx.stroke();
+          ctx.fillText('$' + v, 8, yy + 4);
+        });
+        oilPts.forEach(function (pt, idx) {
+          if (w < 540 && idx % 2 === 1 && idx !== 8) return;
+          ctx.fillText(pt.lbl, xOf(idx) - 24, h - 12);
+        });
+
+        const maxSeg = oilProg * (oilPts.length - 1);
+        function drawSeries(key, col, width) {
+          for (let i = 0; i < oilPts.length - 1; i++) {
+            if (i >= maxSeg) break;
+            const f = Math.min(1, maxSeg - i);
+            const p0 = oilPts[i], p1 = oilPts[i + 1];
+            ctx.beginPath();
+            ctx.setLineDash(p1.proj ? [5, 4] : []);
+            ctx.strokeStyle = col; ctx.lineWidth = width;
+            ctx.moveTo(xOf(i), yOf(p0[key]));
+            ctx.lineTo(xOf(i + f), yOf(p0[key] + f * (p1[key] - p0[key])));
+            ctx.stroke();
+          }
+          ctx.setLineDash([]);
+        }
+        drawSeries('b', '#fb7185', 2.8);
+        drawSeries('w', '#38bdf8', 2.2);
+
+        // Legend & Key Labels
+        ctx.fillStyle = '#fb7185'; ctx.fillRect(pad.l + 8, 8, 12, 4);
+        ctx.fillStyle = txtCol; ctx.fillText('Brent 布伦特', pad.l + 25, 13);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(pad.l + 115, 8, 12, 4);
+        ctx.fillStyle = txtCol; ctx.fillText('WTI 轻质原油', pad.l + 132, 13);
+
+        if (maxSeg >= 5) {
+          ctx.fillStyle = '#fb7185'; ctx.font = 'bold 11.5px system-ui, sans-serif';
+          ctx.fillText('$126.41', xOf(5) - 22, yOf(126.41) - 8);
+        }
+        if (maxSeg >= 8) {
+          ctx.fillStyle = '#fb7185'; ctx.fillText('$86.18', xOf(8) - 18, yOf(86.18) - 10);
+          ctx.fillStyle = '#38bdf8'; ctx.fillText('$78.34', xOf(8) - 18, yOf(78.34) + 16);
+        }
+      }
+
+      document.getElementById('playOilBtn').addEventListener('click', function () {
+        if (oilRaf) cancelAnimationFrame(oilRaf);
+        oilProg = 0;
+        function step() {
+          oilProg += 0.018;
+          if (oilProg >= 1) { oilProg = 1; drawOilChart(); oilRaf = null; return; }
+          drawOilChart(); oilRaf = requestAnimationFrame(step);
+        }
+        oilRaf = requestAnimationFrame(step);
+      });
+      document.getElementById('resetOilBtn').addEventListener('click', function () {
+        if (oilRaf) cancelAnimationFrame(oilRaf);
+        oilProg = 1; activeOil = 'all';
+        document.querySelectorAll('#oilPills button').forEach(function (b) { b.className = b.dataset.oil === 'all' ? 'btn active-pill' : 'btn'; });
+        document.getElementById('oilDetailBox').innerHTML = oilMeta.all.text;
+        drawOilChart();
+      });
+      document.querySelectorAll('#oilPills button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeOil = btn.dataset.oil;
+          document.querySelectorAll('#oilPills button').forEach(function (b) { b.className = b.dataset.oil === activeOil ? 'btn active-pill' : 'btn'; });
+          document.getElementById('oilDetailBox').innerHTML = oilMeta[activeOil].text;
+          oilProg = 1; drawOilChart();
+        });
+      });
+
+      function updateOilElasticity() {
+        const d = parseFloat(document.getElementById('oilDeltaSlider').value);
+        const sign = d >= 0 ? '+' : '';
+        document.getElementById('oilDeltaVal').textContent = sign + '$' + d + ' / 桶';
+        const gas = (d / 10) * 0.275;
+        const cpi = (d / 10) * 0.45;
+        const cn = (d / 10) * 0.46;
+        const gEl = document.getElementById('oilGasOut');
+        gEl.textContent = (gas >= 0 ? '+$' : '-$') + Math.abs(gas).toFixed(2) + '/加仑';
+        gEl.className = gas > 0 ? 'val text-rose' : 'val text-emerald';
+        document.getElementById('oilCpiOut').textContent = (cpi >= 0 ? '+' : '') + cpi.toFixed(2) + ' pp';
+        document.getElementById('oilCnOut').textContent = (cn >= 0 ? '+¥' : '-¥') + Math.abs(cn).toFixed(2) + '/升';
+      }
+      document.getElementById('oilDeltaSlider').addEventListener('input', updateOilElasticity);
+      updateOilElasticity();
+
+      /* ================= 11. GOLD ANIMATED CHART & PHASE TABS ================= */
+      const goldPts = [
+        { lbl: '2022底', usd: 1824, cny: 410 },
+        { lbl: '2023底', usd: 2063, cny: 480 },
+        { lbl: '2024底', usd: 2624.5, cny: 614.8 },
+        { lbl: '2025底', usd: 4318.2, cny: 974.9 },
+        { lbl: '2026.01.29峰值', usd: 5598.6, cny: 1256.0 },
+        { lbl: '2026.09底', usd: 4176.3, cny: 907.3 },
+        { lbl: '2026.11.20低点', usd: 3538.6, cny: 764.5 },
+        { lbl: '2026.12.16', usd: 3658.0, cny: 795.9 }
+      ];
+      let goldUnit = 'usd', goldProg = 1, goldRaf = null;
+
+      function drawGoldChart() {
+        const canvas = document.getElementById('goldCanvas');
+        if (!canvas) return;
+        const parent = canvas.parentElement;
+        const dpr = window.devicePixelRatio || 1;
+        const w = parent.clientWidth || 700, h = parent.clientHeight || 310;
+        canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+        const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
+        const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+        const gridCol = isDark ? 'rgba(148,163,184,0.16)' : 'rgba(15,23,42,0.10)';
+        const txtCol = isDark ? '#94a3b8' : '#64748b';
+        ctx.clearRect(0, 0, w, h);
+
+        const pad = { l: 56, r: 30, t: 24, b: 38 };
+        const cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
+        const isUsd = goldUnit === 'usd';
+        const minV = isUsd ? 1500 : 350, maxV = isUsd ? 6000 : 1350;
+        function xOf(i) { return pad.l + (i / (goldPts.length - 1)) * cw; }
+        function yOf(v) { return pad.t + ch - ((v - minV) / (maxV - minV)) * ch; }
+
+        ctx.font = '11px system-ui, sans-serif'; ctx.fillStyle = txtCol; ctx.strokeStyle = gridCol; ctx.lineWidth = 1;
+        const ticks = isUsd ? [2000, 3000, 4000, 5000, 6000] : [400, 600, 800, 1000, 1200];
+        ticks.forEach(function (v) {
+          const yy = yOf(v);
+          ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(w - pad.r, yy); ctx.stroke();
+          ctx.fillText(isUsd ? '$' + v : '¥' + v, 6, yy + 4);
+        });
+        goldPts.forEach(function (pt, idx) {
+          if (w < 560 && idx % 2 === 1 && idx !== 7) return;
+          ctx.fillText(pt.lbl, xOf(idx) - 24, h - 12);
+        });
+
+        const maxSeg = goldProg * (goldPts.length - 1);
+        ctx.beginPath();
+        ctx.moveTo(xOf(0), yOf(minV));
+        for (let i = 0; i < goldPts.length; i++) {
+          const val = goldPts[i][goldUnit];
+          if (i <= maxSeg) {
+            ctx.lineTo(xOf(i), yOf(val));
+          } else if (i - 1 < maxSeg) {
+            const f = maxSeg - (i - 1);
+            const v0 = goldPts[i - 1][goldUnit];
+            ctx.lineTo(xOf(i - 1 + f), yOf(v0 + f * (val - v0)));
+            ctx.lineTo(xOf(i - 1 + f), yOf(minV));
+            break;
+          }
+        }
+        if (goldProg >= 1) ctx.lineTo(xOf(goldPts.length - 1), yOf(minV));
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + ch);
+        grad.addColorStop(0, isDark ? 'rgba(251,191,36,0.34)' : 'rgba(217,119,6,0.24)');
+        grad.addColorStop(1, 'rgba(251,191,36,0.01)');
+        ctx.fillStyle = grad; ctx.fill();
+
+        ctx.beginPath();
+        for (let i = 0; i < goldPts.length; i++) {
+          const val = goldPts[i][goldUnit];
+          if (i === 0) ctx.moveTo(xOf(0), yOf(val));
+          else if (i <= maxSeg) ctx.lineTo(xOf(i), yOf(val));
+          else if (i - 1 < maxSeg) {
+            const f = maxSeg - (i - 1);
+            const v0 = goldPts[i - 1][goldUnit];
+            ctx.lineTo(xOf(i - 1 + f), yOf(v0 + f * (val - v0)));
+            break;
+          }
+        }
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.8; ctx.stroke();
+
+        // Key Dots & Annotations
+        [3, 4, 6, 7].forEach(function (idx) {
+          if (idx > maxSeg) return;
+          const v = goldPts[idx][goldUnit];
+          const px = xOf(idx), py = yOf(v);
+          ctx.beginPath(); ctx.arc(px, py, idx === 4 || idx === 7 ? 5 : 3.8, 0, Math.PI * 2);
+          ctx.fillStyle = idx === 4 ? '#fb7185' : (idx === 7 ? '#38bdf8' : '#fbbf24');
+          ctx.fill();
+          ctx.font = 'bold 11.5px system-ui, sans-serif';
+          const tag = isUsd ? '$' + Math.round(v).toLocaleString() : '¥' + v.toFixed(1);
+          ctx.fillText(tag, px - 24, idx === 6 ? py + 17 : py - 10);
+        });
+      }
+
+      document.getElementById('playGoldBtn').addEventListener('click', function () {
+        if (goldRaf) cancelAnimationFrame(goldRaf);
+        goldProg = 0;
+        function step() {
+          goldProg += 0.018;
+          if (goldProg >= 1) { goldProg = 1; drawGoldChart(); goldRaf = null; return; }
+          drawGoldChart(); goldRaf = requestAnimationFrame(step);
+        }
+        goldRaf = requestAnimationFrame(step);
+      });
+      document.getElementById('goldUnitBtn').addEventListener('click', function () {
+        goldUnit = goldUnit === 'usd' ? 'cny' : 'usd';
+        this.textContent = goldUnit === 'usd' ? '当前：美元 XAU/USD' : '当前：人民币 Au99.99';
+        document.getElementById('goldChartTitle').textContent = goldUnit === 'usd'
+          ? '2022–2026.12 现货黄金（XAU/USD，美元/盎司）历史级过山车'
+          : '2022–2026.12 上海金（Au99.99，人民币元/克）历史级过山车';
+        drawGoldChart();
+      });
+
+      const goldPhaseData = {
+        hike: '<strong>加息期（并非必然下跌，1994 年以来 5 轮中 4 轮收涨）：</strong>若加息滞后于通胀或伴随央行购金（如 2004–2006 涨 +53%、2022–2023 涨 +10.2%），黄金反而走强；但若鹰派超预期推高 TIPS 实际利率与美元（如 2026 H2），金价显著承压。',
+        pause: '<strong>高息暂停期（前震荡、后走强）：</strong>政策利率见顶后 1–3 个月方向偏模糊，但 12 个月维度往往显著跑赢股债（如 2007 停加后 12M 涨 +19%），为降息主升浪蓄势。',
+        soft: '<strong>预防式降息（温和稳步上涨）：</strong>经济软着陆叠加机会成本下降，驱动黄金稳健上行（如 2019 下半年、2024 下半年），但风险偏好回暖会分流部分避险买盘。',
+        recess: '<strong>衰退式降息（爆发力最强的主升浪）：</strong>危机爆发后大幅降息+QE 将实际利率压至零或负值，系统性避险叠加货币超发推动黄金创历史级大涨（2008–2011 冲顶 $1,921、2020 冲顶 $2,075）。'
+      };
+      function renderGoldPhase(k) {
+        document.getElementById('goldPhaseBox').innerHTML = goldPhaseData[k];
+        document.querySelectorAll('#goldPhaseTabs button').forEach(function (b) {
+          b.className = b.dataset.gp === k ? 'btn active-pill' : 'btn';
+        });
+      }
+      document.querySelectorAll('#goldPhaseTabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () { renderGoldPhase(btn.dataset.gp); });
+      });
+      renderGoldPhase('hike');
+      window.addEventListener('resize', function () { drawOilChart(); drawGoldChart(); });
+      drawOilChart();
+      drawGoldChart();
+
+      /* ================= 12. SOURCES TOGGLE ================= */
+      const srcPanel = document.getElementById('sourcesPanel');
+      const srcBtn = document.getElementById('toggleSourcesBtn');
+      srcBtn.addEventListener('click', function () {
+        const hidden = srcPanel.style.display === 'none';
+        srcPanel.style.display = hidden ? 'grid' : 'none';
+        srcBtn.textContent = hidden ? '收起信源列表' : '展开信源列表';
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -4,6 +4,25 @@
   "updatedAt": "2026-12-18",
   "projects": [
     {
+      "id": "macro-research",
+      "name": "全球宏观与大类资产深度研究",
+      "description": "基于多维度 Swarm 调研的宏观央行政策、利率周期、股债汇商品（石油/黄金）及中美地产民生交互式动画研报库。",
+      "status": "active",
+      "tags": ["Macro", "Fed", "PBOC", "Equities", "Real Estate", "Oil", "Gold"],
+      "docs": [
+        {
+          "id": "interest-rate-cycle-2026",
+          "title": "全球加息降息周期全景深度分析（含石油与黄金专题）",
+          "summary": "6路 Swarm 截至 2026 年 12 月 16 日实证研究：覆盖美联储二次加息（4.00%–4.25%）与中国适度宽松（5Y LPR 3.50%）错位、动态粒子传导引擎、泰勒规则与 DCF/ERP/30年月供/Cap Rate 模拟器、1979–2027E 历史周期动画、2026 霍尔木兹油价冲击与黄金 $5,598 过山车复盘。",
+          "category": "animation",
+          "format": "html",
+          "path": "projects/macro-research/reports/interest-rate-cycle-2026.html",
+          "date": "2026-12-17",
+          "featured": true
+        }
+      ]
+    },
+    {
       "id": "dgx-spark-64gb-agent-arch",
       "name": "DGX Spark 64GB 多功能 AI Agent 架构",
       "description": "基于 NVIDIA DGX Spark 64GB（GB10 Grace Blackwell · 59.60 GiB UMA · 273 GB/s · ARM64）的多功能高可玩性 AI Agent 全栈交互式动画架构、模型编排调度、开源模型内存沙盘与 Agent 选型对比报告。",
