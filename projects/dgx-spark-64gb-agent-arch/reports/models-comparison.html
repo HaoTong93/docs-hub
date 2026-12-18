@@ -1,0 +1,2478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVIDIA DGX Spark 64GB 全场景多模态与 Agent 协同对比报告</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0b0f17;
+      --content: #111827;
+      --card: #151c2c;
+      --border: #253047;
+      --card-border: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #7dd3fc;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #10b981;
+      --chart-3: #8b5cf6;
+      --chart-4: #f59e0b;
+      --chart-5: #ec4899;
+      --chart-6: #06b6d4;
+    }
+    html.light {
+      color-scheme: light;
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --code-foreground: #0369a1;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #7c3aed;
+      --chart-4: #d97706;
+      --chart-5: #db2777;
+      --chart-6: #0891b2;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background-color: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    svg text { font-size: 12px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; padding: 1px 4px; border-radius: 4px; background: var(--content); color: var(--code-foreground); }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Layout & Spacing */
+    .max-w-7xl { max-width: 80rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-\[320px\] { max-width: 320px; }
+    .min-w-\[540px\] { min-width: 540px; }
+    .min-w-0 { min-width: 0; }
+    .w-full { width: 100%; }
+    .w-2\.5 { width: 0.625rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-4 { height: 1rem; }
+    .h-6 { height: 1.5rem; }
+    .h-8 { height: 2rem; }
+    .h-full { height: 100%; }
+    .h-auto { height: auto; }
+    .max-h-28 { max-height: 7rem; }
+    .max-h-\[85vh\] { max-height: 85vh; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .m-0 { margin: 0; }
+    .ml-1\.5 { margin-left: 0.375rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .p-0 { padding: 0; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .col-span-5 { grid-column: span 5 / span 5; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-x-4 { column-gap: 1rem; }
+    .gap-y-1 { row-gap: 0.25rem; }
+    .gap-y-2 { row-gap: 0.5rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-3\.5 > * + * { margin-top: 0.875rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .divide-y > * + * { border-top: 1px solid var(--card-border); }
+    table th, table td { border-color: var(--card-border); }
+
+    .hidden { display: none; }
+    .relative { position: relative; }
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-4 { top: 1rem; }
+    .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .whitespace-pre-wrap { white-space: pre-wrap; }
+    .break-all { word-break: break-all; }
+
+    /* Typography & Surfaces */
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .leading-relaxed { line-height: 1.625; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-sm { border-radius: 0.125rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-collapse { border-collapse: collapse; }
+    .last\:border-0:last-child { border: 0; }
+    .cursor-pointer { cursor: pointer; }
+    .transition { transition: all 0.15s ease; }
+
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--content\)\] { background-color: var(--content); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-black\/50 { background-color: rgba(0, 0, 0, 0.5); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--code-foreground\)\] { color: var(--code-foreground); }
+    .text-\[var\(--link\)\] { color: var(--link); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+    .placeholder\:text-\[var\(--placeholder\)\]::placeholder { color: var(--placeholder); }
+    .focus\:outline-none:focus { outline: none; border-color: var(--primary); }
+    .hover\:bg-\[var\(--content\)\]:hover { background-color: var(--content); }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .hover\:border-\[var\(--muted-foreground\)\]:hover { border-color: var(--muted-foreground); }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .hover\:underline:hover { text-decoration: underline; }
+
+    .badge-sweet { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent); }
+    .badge-tight { background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent); }
+    .badge-light { background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent); }
+    .badge-nofit { background: color-mix(in srgb, var(--error) 15%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 35%, transparent); }
+    .tint-primary { background: color-mix(in srgb, var(--primary) 10%, transparent); border-color: color-mix(in srgb, var(--primary) 32%, transparent); }
+    .tint-success { background: color-mix(in srgb, var(--success) 10%, transparent); border-color: color-mix(in srgb, var(--success) 32%, transparent); }
+    .tint-warning { background: color-mix(in srgb, var(--warning) 10%, transparent); border-color: color-mix(in srgb, var(--warning) 32%, transparent); }
+    .tint-error { background: color-mix(in srgb, var(--error) 10%, transparent); border-color: color-mix(in srgb, var(--error) 32%, transparent); }
+    .row-selected { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:flex { display: flex; }
+      .sm\:inline { display: inline; }
+      .sm\:hidden { display: none; }
+      .sm\:col-span-4 { grid-column: span 4 / span 4; }
+      .sm\:col-span-6 { grid-column: span 6 / span 6; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:gap-3 { gap: 0.75rem; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:w-56 { width: 14rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:flex-row { flex-direction: row; }
+      .md\:items-center { align-items: center; }
+      .md\:justify-between { justify-content: space-between; }
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+    @media (min-width: 1280px) {
+      .xl\:block { display: block; }
+      .xl\:hidden { display: none; }
+      .xl\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .xl\:col-span-4 { grid-column: span 4 / span 4; }
+      .xl\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+    button { background: transparent; border: none; }
+    button.border { border: 1px solid var(--border); }
+    button.bg-\[var\(--primary\)\] { background-color: var(--primary); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 min-w-0">
+
+    <!-- Header & Hardware Baseline Strip -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">2026.12 全场景升级版</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)]">GB10 Blackwell · OpenClaw / NemoClaw / ComfyUI MCP</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+            NVIDIA DGX Spark 64GB 多模型 · 多模态（图/视/音/OCR）· Agent 协同报告
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            覆盖 33 款开源模型（LLM / VLM / 图像 / 视频 / 语音 / OCR）在 ~55 GiB 净内存下的同框常驻、串行接力与 Agent 沙盒编排对比。
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="themeToggleBtn" type="button" onclick="document.documentElement.classList.toggle('light')"
+            class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">
+            切换明/暗主题
+          </button>
+          <button id="openSimQuickBtn" type="button"
+            class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+            打开联合内存沙盘
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Hardware KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-1">
+        <div class="border border-[var(--card-border)] rounded-lg p-3 bg-[var(--content)]">
+          <div class="text-xs text-[var(--muted-foreground)]">净可用统一内存</div>
+          <div class="text-base sm:text-lg font-bold tabular-nums mt-0.5 text-[var(--foreground)]">~55–56 GiB</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">物理 59.6 GiB · 同框协同关键上限</div>
+        </div>
+        <div class="border border-[var(--card-border)] rounded-lg p-3 bg-[var(--content)]">
+          <div class="text-xs text-[var(--muted-foreground)]">带宽墙 vs FP4 算力</div>
+          <div class="text-base sm:text-lg font-bold tabular-nums mt-0.5 text-[var(--foreground)]">273 GB/s · 1 PFLOP</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">MoE 达 60–144 tok/s · 利好生图/MTP</div>
+        </div>
+        <div class="border border-[var(--card-border)] rounded-lg p-3 bg-[var(--content)]">
+          <div class="text-xs text-[var(--muted-foreground)]">多模态常驻甜点</div>
+          <div class="text-base sm:text-lg font-bold tabular-nums mt-0.5 text-[var(--foreground)]">大脑 + 图 + 音/OCR</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">35B-A3B (18G) + Z-Image (14G) + OCR (7.5G)</div>
+        </div>
+        <div class="border border-[var(--card-border)] rounded-lg p-3 bg-[var(--content)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Agent 编排与安全</div>
+          <div class="text-base sm:text-lg font-bold tabular-nums mt-0.5 text-[var(--foreground)]">OpenClaw + OpenShell</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">NemoClaw 沙盒 · ComfyUI MCP 闭环</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Tab Navigation -->
+    <nav aria-label="Report sections" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap no-scrollbar pb-1 border-b border-[var(--border)]">
+      <button data-tab="matrix" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]">
+        1. 全景多维对比矩阵 (33)
+      </button>
+      <button data-tab="charts" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+        2. 象限 · 媒体容量 · 雷达 PK
+      </button>
+      <button data-tab="scenarios" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+        3. 八大多模态 + Agent 场景
+      </button>
+      <button data-tab="simulator" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+        4. Agent + 多模态联合沙盘
+      </button>
+    </nav>
+
+    <!-- TAB 1: MATRIX -->
+    <section id="tab-matrix" class="tab-panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button data-tier="all" class="tier-pill px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">全部 (33)</button>
+            <button data-tier="sweet" class="tier-pill px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer border border-[var(--border)] text-[var(--muted-foreground)]">黄金甜点/主力</button>
+            <button data-tier="tight" class="tier-pill px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer border border-[var(--border)] text-[var(--muted-foreground)]">极限/须串行</button>
+            <button data-tier="light" class="tier-pill px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer border border-[var(--border)] text-[var(--muted-foreground)]">轻量常驻组件</button>
+            <button data-tier="nofit" class="tier-pill px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer border border-[var(--border)] text-[var(--muted-foreground)]">单机禁区 (OOM)</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="toggleExtraFilters" type="button" class="sm:hidden px-2.5 py-1 rounded-md text-xs border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">
+              筛选模态/排序
+            </button>
+            <input id="searchInput" type="search" placeholder="搜索模型 / 生图 / 视频 / Agent..."
+              class="w-full sm:w-56 px-3 py-1.5 rounded-lg text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="extraFiltersRow" class="hidden sm:flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+              模态
+              <select id="modFilter" class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] text-xs">
+                <option value="all">全部模态</option>
+                <option value="Text">纯文本 / Coding</option>
+                <option value="VLM">视觉理解 (VLM)</option>
+                <option value="Image">图像生成 (Image)</option>
+                <option value="Video">视频生成 (Video)</option>
+                <option value="AudioOCR">语音 / 全模态 / OCR</option>
+              </select>
+            </label>
+            <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+              架构
+              <select id="archFilter" class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] text-xs">
+                <option value="all">全部架构</option>
+                <option value="MoE">稀疏 MoE</option>
+                <option value="Dense">稠密 Dense</option>
+                <option value="Diffusion">扩散 DiT (图/视频)</option>
+                <option value="AudioOCR">语音 / OCR / Omni</option>
+                <option value="Embedding">向量检索</option>
+              </select>
+            </label>
+            <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+              引擎
+              <select id="engineFilter" class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] text-xs">
+                <option value="all">全部引擎</option>
+                <option value="vLLM/SGLang">vLLM / SGLang</option>
+                <option value="llama.cpp">llama.cpp</option>
+                <option value="ComfyUI">ComfyUI / Diffusers</option>
+                <option value="Audio/OCR">vLLM-Omni / 本地音频</option>
+              </select>
+            </label>
+          </div>
+          <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+            排序
+            <select id="sortSelect" class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] text-xs">
+              <option value="recommend">综合推荐序</option>
+              <option value="weight_asc">内存占用从小到大</option>
+              <option value="headroom_desc">剩余协同空间从大到小</option>
+              <option value="speed_desc">LLM 速度从高到低</option>
+              <option value="overall_desc">综合能力总分从高到低</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Master-Detail Layout -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+        <div class="xl:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]">
+                  <th class="py-2.5 px-3 font-medium whitespace-nowrap">模型 & 模态类别</th>
+                  <th class="py-2.5 px-2.5 font-medium whitespace-nowrap">64GB 定位</th>
+                  <th class="py-2.5 px-2.5 font-medium whitespace-nowrap text-right">占用 (GB)</th>
+                  <th class="py-2.5 px-2.5 font-medium whitespace-nowrap text-right">余量 (GiB)</th>
+                  <th class="py-2.5 px-2.5 font-medium whitespace-nowrap text-right">速度 / 性能</th>
+                  <th class="py-2.5 px-2.5 font-medium whitespace-nowrap">协同 / 上下文</th>
+                  <th class="py-2.5 px-3 font-medium whitespace-nowrap">Agent 配合角色</th>
+                </tr>
+              </thead>
+              <tbody id="modelTableBody" class="divide-y divide-[var(--card-border)]"></tbody>
+            </table>
+          </div>
+          <div class="px-3 py-2 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+            <span id="tableCountText">显示 33 个模型 · 点击任意行查看架构、Agent 配合与启动命令</span>
+            <span>注：媒体/扩散模型按“含编码器与 VAE 的工作集占用”评估余量</span>
+          </div>
+        </div>
+
+        <aside id="detailPanelDesktop" class="hidden xl:block xl:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 sticky top-4">
+          <div id="detailContentDesktop"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: VISUAL CHARTS -->
+    <section id="tab-charts" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Scatter Chart: LLM Memory vs Speed -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">对话/推理模型象限图：权重占用 vs 生成速度</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">
+                横轴为 4-bit/NVFP4 权重大小，纵轴为单流生成速度；虚线标出 vLLM 0.75 安全线（44.7 GiB）与单机净上限（55 GiB）。
+              </p>
+            </div>
+            <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer">
+              <input id="toggleMtpBoost" type="checkbox" checked class="accent-[var(--primary)]" />
+              显示 MTP/投机采样加速上限
+            </label>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <div id="scatterChartWrap" class="min-w-[540px]"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--chart-1);"></span> 黄金甜点 (MoE)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--chart-2);"></span> 甜点 (Dense)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--chart-4);"></span> 极限调优 (70B–80B)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--error);"></span> 单机不可用 (OOM)</span>
+          </div>
+        </div>
+
+        <!-- Multi-Dimension Radar PK -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">多模型 6 维能力雷达 PK</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">勾选 2–4 个模型同台对比（相对评分 0–100，含语言大脑与多模态方案）</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-preset="sweet3" class="preset-pk px-2.5 py-1 rounded text-xs border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer text-[var(--foreground)]">甜点三强 PK</button>
+            <button data-preset="vlm" class="preset-pk px-2.5 py-1 rounded text-xs border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer text-[var(--foreground)]">多模态 Agent 大脑</button>
+            <button data-preset="coding" class="preset-pk px-2.5 py-1 rounded text-xs border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer text-[var(--foreground)]">编程 Agent PK</button>
+            <button data-preset="ceiling" class="preset-pk px-2.5 py-1 rounded text-xs border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer text-[var(--foreground)]">80B 极限 vs 35B</button>
+          </div>
+          <div id="radarCheckboxes" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto p-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)]"></div>
+          <div id="radarChartWrap" class="w-full flex justify-center"></div>
+          <div id="radarLegend" class="flex flex-wrap justify-center gap-3 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Multimodal (Image/Video/Audio/OCR) Capacity Bar Chart -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">图片 · 视频 · 语音 · OCR 模型工作集占存对比（vs 同框大脑红线）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              判断标准：若媒体模型 ≤ 30 GB，可与 18 GB 主力大脑（如 <code>Qwen3.5-35B</code> / <code>Muse Glimmer</code>）<b>同框常驻</b>；若 &gt; 32 GB，则需与 Agent <b>串行接力切换</b>。
+            </p>
+          </div>
+        </div>
+        <div id="mediaBarChart" class="space-y-2 text-xs"></div>
+      </div>
+
+      <!-- UMA Multi-Model Scheduling & Engine Comparison -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">64GB UMA 多模型 + Agent 调度架构与引擎避坑对比</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="overflow-x-auto border border-[var(--card-border)] rounded-lg">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[var(--content)] border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                  <th class="p-2.5 font-medium">协同调度策略</th>
+                  <th class="p-2.5 font-medium">适用场景</th>
+                  <th class="p-2.5 font-medium">UMA 稳定性与实操要点</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                <tr>
+                  <td class="p-2.5 font-semibold text-[var(--success)]">同框常驻池 (Co-Resident)</td>
+                  <td class="p-2.5">总占用 ≤ 42 GB（如 35B 大脑 + Z-Image + OCR + 语音）</td>
+                  <td class="p-2.5 text-[var(--muted-foreground)]">最优！vLLM 需加 <code>--enforce-eager</code> 省 10G 图缓存并压低 <code>util=0.30–0.45</code></td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-[var(--primary)]">进程级串行接力 (Time-Share)</td>
+                  <td class="p-2.5">重型生图/视频（<code>FLUX.2 dev</code>、<code>Wan 2.2 A14B</code>、<code>LTX-2</code>）</td>
+                  <td class="p-2.5 text-[var(--muted-foreground)]">高可靠！阶段结束释放容器/<code>keep_alive=0</code> + <code>drop_caches</code> 再启下一模型</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-[var(--error)]">vLLM Sleep Mode Level 1</td>
+                  <td class="p-2.5">（传统双卡卸载到 CPU 内存）</td>
+                  <td class="p-2.5 text-[var(--error)]">在 Spark UMA <b>无效</b>！CPU 与 GPU 为同一池，卸载后占用零减少</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-[var(--warning)]">vLLM Sleep Mode Level 2</td>
+                  <td class="p-2.5">动态丢弃权重热切换</td>
+                  <td class="p-2.5 text-[var(--muted-foreground)]">部分 GB10 构建在 <code>wake_up()</code> 易崩或显存块残留，须用 <code>sparkDash</code> 监控</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="overflow-x-auto border border-[var(--card-border)] rounded-lg">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[var(--content)] border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                  <th class="p-2.5 font-medium">Agent / 引擎组件</th>
+                  <th class="p-2.5 font-medium">核心角色</th>
+                  <th class="p-2.5 font-medium">64GB 避坑配置</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                <tr>
+                  <td class="p-2.5 font-semibold text-[var(--foreground)]">OpenClaw + NemoClaw</td>
+                  <td class="p-2.5 text-[var(--muted-foreground)]">7×24 自主任务 + OpenShell 沙盒管控</td>
+                  <td class="p-2.5 text-[var(--muted-foreground)]">限定仅访问工作区与本地 <code>127.0.0.1</code> 端口，防越权误删</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-[var(--foreground)]">ComfyUI MCP Server</td>
+                  <td class="p-2.5 text-[var(--muted-foreground)]">让 LLM 直接编排 FLUX / Wan 工作流并看图质检</td>
+                  <td class="p-2.5 text-[var(--warning)]">必加 <code>--disable-async-offload --disable-pinned-memory</code> 防双倍内存</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-[var(--foreground)]">vLLM / SGLang</td>
+                  <td class="p-2.5 text-[var(--muted-foreground)]">高并发 / MTP (<code>DFlash2</code>) / 前缀复用</td>
+                  <td class="p-2.5 text-[var(--muted-foreground)]">单模型 <code>util=0.75</code>，多模型同框 <code>util=0.35 --enforce-eager</code> + FP8 KV</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-[var(--foreground)]">llama.cpp / Ollama</td>
+                  <td class="p-2.5 text-[var(--muted-foreground)]">单人开箱即用 / 80B 极限 / <code>keep_alive=0</code> 快速卸载</td>
+                  <td class="p-2.5 text-[var(--success)]">精确占存无超额预留池，适合媒体接力时当可控大脑</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SCENARIOS (8 SCENARIOS WITH AGENT ORCHESTRATION) -->
+    <section id="tab-scenarios" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-4 space-y-2" id="scenarioList"></div>
+        <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4" id="scenarioDetail"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: JOINT MEMORY & AGENT SIMULATOR -->
+    <section id="tab-simulator" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Controls -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3.5">
+          <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">64GB Agent + 多模态联合内存沙盘</h2>
+
+          <div class="space-y-3 text-xs">
+            <label class="block space-y-1">
+              <span class="text-[var(--muted-foreground)] font-medium">1. 主力编排 / 推理大脑 (LLM / VLM)</span>
+              <select id="simModel" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]"></select>
+            </label>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="block space-y-1">
+                <span class="text-[var(--muted-foreground)] font-medium">2. 系统模式</span>
+                <select id="simOsMode" class="w-full px-2.5 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="headless">Headless 无头 (~3.5 GiB)</option>
+                  <option value="desktop">Desktop 桌面 (~5.5 GiB)</option>
+                </select>
+              </label>
+              <label class="block space-y-1">
+                <span class="text-[var(--muted-foreground)] font-medium">3. 引擎策略</span>
+                <select id="simEngine" class="w-full px-2.5 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="vllm75">vLLM (util=0.75)</option>
+                  <option value="vllm82">vLLM 极限 (util=0.82)</option>
+                  <option value="llamacpp">llama.cpp (精确分配)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="block space-y-1">
+                <span class="text-[var(--muted-foreground)] font-medium">4. 同框生图 / 视频工具</span>
+                <select id="simMedia" class="w-full px-2.5 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="0">不常驻媒体模型 (0 GiB)</option>
+                  <option value="9.0">+ FLUX.2-klein-4B 生图 (~9 GiB)</option>
+                  <option value="14.0">+ Z-Image-Turbo 生图 (~14 GiB)</option>
+                  <option value="14.0v">+ Wan 2.2-TI2V-5B 视频 (~14 GiB)</option>
+                  <option value="18.5">+ HunyuanVideo 1.5 视频 (~18.5 GiB)</option>
+                  <option value="32.0">+ FLUX.2 [dev] FP8 (~32 GiB · 应串行)</option>
+                  <option value="34.0">+ Wan 2.2 A14B 量化 (~34 GiB · 应串行)</option>
+                </select>
+              </label>
+              <label class="block space-y-1">
+                <span class="text-[var(--muted-foreground)] font-medium">5. 同框 RAG 向量检索</span>
+                <select id="simRag" class="w-full px-2.5 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="0">不挂载 (0 GiB)</option>
+                  <option value="3.5">+ BGE-M3 + Rerank (~3.5 GiB)</option>
+                  <option value="12.0">+ Qwen3-Emb-8B INT8 + Rerank (~12 GiB)</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Co-Resident Agent & OCR/Audio Checkboxes -->
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+              <div class="text-[var(--muted-foreground)] font-medium">6. 勾选同框协同 Agent / 感知插件：</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input id="simChkClaw" type="checkbox" checked class="accent-[var(--primary)]" />
+                  <span>OpenClaw / MCP 沙盒 (+1.5G)</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input id="simChkOcr" type="checkbox" class="accent-[var(--primary)]" />
+                  <span>DeepSeek-OCR-2 (+7.5G)</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input id="simChkVoice" type="checkbox" class="accent-[var(--primary)]" />
+                  <span>Qwen3-ASR + CosyVoice2 (+10G)</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input id="simChkEager" type="checkbox" checked class="accent-[var(--primary)]" />
+                  <span>--enforce-eager (省图缓存)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="block space-y-1">
+                <span class="text-[var(--muted-foreground)] font-medium">7. KV Cache 精度</span>
+                <select id="simKvDtype" class="w-full px-2.5 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="fp8">FP8 KV Cache (推荐)</option>
+                  <option value="bf16">BF16 KV Cache (2x)</option>
+                </select>
+              </label>
+              <div class="space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-[var(--muted-foreground)] font-medium">8. 并发路数</span>
+                  <span id="simConcLabel" class="font-mono tabular-nums font-semibold">1 路</span>
+                </div>
+                <input id="simConc" type="range" min="1" max="16" step="1" value="1" class="w-full accent-[var(--primary)]" />
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between">
+                <span class="text-[var(--muted-foreground)] font-medium">9. 单路上下文长度</span>
+                <span id="simCtxLabel" class="font-mono tabular-nums font-semibold text-[var(--foreground)]">64K tokens</span>
+              </div>
+              <input id="simCtx" type="range" min="4" max="512" step="4" value="64" class="w-full accent-[var(--primary)]" />
+              <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+                <span>4K</span><span>64K</span><span>128K</span><span>256K</span><span>512K</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Output Dashboard -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">联合工作流内存实时诊断（总物理池 59.60 GiB）</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">自动判断是否支持“零等待同框常驻”，或建议切换“串行接力模式”</p>
+            </div>
+            <span id="simStatusBadge" class="px-3 py-1 rounded-full text-xs font-semibold"></span>
+          </div>
+
+          <div class="space-y-2">
+            <div id="simBarWrap" class="w-full h-8 rounded-lg bg-[var(--content)] border border-[var(--border)] overflow-hidden flex relative"></div>
+            <div id="simBarLegend" class="flex flex-wrap gap-3 text-xs text-[var(--muted-foreground)]"></div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">联合总占用</div>
+              <div id="simTotalMem" class="text-base font-bold tabular-nums mt-0.5"></div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">剩余缓冲余量</div>
+              <div id="simRemainMem" class="text-base font-bold tabular-nums mt-0.5"></div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">KV Cache 占用</div>
+              <div id="simKvMem" class="text-base font-bold tabular-nums mt-0.5"></div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">大脑生成速度</div>
+              <div id="simSpeedOut" class="text-base font-bold tabular-nums mt-0.5"></div>
+            </div>
+          </div>
+
+          <div id="simAdviceBox" class="p-3 rounded-lg border text-xs space-y-1.5"></div>
+          <div class="space-y-1">
+            <div class="text-xs font-medium text-[var(--muted-foreground)]">联合部署参考脚本</div>
+            <pre id="simCmdBox" class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs font-mono overflow-x-auto text-[var(--code-foreground)] whitespace-pre-wrap break-all"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Detail Sheet Modal -->
+    <div id="mobileDetailModal" class="fixed inset-0 z-50 hidden xl:hidden bg-black/50 p-3 flex items-end sm:items-center justify-center">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-4 space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-2">
+          <span class="text-sm font-semibold">模型详情与 Agent 协同参数</span>
+          <button id="closeMobileModal" type="button" class="px-2.5 py-1 rounded text-xs border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">关闭</button>
+        </div>
+        <div id="detailContentMobile"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 33 Verified Models Dataset (LLM + VLM + Image + Video + Audio + OCR)
+    // =========================================================================
+    const MODELS = [
+      // --- LLM / VLM Sweet Spot ---
+      {
+        id: 'qwen4-35b-a3b',
+        name: 'Qwen4-35B-A3B',
+        vendor: 'Alibaba (2026.12)',
+        license: 'Apache 2.0',
+        arch: 'MoE',
+        archDetail: '35B MoE + 20.5B PLE + 2B MTP (3.8B 激活 · 3:1 Gated DeltaNet+QSA)',
+        modality: 'VLM',
+        modalityLabel: '文 / 图 / 视频',
+        tier: 'sweet',
+        tierLabel: '黄金甜点',
+        quant: 'Q4_K_M / 紧凑 NVFP4',
+        weightGB: 34.0,
+        runtimeGB: 3.0,
+        kvKibFp8: 20.0,
+        safeCtx: '256K–512K',
+        speedText: '74–98+ tok/s (实测)',
+        speedMid: 85,
+        speedMtp: 105,
+        agentRole: '全能编排大脑 & 视频抽帧质检',
+        engine: 'vLLM/SGLang',
+        scores: { speed: 88, headroom: 68, coding: 94, reasoning: 95, longctx: 92, multimodal: 95 },
+        summary: '2026年12月最新开源全能旗舰大脑。因包含 20.5B PLE 表，4-bit 全驻留占 ~32–36 GB；既能看图/看视频做设计质检，又能稳定支撑 256K–512K 长程 Agent 规划。注意与重型视频模型需串行切换。',
+        cmd: 'llama-server -m Qwen4-35B-A3B-Q4_K_M.gguf -c 131072 -ngl 99 --cache-type-k q8_0 --cache-type-v q8_0\n# 或 vLLM (Headless):\nvllm serve Qwen/Qwen4-35B-A3B --gpu-memory-utilization 0.78 --kv-cache-dtype fp8 --enforce-eager'
+      },
+      {
+        id: 'nemotron-35-lightning',
+        name: 'Nemotron-3.5-Lightning',
+        vendor: 'NVIDIA (2026)',
+        license: 'NVIDIA Open',
+        arch: 'MoE',
+        archDetail: '30B MoE (3B 激活 · Mamba-2 + Transformer 混合)',
+        modality: 'Text',
+        modalityLabel: '纯文本 / Agent',
+        tier: 'sweet',
+        tierLabel: '黄金甜点',
+        quant: '官方 NVFP4',
+        weightGB: 21.6,
+        runtimeGB: 2.5,
+        kvKibFp8: 16.0,
+        safeCtx: '512K–1M',
+        speedText: '80.4 / 144.1* tok/s',
+        speedMid: 80.4,
+        speedMtp: 144.1,
+        agentRole: 'OpenClaw 高频工具调度 & 极速编码',
+        engine: 'vLLM/SGLang',
+        scores: { speed: 98, headroom: 88, coding: 90, reasoning: 86, longctx: 96, multimodal: 10 },
+        summary: 'Spark 单流极速之王！官方 NVFP4 仅 21.6 GB，Mamba-2 混合层极省 KV，配合 DSpark 代码生成实测达 144.1 tok/s，可直接与 ASR+TTS 或轻量生图同框常驻。',
+        cmd: 'vllm serve nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4 \\\n  --gpu-memory-utilization 0.45 --kv-cache-dtype fp8 --enforce-eager'
+      },
+      {
+        id: 'qwen35-35b-a3b',
+        name: 'Qwen3.5-35B-A3B',
+        vendor: 'Alibaba (2026)',
+        license: 'Apache 2.0',
+        arch: 'MoE',
+        archDetail: '35B MoE (3B 激活 · Gated DeltaNet 混合)',
+        modality: 'VLM',
+        modalityLabel: '文 / 图 / 视频',
+        tier: 'sweet',
+        tierLabel: '黄金甜点',
+        quant: 'NVFP4',
+        weightGB: 18.0,
+        runtimeGB: 2.5,
+        kvKibFp8: 20.0,
+        safeCtx: '512K+',
+        speedText: '70–95 tok/s (估算)',
+        speedMid: 82,
+        speedMtp: 95,
+        agentRole: '同框多模态大脑（+生图+OCR+RAG）',
+        engine: 'vLLM/SGLang',
+        scores: { speed: 90, headroom: 92, coding: 86, reasoning: 85, longctx: 95, multimodal: 88 },
+        summary: '64GB“多模型同框常驻”性价比神机！NVFP4 仅 18 GB 且自带视觉理解，能同时与 Z-Image-Turbo (14G) + DeepSeek-OCR-2 (7.5G) 永久驻留内存，零等待完成生图质检闭环。',
+        cmd: 'vllm serve Qwen/Qwen3.5-35B-A3B-NVFP4 \\\n  --gpu-memory-utilization 0.42 --kv-cache-dtype fp8 --enforce-eager'
+      },
+      {
+        id: 'qwen38-27b',
+        name: 'Qwen3.8-27B',
+        vendor: 'Alibaba (2026.08)',
+        license: 'Apache 2.0',
+        arch: 'Dense',
+        archDetail: '27.78B Dense (16 全注意力 + 48 DeltaNet · 内置 MTP)',
+        modality: 'VLM',
+        modalityLabel: '文 / 图 / 视频',
+        tier: 'sweet',
+        tierLabel: '黄金甜点',
+        quant: 'NVFP4 / Q4_K_M',
+        weightGB: 16.5,
+        runtimeGB: 2.5,
+        kvKibFp8: 32.0,
+        safeCtx: '256K',
+        speedText: '18–23 / 50.7* tok/s',
+        speedMid: 20.5,
+        speedMtp: 50.7,
+        agentRole: '长文档 RAG & 多模态深度分析',
+        engine: 'vLLM/SGLang',
+        scores: { speed: 62, headroom: 92, coding: 91, reasoning: 92, longctx: 94, multimodal: 90 },
+        summary: '64GB 最省内存的长文本 Dense 模型（128K FP8 KV 仅 4 GiB）。务必使用 SGLang/vLLM 开启 DFlash2 投机采样达到 ~50.7 tok/s。',
+        cmd: 'python3 -m sglang.launch_server --model-path Qwen/Qwen3.8-27B-NVFP4 --kv-cache-dtype fp8_e5m2'
+      },
+      {
+        id: 'muse-glimmer-30b',
+        name: 'Muse Glimmer 30B',
+        vendor: 'Meta (2026.08)',
+        license: 'Apache 2.0',
+        arch: 'Dense',
+        archDetail: '29.6B Dense + 1.8B ViT (蒸馏自 Muse Spark · 带 DFlash)',
+        modality: 'VLM',
+        modalityLabel: '文 / 图 (GUI专精)',
+        tier: 'sweet',
+        tierLabel: '黄金甜点',
+        quant: '4-bit / NVFP4',
+        weightGB: 18.0,
+        runtimeGB: 2.5,
+        kvKibFp8: 128.0,
+        safeCtx: '131K',
+        speedText: '12–36+ tok/s (DFlash)',
+        speedMid: 13,
+        speedMtp: 36,
+        agentRole: '浏览器 / GUI 截图 RPA & 工具纠错',
+        engine: 'vLLM/SGLang',
+        scores: { speed: 55, headroom: 82, coding: 89, reasoning: 86, longctx: 78, multimodal: 86 },
+        summary: 'Meta 开源首个 Apache 2.0 Agent 专用模型。1.8B ViT 专精读取界面截图与图表（MMMU-Pro 74%），工具调用失败自愈重试能力极强。',
+        cmd: 'vllm serve meta/Muse-Glimmer-30B-NVFP4 --gpu-memory-utilization 0.45 --kv-cache-dtype fp8 --enforce-eager'
+      },
+      {
+        id: 'glm-47-flash',
+        name: 'GLM-4.7-Flash',
+        vendor: 'Zhipu AI (2026)',
+        license: 'MIT / Open',
+        arch: 'MoE',
+        archDetail: '30B MoE (~3.3B 激活 · 混合思考与交错工具)',
+        modality: 'Text',
+        modalityLabel: '纯文本 / 中文强',
+        tier: 'sweet',
+        tierLabel: '黄金甜点',
+        quant: 'NVFP4 / Q4_K_M',
+        weightGB: 17.5,
+        runtimeGB: 2.5,
+        kvKibFp8: 48.0,
+        safeCtx: '128K–256K',
+        speedText: '70–90 tok/s (估算)',
+        speedMid: 78,
+        speedMtp: 90,
+        agentRole: '中文语音/客服/多轮思考 Agent',
+        engine: 'vLLM/SGLang',
+        scores: { speed: 88, headroom: 89, coding: 83, reasoning: 86, longctx: 82, multimodal: 10 },
+        summary: '中文语义、混合 Thinking 模式与交错工具调用表现优异，仅 17.5 GB 易于与语音/生图工具同框常驻。',
+        cmd: 'vllm serve zai-org/GLM-4.7-Flash --gpu-memory-utilization 0.45 --kv-cache-dtype fp8 --enforce-eager'
+      },
+      {
+        id: 'qwen3-coder-30b',
+        name: 'Qwen3-Coder-30B-A3B',
+        vendor: 'Alibaba',
+        license: 'Apache 2.0',
+        arch: 'MoE',
+        archDetail: '30.5B MoE (3.3B 激活)',
+        modality: 'Text',
+        modalityLabel: '代码专精',
+        tier: 'sweet',
+        tierLabel: '黄金甜点',
+        quant: 'Q4_K_M / FP4',
+        weightGB: 18.0,
+        runtimeGB: 2.5,
+        kvKibFp8: 96.0,
+        safeCtx: '128K–256K',
+        speedText: '57.0–69.0 tok/s (实测)',
+        speedMid: 63,
+        speedMtp: 69,
+        agentRole: 'Cline / Roo Code 轻量主力',
+        engine: 'llama.cpp',
+        scores: { speed: 82, headroom: 86, coding: 88, reasoning: 78, longctx: 80, multimodal: 10 },
+        summary: '社区验证成熟的轻量 Coding MoE，Ollama / llama.cpp 稳定 57–69 tok/s。',
+        cmd: 'ollama run qwen3-coder:30b-a3b-q4_K_M'
+      },
+      {
+        id: 'gemma4-26b-a4b',
+        name: 'Gemma 4 26B-A4B',
+        vendor: 'Google (2026)',
+        license: 'Apache 2.0',
+        arch: 'MoE',
+        archDetail: '26B MoE (4B 激活)',
+        modality: 'VLM',
+        modalityLabel: '文 / 图',
+        tier: 'sweet',
+        tierLabel: '黄金甜点',
+        quant: '4-bit / NVFP4',
+        weightGB: 15.0,
+        runtimeGB: 2.5,
+        kvKibFp8: 64.0,
+        safeCtx: '128K–256K',
+        speedText: '60–80 tok/s (估算)',
+        speedMid: 68,
+        speedMtp: 78,
+        agentRole: '轻量图文视觉 Agent',
+        engine: 'vLLM/SGLang',
+        scores: { speed: 84, headroom: 94, coding: 80, reasoning: 83, longctx: 80, multimodal: 86 },
+        summary: '仅占 15 GB 的多模态 MoE，给同框生图、OCR 与高并发留出超过 37 GiB 空间。',
+        cmd: 'vllm serve google/gemma-4-26b-a4b-it --gpu-memory-utilization 0.45 --kv-cache-dtype fp8'
+      },
+      {
+        id: 'gemma4-31b',
+        name: 'Gemma 4 31B',
+        vendor: 'Google (2026)',
+        license: 'Apache 2.0',
+        arch: 'Dense',
+        archDetail: '30.7B Dense',
+        modality: 'VLM',
+        modalityLabel: '文 / 图',
+        tier: 'sweet',
+        tierLabel: '黄金甜点',
+        quant: 'Q4_K_M (可选 Q8_0)',
+        weightGB: 19.0,
+        runtimeGB: 2.5,
+        kvKibFp8: 128.0,
+        safeCtx: '128K–256K',
+        speedText: '~22.2 tok/s (实测)',
+        speedMid: 22.2,
+        speedMtp: 28,
+        agentRole: '英文深度写作 / 科学逻辑基座',
+        engine: 'vLLM/SGLang',
+        scores: { speed: 46, headroom: 82, coding: 82, reasoning: 88, longctx: 76, multimodal: 86 },
+        summary: '支持 Q8_0 (~33 GB) 近无损运行，适合严谨学术推理与英文科研文档总结。',
+        cmd: 'vllm serve google/gemma-4-31b-it --gpu-memory-utilization 0.75 --kv-cache-dtype fp8'
+      },
+      {
+        id: 'qwen3-vl-30b-a3b',
+        name: 'Qwen3-VL-30B-A3B',
+        vendor: 'Alibaba',
+        license: 'Apache 2.0',
+        arch: 'MoE',
+        archDetail: '31B MoE (3.3B 激活 + mmproj)',
+        modality: 'VLM',
+        modalityLabel: '图文/视频专精',
+        tier: 'sweet',
+        tierLabel: '黄金甜点',
+        quant: 'Q4_K_M + mmproj',
+        weightGB: 19.5,
+        runtimeGB: 2.5,
+        kvKibFp8: 96.0,
+        safeCtx: '128K–256K',
+        speedText: '55–75 tok/s (估算)',
+        speedMid: 64,
+        speedMtp: 74,
+        agentRole: '图像/视频审片质检 Critic',
+        engine: 'llama.cpp',
+        scores: { speed: 80, headroom: 84, coding: 72, reasoning: 78, longctx: 80, multimodal: 94 },
+        summary: '经典开源 VLM（Q4_K_M 17.5G + mmproj 2G），与 Wan/FLUX 出图/出片后审片完美配合。',
+        cmd: 'llama-mtmd-cli -m Qwen3-VL-30B-A3B-Q4_K_M.gguf --mmproj mmproj-F16.gguf'
+      },
+      {
+        id: 'gpt-oss-20b',
+        name: 'gpt-oss-20b',
+        vendor: 'OpenAI (2025/26)',
+        license: 'Apache 2.0',
+        arch: 'MoE',
+        archDetail: '~21B MoE (3.6B 激活)',
+        modality: 'Text',
+        modalityLabel: '结构化/工具强',
+        tier: 'sweet',
+        tierLabel: '黄金甜点',
+        quant: 'GGUF MXFP4',
+        weightGB: 13.5,
+        runtimeGB: 2.0,
+        kvKibFp8: 48.0,
+        safeCtx: '256K',
+        speedText: '80.1 / BS8: 271.8 (实测)',
+        speedMid: 80.1,
+        speedMtp: 95,
+        agentRole: '敏捷导演编排 & 异步任务网关',
+        engine: 'llama.cpp',
+        scores: { speed: 92, headroom: 96, coding: 80, reasoning: 82, longctx: 82, multimodal: 10 },
+        summary: '仅 13.5 GB 却能在 BS=8 飙到 271.8 tok/s，JSON Schema 与 ComfyUI MCP 调度稳定性极佳，适合做轻量常驻调度大脑。',
+        cmd: 'llama-server -m gpt-oss-20b-mxfp4.gguf -c 65536 -ngl 99'
+      },
+      {
+        id: 'deepseek-r1-32b',
+        name: 'DeepSeek-R1-Distill-32B',
+        vendor: 'DeepSeek',
+        license: 'MIT',
+        arch: 'Dense',
+        archDetail: '32.5B 纯稠密 Transformer',
+        modality: 'Text',
+        modalityLabel: '纯文本推理',
+        tier: 'sweet',
+        tierLabel: '甜点 (速度偏慢)',
+        quant: 'Q4_K_M',
+        weightGB: 19.5,
+        runtimeGB: 2.5,
+        kvKibFp8: 128.0,
+        safeCtx: '128K',
+        speedText: '9.7–11.7 tok/s',
+        speedMid: 10.7,
+        speedMtp: 14,
+        agentRole: '纯逻辑推理基线对照',
+        engine: 'llama.cpp',
+        scores: { speed: 28, headroom: 80, coding: 78, reasoning: 84, longctx: 68, multimodal: 10 },
+        summary: '无混合注意力和 MTP 的旧代稠密基线（约 11 tok/s），新部署建议选用 Qwen3.8-27B 或 Qwen4-35B-A3B。',
+        cmd: 'llama-server -m DeepSeek-R1-Distill-Qwen-32B-Q4_K_M.gguf -c 65536 -ngl 99'
+      },
+
+      // --- Image Generation Models (2026) ---
+      {
+        id: 'flux2-klein-4b',
+        name: 'FLUX.2 [klein] 4B',
+        vendor: 'Black Forest Labs (2026)',
+        license: 'Apache 2.0',
+        arch: 'Diffusion',
+        archDetail: '4B 蒸馏扩散模型',
+        modality: 'Image',
+        modalityLabel: '图像生成 (极速)',
+        tier: 'light',
+        tierLabel: '轻量同框生图',
+        quant: 'BF16 / FP8',
+        weightGB: 9.0,
+        runtimeGB: 1.5,
+        kvKibFp8: 0,
+        safeCtx: '可与 35B 大脑同框',
+        speedText: '亚秒~1s/张 (蒸馏)',
+        speedMid: 0,
+        speedMtp: 0,
+        agentRole: 'ComfyUI MCP 实时草图 & 对话配图',
+        engine: 'ComfyUI',
+        scores: { speed: 95, headroom: 98, coding: 0, reasoning: 0, longctx: 0, multimodal: 90 },
+        summary: 'Apache 2.0 轻量神级生图模型，仅 ~8–10 GB！可与 Qwen4-35B / Qwen3.5-35B 主大脑永久同框常驻，Agent 聊天随时调用生图零延迟。',
+        cmd: 'python main.py --listen 0.0.0.0 --disable-async-offload --disable-pinned-memory'
+      },
+      {
+        id: 'z-image-turbo',
+        name: 'Z-Image-Turbo (6B)',
+        vendor: 'Alibaba Tongyi (2026)',
+        license: 'Open Weights',
+        arch: 'Diffusion',
+        archDetail: '6B S3-DiT 单流扩散 (8 NFE 极速蒸馏)',
+        modality: 'Image',
+        modalityLabel: '图像生成 (中英海报)',
+        tier: 'sweet',
+        tierLabel: '主力同框生图',
+        quant: 'BF16 / FP8',
+        weightGB: 14.0,
+        runtimeGB: 2.0,
+        kvKibFp8: 0,
+        safeCtx: '可与 18-21G 大脑同框',
+        speedText: '8 步极速出图',
+        speedMid: 0,
+        speedMtp: 0,
+        agentRole: '电商海报 / 中英文字渲染 / 写实配图',
+        engine: 'ComfyUI',
+        scores: { speed: 92, headroom: 86, coding: 0, reasoning: 0, longctx: 0, multimodal: 94 },
+        summary: '性能媲美 20B+ 模型的 6B S3-DiT 架构，8 步即可完成高质量写实摄影与精准中英双语排版，占 12–16 GB，可与 18 GB 的 Qwen3.5-35B-A3B 完美同框。',
+        cmd: 'python main.py --listen 0.0.0.0 --disable-async-offload --disable-pinned-memory'
+      },
+      {
+        id: 'qwen-image-21',
+        name: 'Qwen-Image-2.1 / 3.0',
+        vendor: 'Alibaba Tongyi (2026)',
+        license: 'Open Weights',
+        arch: 'Diffusion',
+        archDetail: '~7B 混合粒度注意力视觉生成',
+        modality: 'Image',
+        modalityLabel: '图像生成 (微文字)',
+        tier: 'sweet',
+        tierLabel: '主力同框生图',
+        quant: 'FP8 / BF16',
+        weightGB: 18.0,
+        runtimeGB: 2.0,
+        kvKibFp8: 0,
+        safeCtx: '可与 ≤18G 大脑同框',
+        speedText: '高精排版出图',
+        speedMid: 0,
+        speedMtp: 0,
+        agentRole: '复杂信息图 / PPT 视觉图表 / 10px 文本',
+        engine: 'ComfyUI',
+        scores: { speed: 78, headroom: 80, coding: 0, reasoning: 0, longctx: 0, multimodal: 95 },
+        summary: '专攻极小字号（10px 级）与高密度多语言信息图排版，与文档分析 Agent 配合自动将长研报转绘为商业信息图。',
+        cmd: 'python main.py --listen 0.0.0.0 --disable-async-offload --disable-pinned-memory'
+      },
+      {
+        id: 'flux2-klein-9b',
+        name: 'FLUX.2 [klein] 9B',
+        vendor: 'Black Forest Labs (2026)',
+        license: 'Open Weights',
+        arch: 'Diffusion',
+        archDetail: '9B 蒸馏扩散模型',
+        modality: 'Image',
+        modalityLabel: '图像生成 (商业画质)',
+        tier: 'sweet',
+        tierLabel: '主力生图',
+        quant: 'FP8 / NVFP4',
+        weightGB: 19.6,
+        runtimeGB: 2.5,
+        kvKibFp8: 0,
+        safeCtx: '可与 ≤14G 大脑同框',
+        speedText: '3.3–4.4s/张 (Spark实测)',
+        speedMid: 0,
+        speedMtp: 0,
+        agentRole: '商业摄影级关键帧与视觉素材',
+        engine: 'ComfyUI',
+        scores: { speed: 84, headroom: 76, coding: 0, reasoning: 0, longctx: 0, multimodal: 94 },
+        summary: 'Spark 实测仅 3.3–4.4 秒/张（SDXL 需 11.3 秒），兼顾高美学画质与轻量部署。',
+        cmd: 'python main.py --listen 0.0.0.0 --disable-async-offload --disable-pinned-memory'
+      },
+      {
+        id: 'flux2-dev',
+        name: 'FLUX.2 [dev] (32B)',
+        vendor: 'Black Forest Labs (2026)',
+        license: 'Non-Commercial / Open',
+        arch: 'Diffusion',
+        archDetail: '32B DiT + 6–10 图多参考一致性编辑',
+        modality: 'Image',
+        modalityLabel: '旗舰多图一致性',
+        tier: 'tight',
+        tierLabel: '须串行独占',
+        quant: 'FP8 / 4-bit (禁 BF16)',
+        weightGB: 32.0,
+        runtimeGB: 4.0,
+        kvKibFp8: 0,
+        safeCtx: '须卸载 LLM 后独占',
+        speedText: '串行精细出图',
+        speedMid: 0,
+        speedMtp: 0,
+        agentRole: '电商多视角一致生图 & 角色定妆照',
+        engine: 'ComfyUI',
+        scores: { speed: 52, headroom: 40, coding: 0, reasoning: 0, longctx: 0, multimodal: 99 },
+        summary: '原生 BF16 需 64–90 GB 在 64GB 上必爆；但通过 FP8/4-bit 量化（~24–36 GB）可在 64GB 独占运行，反而发挥出比 32GB RTX 5090 更充裕的多参考图（6–10 张）容量优势。',
+        cmd: '# 先关闭/释放 vLLM，再以 UMA 防双倍参数启动 ComfyUI：\npython main.py --disable-async-offload --disable-pinned-memory'
+      },
+
+      // --- Video Generation Models (2026) ---
+      {
+        id: 'hunyuan-video-15',
+        name: 'HunyuanVideo 1.5 (8.3B)',
+        vendor: 'Tencent (2026)',
+        license: 'Open Weights',
+        arch: 'Diffusion',
+        archDetail: '8.3B 步数蒸馏 + FP8 GEMM + TeaCache',
+        modality: 'Video',
+        modalityLabel: '视频生成 (极速)',
+        tier: 'sweet',
+        tierLabel: '敏捷可同框视频',
+        quant: 'FP8 步蒸馏 (8–12步)',
+        weightGB: 18.5,
+        runtimeGB: 4.0,
+        kvKibFp8: 0,
+        safeCtx: '可与 13–18G 大脑同框',
+        speedText: '8–12 步快速出片',
+        speedMid: 0,
+        speedMtp: 0,
+        agentRole: '敏捷导演 Agent 批量短视频出片',
+        engine: 'ComfyUI',
+        scores: { speed: 82, headroom: 74, coding: 0, reasoning: 0, longctx: 0, multimodal: 92 },
+        summary: '64GB Spark 上最友好的视频生成主力！1.5 版将模型压缩至 8.3B 并支持 8–12 步蒸馏与 TeaCache，中文提示词极强，甚至可与 gpt-oss-20b (13.5G) 同框不卸载。',
+        cmd: 'python main.py --listen 0.0.0.0 --disable-async-offload --disable-pinned-memory'
+      },
+      {
+        id: 'wan22-ti2v-5b',
+        name: 'Wan 2.2-TI2V-5B',
+        vendor: 'Alibaba Cloud (2026)',
+        license: 'Apache 2.0',
+        arch: 'Diffusion',
+        archDetail: '5B 轻量 T2V/I2V + 64× 高压缩 VAE',
+        modality: 'Video',
+        modalityLabel: '视频生成 (轻量720p)',
+        tier: 'sweet',
+        tierLabel: '敏捷可同框视频',
+        quant: 'FP8 / BF16',
+        weightGB: 14.0,
+        runtimeGB: 3.5,
+        kvKibFp8: 0,
+        safeCtx: '可与 18G 大脑同框',
+        speedText: '720p 24fps 快速',
+        speedMid: 0,
+        speedMtp: 0,
+        agentRole: '配图动态化 / 社媒短片原型',
+        engine: 'ComfyUI',
+        scores: { speed: 86, headroom: 82, coding: 0, reasoning: 0, longctx: 0, multimodal: 88 },
+        summary: '5B 参数即可出 720p 24fps 视频，占存仅 12–18 GB，极适合与 Qwen3.5-35B-A3B 或 Z-Image-Turbo 组成轻量视听闭环。',
+        cmd: 'python main.py --listen 0.0.0.0 --disable-async-offload --disable-pinned-memory'
+      },
+      {
+        id: 'wan22-a14b',
+        name: 'Wan 2.2 A14B (MoE)',
+        vendor: 'Alibaba Cloud (2026)',
+        license: 'Apache 2.0',
+        arch: 'Diffusion',
+        archDetail: '27B 总参 / 14B 激活 MoE 视频扩散',
+        modality: 'Video',
+        modalityLabel: '电影级物理视频',
+        tier: 'tight',
+        tierLabel: '须串行独占',
+        quant: 'FP8 / INT4 + 帧激活',
+        weightGB: 34.0,
+        runtimeGB: 4.5,
+        kvKibFp8: 0,
+        safeCtx: '必须串行独占 (禁并发 FLUX)',
+        speedText: '高物理拟真渲染',
+        speedMid: 0,
+        speedMtp: 0,
+        agentRole: '分镜三段式接力：主视频引擎',
+        engine: 'ComfyUI',
+        scores: { speed: 45, headroom: 36, coding: 0, reasoning: 0, longctx: 0, multimodal: 97 },
+        summary: '含 27B MoE 量化权重 + T5/UMT5 + 3D VAE 工作集约 28–38 GB。切勿照搬 128GB 版“FLUX+Wan 同时常驻”流程，必须串行加载！',
+        cmd: '# 必须卸载前序模型并加 UMA 防双倍参数：\npython main.py --disable-async-offload --disable-pinned-memory'
+      },
+      {
+        id: 'ltx-2',
+        name: 'LTX-2 (音视频同步)',
+        vendor: 'Lightricks (2026)',
+        license: 'Open Weights',
+        arch: 'Diffusion',
+        archDetail: '单次同步生成视频+音频 DiT + Retake',
+        modality: 'Video',
+        modalityLabel: '同步音视频生成',
+        tier: 'tight',
+        tierLabel: '须串行独占',
+        quant: 'FP8 / 量化卸载',
+        weightGB: 36.0,
+        runtimeGB: 4.5,
+        kvKibFp8: 0,
+        safeCtx: '必须串行独占 (硬盘>60G)',
+        speedText: '音画同步一次成片',
+        speedMid: 0,
+        speedMtp: 0,
+        agentRole: '带配音短片生成 & 局部重拍',
+        engine: 'ComfyUI',
+        scores: { speed: 50, headroom: 32, coding: 0, reasoning: 0, longctx: 0, multimodal: 98 },
+        summary: '原生在单次推理中输出同步视频与环境音/人声，支持 LTX Retake 局部重拍；在 64GB 上需使用量化版并独占内存池运行。',
+        cmd: '# 确保释放 vLLM 后单独运行 LTX-2 ComfyUI 工作流'
+      },
+      {
+        id: 'skyreels-v4',
+        name: 'SkyReels V3 / V4',
+        vendor: 'Kunlun (2026)',
+        license: 'Open Weights',
+        arch: 'Diffusion',
+        archDetail: 'MMDiT + MLLM 导演级多镜头控制',
+        modality: 'Video',
+        modalityLabel: '导演分镜视频',
+        tier: 'tight',
+        tierLabel: '须串行独占',
+        quant: 'FP8 / 量化',
+        weightGB: 38.0,
+        runtimeGB: 4.5,
+        kvKibFp8: 0,
+        safeCtx: '必须串行独占',
+        speedText: '长叙事镜头延续',
+        speedMid: 0,
+        speedMtp: 0,
+        agentRole: '长剧本多镜头与角色一致性续拍',
+        engine: 'ComfyUI',
+        scores: { speed: 42, headroom: 28, coding: 0, reasoning: 0, longctx: 0, multimodal: 96 },
+        summary: '专攻人物/风格/音频全参考及推拉摇移镜头语言，工作集达 32–44 GB，须在串行接力模式下独占执行。',
+        cmd: '# 串行独占模式下通过 ComfyUI MCP 驱动 SkyReels 工作流'
+      },
+
+      // --- Audio, Omni & OCR Models (2026) ---
+      {
+        id: 'deepseek-ocr-2',
+        name: 'DeepSeek-OCR-2 (~3B)',
+        vendor: 'DeepSeek (2026)',
+        license: 'MIT',
+        arch: 'AudioOCR',
+        archDetail: 'DeepEncoder V2 + 3B MoE (视觉因果流)',
+        modality: 'AudioOCR',
+        modalityLabel: '文档 OCR 解析',
+        tier: 'light',
+        tierLabel: '轻量常驻组件',
+        quant: 'BF16 / FP16',
+        weightGB: 7.5,
+        runtimeGB: 1.0,
+        kvKibFp8: 16.0,
+        safeCtx: '可与 30B 大脑永久同框',
+        speedText: '高速整页转 Markdown',
+        speedMid: 95,
+        speedMtp: 95,
+        agentRole: '合同/多栏研报/表格高精度直出',
+        engine: 'Audio/OCR',
+        scores: { speed: 95, headroom: 96, coding: 40, reasoning: 60, longctx: 80, multimodal: 96 },
+        summary: 'BF16 仅 7.5 GB！具备“视觉因果流”按人类阅读逻辑还原复杂表格与公式，与企业 RAG/RPA Agent 永久同框无压力。',
+        cmd: 'vllm serve deepseek-ai/DeepSeek-OCR-2 --gpu-memory-utilization 0.18 --enforce-eager'
+      },
+      {
+        id: 'qwen3-asr-17b',
+        name: 'Qwen3-ASR (1.7B)',
+        vendor: 'Alibaba (2026)',
+        license: 'Apache 2.0',
+        arch: 'AudioOCR',
+        archDetail: '1.7B 流式多语种/方言识别',
+        modality: 'AudioOCR',
+        modalityLabel: '语音识别 (ASR)',
+        tier: 'light',
+        tierLabel: '轻量常驻组件',
+        quant: 'FP16 / BF16',
+        weightGB: 6.5,
+        runtimeGB: 1.0,
+        kvKibFp8: 0,
+        safeCtx: '可永久同框常驻',
+        speedText: '<250ms 流式延迟',
+        speedMid: 95,
+        speedMtp: 95,
+        agentRole: '语音管家耳朵 / 实时会议转录',
+        engine: 'Audio/OCR',
+        scores: { speed: 96, headroom: 97, coding: 0, reasoning: 0, longctx: 60, multimodal: 92 },
+        summary: '6–8 GB 占存，支持几十种语言与方言低错率转写，常驻 64GB 成为语音 Agent 的实时听觉入口。',
+        cmd: '# 常驻本地端口供 OpenClaw 语音网关实时流式调用'
+      },
+      {
+        id: 'cosyvoice2-kokoro',
+        name: 'CosyVoice 2 / Kokoro',
+        vendor: 'Alibaba / Open (2026)',
+        license: 'Apache 2.0',
+        arch: 'AudioOCR',
+        archDetail: '零样本音色克隆 & 超轻流式合成',
+        modality: 'AudioOCR',
+        modalityLabel: '语音合成 (TTS)',
+        tier: 'light',
+        tierLabel: '轻量常驻组件',
+        quant: 'FP16',
+        weightGB: 3.5,
+        runtimeGB: 0.5,
+        kvKibFp8: 0,
+        safeCtx: '可永久同框常驻',
+        speedText: '超实时流式输出',
+        speedMid: 98,
+        speedMtp: 98,
+        agentRole: '实时语音播报 & 数字人配音出口',
+        engine: 'Audio/OCR',
+        scores: { speed: 98, headroom: 99, coding: 0, reasoning: 0, longctx: 0, multimodal: 90 },
+        summary: '仅占 2–6 GB，实现零样本声音克隆与低延迟情感语音播报，与 ASR + 30B 大脑构成完整离线语音交互闭环。',
+        cmd: '# 常驻服务化，配合 Qwen3-ASR 实现全双工语音对话'
+      },
+      {
+        id: 'qwen35-omni-7b',
+        name: 'Qwen3.5-Omni (7B INT4)',
+        vendor: 'Alibaba (2026)',
+        license: 'Apache 2.0',
+        arch: 'AudioOCR',
+        archDetail: '全模态 MoE (7B 激活 · ARIA 音视同步)',
+        modality: 'AudioOCR',
+        modalityLabel: '端到端全模态',
+        tier: 'sweet',
+        tierLabel: '全模态主力',
+        quant: 'INT4',
+        weightGB: 24.0,
+        runtimeGB: 3.0,
+        kvKibFp8: 32.0,
+        safeCtx: '128K+',
+        speedText: '流式音画同步对话',
+        speedMid: 65,
+        speedMtp: 75,
+        agentRole: '一模通吃听+看+说端到端管家',
+        engine: 'Audio/OCR',
+        scores: { speed: 78, headroom: 75, coding: 70, reasoning: 76, longctx: 82, multimodal: 98 },
+        summary: '单模型原生吞吐文本+图像+视频+流式语音！INT4 占 ~24 GB，在 64GB 上还有 28 GiB 空间。注意：切勿选 70–145 GB 的 30B BF16 版。',
+        cmd: 'vllm serve Qwen/Qwen3.5-Omni-7B-INT4 --gpu-memory-utilization 0.65 --enforce-eager'
+      },
+
+      // --- Light / RAG & Tight Ceiling & No-Fit ---
+      {
+        id: 'gemma4-12b',
+        name: 'Gemma 4 12B',
+        vendor: 'Google (2026)',
+        license: 'Apache 2.0',
+        arch: 'Dense',
+        archDetail: '12B Dense',
+        modality: 'VLM',
+        modalityLabel: '轻量多模态调度',
+        tier: 'light',
+        tierLabel: '轻量常驻组件',
+        quant: 'NVFP4',
+        weightGB: 6.5,
+        runtimeGB: 1.5,
+        kvKibFp8: 64.0,
+        safeCtx: '256K',
+        speedText: '25–30 tok/s (估算)',
+        speedMid: 28,
+        speedMtp: 34,
+        agentRole: '轻量 Router & 媒体生成伴随大脑',
+        engine: 'vLLM/SGLang',
+        scores: { speed: 68, headroom: 99, coding: 72, reasoning: 74, longctx: 85, multimodal: 82 },
+        summary: 'NVFP4 仅 6.5 GB，可与 34 GB 重型视频模型短时共存，或作为多 Agent 网关的高速意图路由器。',
+        cmd: 'vllm serve google/gemma-4-12b-it-NVFP4 --gpu-memory-utilization 0.25 --enforce-eager'
+      },
+      {
+        id: 'qwen3-emb-8b',
+        name: 'Qwen3-Embedding-8B',
+        vendor: 'Alibaba',
+        license: 'Apache 2.0',
+        arch: 'Embedding',
+        archDetail: '8B 向量编码 (RAG 核心)',
+        modality: 'Text',
+        modalityLabel: '向量检索',
+        tier: 'light',
+        tierLabel: '轻量常驻组件',
+        quant: 'INT8 / INT4',
+        weightGB: 8.5,
+        runtimeGB: 1.0,
+        kvKibFp8: 8.0,
+        safeCtx: '32K',
+        speedText: '高吞吐批编码',
+        speedMid: 90,
+        speedMtp: 90,
+        agentRole: 'RAG 知识库向量化底座',
+        engine: 'vLLM/SGLang',
+        scores: { speed: 92, headroom: 98, coding: 60, reasoning: 50, longctx: 75, multimodal: 10 },
+        summary: 'INT8 (~8.5 GB) 或 INT4 (~5 GB) 与 30B 主大脑同框常驻，供文档 Agent 毫秒检索。',
+        cmd: 'vllm serve Qwen/Qwen3-Embedding-8B --task embed --gpu-memory-utilization 0.20 --enforce-eager'
+      },
+      {
+        id: 'qwen3-next-80b',
+        name: 'Qwen3-Next-80B-A3B',
+        vendor: 'Alibaba',
+        license: 'Apache 2.0',
+        arch: 'MoE',
+        archDetail: '80B MoE (3B 激活 · 混合注意力)',
+        modality: 'Text',
+        modalityLabel: '旗舰知识文本',
+        tier: 'tight',
+        tierLabel: '极限调优',
+        quant: 'NVFP4',
+        weightGB: 43.0,
+        runtimeGB: 3.0,
+        kvKibFp8: 24.0,
+        safeCtx: '32K–64K (须独占)',
+        speedText: '60.5–65.0 tok/s (实测)',
+        speedMid: 62.5,
+        speedMtp: 68,
+        agentRole: '单机最高智商复杂推理节点',
+        engine: 'llama.cpp',
+        scores: { speed: 78, headroom: 34, coding: 90, reasoning: 94, longctx: 70, multimodal: 10 },
+        summary: '64GB 单机智商上限，实测仍跑 60.5–65 tok/s。因占 43 GB，无法与媒体工具同框，建议用 llama.cpp 或 Headless vLLM 0.83 独占。',
+        cmd: 'vllm serve Qwen/Qwen3-Next-80B-A3B-NVFP4 --gpu-memory-utilization 0.83 --kv-cache-dtype fp8 --enforce-eager'
+      },
+      {
+        id: 'qwen3-coder-next',
+        name: 'Qwen3-Coder-Next',
+        vendor: 'Alibaba',
+        license: 'Apache 2.0',
+        arch: 'MoE',
+        archDetail: '80B MoE (3B 激活 · 代码强化)',
+        modality: 'Text',
+        modalityLabel: '大型仓库编程',
+        tier: 'tight',
+        tierLabel: '极限调优',
+        quant: 'NVFP4 (45G) / Q3_K_XL',
+        weightGB: 45.0,
+        runtimeGB: 3.0,
+        kvKibFp8: 24.0,
+        safeCtx: '32K–64K',
+        speedText: '55–65 tok/s (估算)',
+        speedMid: 60,
+        speedMtp: 66,
+        agentRole: '大型仓库夜间深度架构重构',
+        engine: 'llama.cpp',
+        scores: { speed: 75, headroom: 28, coding: 97, reasoning: 92, longctx: 68, multimodal: 10 },
+        summary: '推荐用 llama.cpp 跑 Unsloth Dynamic Q3_K_XL (~34 GB) 腾出足够大代码上下文。',
+        cmd: 'llama-server -m Qwen3-Coder-Next-UD-Q3_K_XL.gguf -c 65536 -ngl 99 --cache-type-k q8_0 --cache-type-v q8_0'
+      },
+      {
+        id: 'llama33-70b',
+        name: 'Llama-3.3-70B-Instruct',
+        vendor: 'Meta',
+        license: 'Llama 3.3',
+        arch: 'Dense',
+        archDetail: '70.6B 全稠密',
+        modality: 'Text',
+        modalityLabel: '纯文本/微调',
+        tier: 'tight',
+        tierLabel: '极限(极慢)',
+        quant: 'NVFP4 / Q4_K_M',
+        weightGB: 40.5,
+        runtimeGB: 3.0,
+        kvKibFp8: 160.0,
+        safeCtx: '32K',
+        speedText: '4.5–5.5 tok/s',
+        speedMid: 5.0,
+        speedMtp: 7.0,
+        agentRole: '不适合交互 Agent（仅离线批处理）',
+        engine: 'llama.cpp',
+        scores: { speed: 12, headroom: 38, coding: 82, reasoning: 86, longctx: 48, multimodal: 10 },
+        summary: '70B Dense 在 273 GB/s 下仅 ~5 tok/s，无法驱动多步工具调用 Agent，仅作对照警告。',
+        cmd: 'llama-server -m Llama-3.3-70B-Instruct-Q4_K_M.gguf -c 16384 -ngl 99'
+      },
+      {
+        id: 'gpt-oss-120b',
+        name: 'gpt-oss-120b',
+        vendor: 'OpenAI (2025/26)',
+        license: 'Apache 2.0',
+        arch: 'MoE',
+        archDetail: '116.8B MoE (5.1B 激活)',
+        modality: 'Text',
+        modalityLabel: '纯文本旗舰',
+        tier: 'nofit',
+        tierLabel: '单机禁区 (OOM)',
+        quant: 'MXFP4',
+        weightGB: 63.0,
+        runtimeGB: 3.0,
+        kvKibFp8: 48.0,
+        safeCtx: 'OOM (需 128GB)',
+        speedText: '57–76 (仅双机/128G)',
+        speedMid: 58,
+        speedMtp: 76,
+        agentRole: '需双台 64GB ConnectX-7 组网解锁',
+        engine: 'vLLM/SGLang',
+        scores: { speed: 75, headroom: 0, coding: 94, reasoning: 96, longctx: 88, multimodal: 10 },
+        summary: 'MXFP4 权重本身达 62–65 GB（总需 70–80 GB），单台 64GB 必爆；双台 64GB QSFP 互联实测 75.96 tok/s。',
+        cmd: '# 须双台 64GB ConnectX-7 集群运行：\nvllm serve openai/gpt-oss-120b --tensor-parallel-size 2'
+      },
+      {
+        id: 'qwen35-122b-a10b',
+        name: 'Qwen3.5-122B / Mistral-Small-4 / Super-120B',
+        vendor: 'Alibaba / Mistral / NVIDIA',
+        license: 'Open Weights',
+        arch: 'MoE',
+        archDetail: '119B–122B MoE (6.5B–12B 激活)',
+        modality: 'VLM',
+        modalityLabel: '多模态旗舰',
+        tier: 'nofit',
+        tierLabel: '单机禁区 (OOM)',
+        quant: 'NVFP4',
+        weightGB: 73.0,
+        runtimeGB: 3.0,
+        kvKibFp8: 32.0,
+        safeCtx: 'OOM (需 128GB)',
+        speedText: '单机不可装入',
+        speedMid: 30,
+        speedMtp: 40,
+        agentRole: '须 128GB 单机或双机集群',
+        engine: 'vLLM/SGLang',
+        scores: { speed: 50, headroom: 0, coding: 95, reasoning: 96, longctx: 92, multimodal: 92 },
+        summary: '包含 Qwen3.5-122B (75G)、Nemotron-3.5-Super (75.1G)、Mistral-Small-4 (70.8G) 及 Llama-4-Scout (60G)，单台 64GB 全部溢出。',
+        cmd: '# 单台 64GB 不可运行；需 128GB 版或双台 64GB 集群部署。'
+      }
+    ];
+
+    // =========================================================================
+    // 8 Comprehensive Scenarios (Including Image, Video, Voice, OCR + Agents)
+    // =========================================================================
+    const SCENARIOS = [
+      {
+        id: 'image_studio',
+        title: '场景 1：图片设计工作室（文案策划 → 生图 → VLM 自检打回）',
+        subtitle: 'OpenClaw + ComfyUI MCP 驱动“生图 + 视觉质检”零切换闭环',
+        badge: '图片生成 · 零等待同框',
+        agentStack: 'OpenClaw (Telegram/WebUI 接单) + ComfyUI MCP (动态写工作流节点) + view_image 自动审图循环',
+        primary: {
+          name: 'Qwen3.5-35B-A3B (18 GB) + Z-Image-Turbo (14 GB) 或 FLUX.2-klein-4B (9 GB)',
+          why: '同框合计仅 27–32 GB，剩余 20+ GiB！Agent 写好中英文海报 Prompt 调用 Z-Image-Turbo 8 步极速出图后，大脑直接用原生视觉能力检查文字错别字与手指畸变，不合格自动重绘。'
+        },
+        alternatives: [
+          { name: 'Qwen3.5-35B + Qwen-Image-2.1 (18G)', note: '专精 10px 微小文字排版与研报信息图重绘（同框约 36 GB）。' },
+          { name: '串行独占 FLUX.2 [dev] (32B FP8)', note: '需要 6–10 张商品/人物参考图保持绝对一致时，卸载大脑后独占运行。' }
+        ],
+        stack: [
+          { label: 'OS + OpenClaw/MCP', gb: 6.5, color: 'var(--muted-foreground)' },
+          { label: 'Qwen3.5-35B-A3B (大脑+VLM质检)', gb: 18.0, color: 'var(--chart-1)' },
+          { label: 'Z-Image-Turbo 6B (生图)', gb: 14.0, color: 'var(--chart-4)' },
+          { label: 'ComfyUI & KV 缓存池', gb: 11.0, color: 'var(--chart-3)' },
+          { label: '安全缓冲', gb: 10.1, color: 'var(--success)' }
+        ],
+        tips: '启动 vLLM 必须带 <code>--enforce-eager --gpu-memory-utilization 0.40</code> 防止抢光内存；ComfyUI 必须带 <code>--disable-async-offload --disable-pinned-memory</code> 防 UMA 双倍复制。'
+      },
+      {
+        id: 'video_director',
+        title: '场景 2：AI 短视频导演工厂（分镜 → 关键帧 → 音视频合成 → 审片）',
+        subtitle: 'NemoClaw + ComfyUI MCP 串联重型视频生成与多模态审片',
+        badge: '视频生成 · 敏捷同框 vs 串行接力',
+        agentStack: 'NemoClaw (OpenShell 沙盒编排长链路) + ComfyUI MCP (FLUX→Wan 图生视频管线) + VLM 抽帧审片 Critic',
+        primary: {
+          name: '【敏捷同框】gpt-oss-20b (13.5G) + HunyuanVideo 1.5 (18.5G) / Wan 2.2-5B (14G)',
+          why: '同框仅 32 GB 左右，8–12 步蒸馏快速出片不重载；若追求电影级运镜或同步配音，则切换为“三段式串行接力”跑 Wan 2.2 A14B 或 LTX-2。'
+        },
+        alternatives: [
+          { name: '【电影串行】Wan 2.2 A14B (~34G 工作集)', note: '分镜完先释放大脑与 FLUX，独占跑 27B MoE 视频后再唤起 Qwen4-35B 抽帧审片。' },
+          { name: '【音画同步】LTX-2 / SkyReels V4 (~36–38G)', note: '单次同时产出视频+音效或导演级镜头控制，须在 64GB 上串行独占运行。' }
+        ],
+        stack: [
+          { label: 'OS + NemoClaw/MCP', gb: 6.5, color: 'var(--muted-foreground)' },
+          { label: 'gpt-oss-20b (导演大脑)', gb: 13.5, color: 'var(--chart-1)' },
+          { label: 'HunyuanVideo 1.5 (8.3B FP8)', gb: 18.5, color: 'var(--chart-5)' },
+          { label: 'VAE / 帧缓存与 KV', gb: 12.0, color: 'var(--chart-3)' },
+          { label: '安全缓冲', gb: 9.1, color: 'var(--success)' }
+        ],
+        tips: '切勿在 64GB 上运行官方 128GB ComfyUI Tier 1 同时挂 FLUX+Wan 14B 的流程（峰值 80 GB 必爆）；重型视频接力务必使用进程启停 + <code>drop_caches</code>，不要依赖 UMA 上无效的 vLLM Sleep Level 1。'
+      },
+      {
+        id: 'voice_agent',
+        title: '场景 3：7×24 全离线实时语音管家与会议助手',
+        subtitle: '超低延迟 ASR 听觉 + 极速 MoE 大脑 + 零样本克隆语音播报全常驻',
+        badge: '语音闭环 · <500ms 延迟',
+        agentStack: 'OpenClaw 语音网关 (WebRTC / 本地麦克风流) + LiteLLM 本地路由 + 私有日程/代码工具执行',
+        primary: {
+          name: 'Qwen3-ASR 1.7B (6.5G) + Nemotron-3.5-Lightning (21.6G) + CosyVoice 2 (3.5G)',
+          why: '整套听+想+说模型总计仅 31.6 GB，100% 常驻内存零切换！Nemotron 80–144 tok/s 确保语音回复几乎无首字停顿。'
+        },
+        alternatives: [
+          { name: 'Qwen3.5-Omni (7B active INT4 · 24G)', note: '单模型端到端实现实时打断、看屏幕加语音同步交流，剩 30+ GiB 超宽裕。' },
+          { name: 'GLM-4.7-Flash (17.5G) 替换大脑', note: '中文口语理解、混合思考与多轮闲聊更自然，总占存压低至 27.5 GB。' }
+        ],
+        stack: [
+          { label: 'OS + 语音网关', gb: 5.5, color: 'var(--muted-foreground)' },
+          { label: 'Qwen3-ASR (6.5G) + CosyVoice2 (3.5G)', gb: 10.0, color: 'var(--chart-2)' },
+          { label: 'Nemotron-3.5-Lightning (NVFP4)', gb: 21.6, color: 'var(--chart-1)' },
+          { label: '长对话 FP8 KV 池', gb: 10.0, color: 'var(--chart-3)' },
+          { label: '安全缓冲', gb: 12.5, color: 'var(--success)' }
+        ],
+        tips: '避坑提示：切勿拉取 <code>Qwen3-Omni-30B-A3B</code> 的 BF16 原版（需 70–145 GB），必须选用 INT4 量化版或采用“ASR + 30B MoE + TTS”分离常驻架构。'
+      },
+      {
+        id: 'ocr_rpa',
+        title: '场景 4：带沙盒管控的文档 OCR 与桌面/浏览器操作 Agent',
+        subtitle: 'NemoClaw + OpenShell 边界隔离，安全处理涉密合同、财务表格与网页填报',
+        badge: 'OCR + GUI 自动化',
+        agentStack: 'NemoClaw (OpenShell 文件/网络出站白名单隔离) + Playwright / 桌面截图控制器 + 本地 RAG',
+        primary: {
+          name: 'DeepSeek-OCR-2 (7.5G) + Muse Glimmer 30B (18G) + Qwen3-Emb-8B (8.5G)',
+          why: '总计 34 GB 全常驻！DeepSeek-OCR-2 用视觉因果流直出复杂多栏表格 Markdown，Muse Glimmer 1.8B ViT 专精识别网页/ERP 截图并在工具报错时自主重试。'
+        },
+        alternatives: [
+          { name: 'Qwen3.8-27B (16.5G + DFlash2)', note: '当待分析合同超长（200K+ tokens）时，64 层仅 16 层 KV 使长上下文最稳。' },
+          { name: 'Qwen4-35B-A3B (34G) + BGE-M3 (2.3G)', note: '若不需极重度 OCR，直接用 Qwen4 原生视觉读取图表并深度推理。' }
+        ],
+        stack: [
+          { label: 'OS + OpenShell 沙盒', gb: 6.0, color: 'var(--muted-foreground)' },
+          { label: 'DeepSeek-OCR-2 (BF16)', gb: 7.5, color: 'var(--chart-4)' },
+          { label: 'Muse Glimmer 30B (4-bit)', gb: 18.0, color: 'var(--chart-1)' },
+          { label: 'Qwen3-Emb-8B INT8 + KV 池', gb: 17.5, color: 'var(--chart-2)' },
+          { label: '安全缓冲', gb: 10.6, color: 'var(--success)' }
+        ],
+        tips: '生产环境强烈建议通过 <code>NemoClaw / OpenShell</code> 锁定浏览器与文件目录白名单，防止恶意网页中的隐藏 Prompt 注入操控本地 Agent 越权读文件。'
+      },
+      {
+        id: 'coding',
+        title: '场景 5：本地 AI Coding 与仓库级自主研发 Agent',
+        subtitle: '替代云端编程订阅，Cline / OpenClaw 7×24 读代码、看报错截图、跑测试',
+        badge: '高交互 · 代码 Agent',
+        agentStack: 'OpenClaw (OpenShell 沙盒跑测试/Git) 或 Cline / Roo Code + SGLang Prefix Caching',
+        primary: {
+          name: 'Nemotron-3.5-Lightning (21.6G) 或 Qwen4-35B-A3B (34G)',
+          why: 'Nemotron 配 DSpark 代码达 144.1 tok/s 毫无卡顿感；若前端开发需要直接贴界面报错截图与录屏排查，Qwen4-35B-A3B（74–98 tok/s）提供原生多模态全栈能力。'
+        },
+        alternatives: [
+          { name: 'Qwen3-Coder-30B-A3B (18G)', note: 'Ollama 即开即用稳定 57–69 tok/s，上手门槛最低。' },
+          { name: 'Qwen3-Coder-Next (80B-A3B · Q3_K_XL)', note: '夜间大规模跨文件重构时用 llama.cpp 单独挂载（~34 GB）。' }
+        ],
+        stack: [
+          { label: 'OS + OpenShell', gb: 5.5, color: 'var(--muted-foreground)' },
+          { label: 'Nemotron-3.5-Lightning NVFP4', gb: 21.6, color: 'var(--chart-1)' },
+          { label: '128K–256K FP8 KV & 前缀缓存', gb: 16.0, color: 'var(--chart-3)' },
+          { label: '安全缓冲', gb: 16.5, color: 'var(--success)' }
+        ],
+        tips: '开启 SGLang RadixAttention 或 vLLM <code>--enable-prefix-caching</code>，让每次工具轮次直接复用庞大的代码仓库树提示词，大幅降低首字 TTFT。'
+      },
+      {
+        id: 'rag',
+        title: '场景 6：企业私有知识库 RAG + 超长研报/法务合同分析',
+        subtitle: '256K–512K 上下文不崩盘，检索+重排+生成一机全栈常驻',
+        badge: '长上下文 · 全栈同框',
+        agentStack: 'OpenClaw DeepSearch Agent + LiteLLM 路由 + 本地向量数据库 (Qdrant/Milvus)',
+        primary: {
+          name: 'Qwen3.8-27B (DFlash2) 或 Qwen3.5-35B-A3B + Qwen3-Emb-8B',
+          why: 'Gated DeltaNet 混合架构将每 Token KV 压至传统模型 1/4–1/6；18 GB 权重同框挂载 8B 向量+重排后仍可跑 256K+ 长文对比。'
+        },
+        alternatives: [
+          { name: 'Qwen3.8-27B + BGE-M3 (2.3G)', note: '总权重仅 ~19 GB，单路 128K FP8 KV 仅 4 GiB，稳健性天花板。' },
+          { name: 'Qwen4-35B-A3B (配轻量 BGE-M3)', note: '端到端直接读含复杂图表/扫描公式的 PDF，减少信息损失。' }
+        ],
+        stack: [
+          { label: 'OS + 向量库/网关', gb: 6.5, color: 'var(--muted-foreground)' },
+          { label: 'Qwen3.5-35B-A3B (18G)', gb: 18.0, color: 'var(--chart-1)' },
+          { label: 'Qwen3-Emb-8B INT8 + Rerank', gb: 12.0, color: 'var(--chart-2)' },
+          { label: '256K FP8 KV 池', gb: 15.0, color: 'var(--chart-3)' },
+          { label: '安全缓冲', gb: 8.1, color: 'var(--success)' }
+        ],
+        tips: '若运行 34 GB 的 <code>Qwen4-35B-A3B</code> 同时开启 256K+ 长文，请用轻量 <code>BGE-M3</code> 代替 8B Embedding 以防预填充激活溢出。'
+      },
+      {
+        id: 'concurrency',
+        title: '场景 7：团队内部高并发 API 网关（5–20 人 / 多子 Agent 并行）',
+        subtitle: '将 GB10 闲置的 500–1000 TFLOPS FP4 算力变现为上千 tok/s 总吞吐',
+        badge: '高聚合吞吐 · 1400+ tok/s',
+        agentStack: '多子 Agent 并发池 / LiteLLM 团队网关 + vLLM Continuous Batching',
+        primary: {
+          name: 'vLLM + Qwen3.5-35B-A3B (18G) 或 gpt-oss-20b (13.5G)',
+          why: '并发时一次读权重同时计算 8–64 路输出：实测 gpt-oss-20b BS=8 飙至 271.8 tok/s，vLLM 64 并发整体可达 1,400+ tok/s。'
+        },
+        alternatives: [
+          { name: 'Nemotron-3.5-Lightning (21.6G)', note: '适合内部多代码 Agent 并行异步跑 CI 修复任务。' },
+          { name: 'Gemma 4 12B (6.5G)', note: '做多路前置意图分类与护栏审查，吞吐近无上限。' }
+        ],
+        stack: [
+          { label: 'OS (Headless 无头模式)', gb: 4.0, color: 'var(--muted-foreground)' },
+          { label: 'gpt-oss-20b / Qwen3.5-35B', gb: 18.0, color: 'var(--chart-1)' },
+          { label: 'vLLM PagedAttention KV 池', gb: 26.5, color: 'var(--chart-3)' },
+          { label: '图捕获与安全冗余', gb: 11.1, color: 'var(--success)' }
+        ],
+        tips: '切换 <code>multi-user.target</code> 无头模式，设 <code>--gpu-memory-utilization 0.75 --kv-cache-dtype fp8</code>，启动前清页缓存并设 <code>vm.swappiness=1</code>。'
+      },
+      {
+        id: 'finetune',
+        title: '场景 8：本地 LoRA 微调、Isaac 仿真原型与双机集群扩容',
+        subtitle: '64GB 单机训练能力界限及双台 64GB ConnectX-7 200GbE 扩展收益',
+        badge: '微调 · 仿真 · 扩容',
+        agentStack: 'NVIDIA NeMo AutoModel / Unsloth 微调 + Isaac Sim / Lab 具身策略验证 + NVIDIA Sync Cluster',
+        primary: {
+          name: '单机 LoRA ≤ 27B / QLoRA ≤ 35B；120B 级模型必须上 128GB 或双台 64GB 集群',
+          why: 'NVIDIA 基准验证 GB10 在 3B Full FT (13k–82k tok/s) 与 8B LoRA (6.9k–53k tok/s) 表现优秀，但 70B QLoRA 优化器在 64GB 极紧。'
+        },
+        alternatives: [
+          { name: '双台 64GB via ConnectX-7 (200GbE)', note: '合并 128 GB + 546 GB/s 带宽（gpt-oss-120b 实测 75.96 tok/s，反超单台 128GB）。' },
+          { name: 'Isaac Sim / Lab + VLM 策略验证', note: '64GB 可跑轻量机器人视觉仿真闭环，测试本地 VLA/VLM 规划延迟。' }
+        ],
+        stack: [
+          { label: 'OS + NeMo/PyTorch', gb: 6.5, color: 'var(--muted-foreground)' },
+          { label: '27B–32B 4-bit 基础权重', gb: 18.0, color: 'var(--chart-2)' },
+          { label: 'LoRA + Paged AdamW 优化器', gb: 10.0, color: 'var(--chart-5)' },
+          { label: 'Grad Checkpointing 激活', gb: 18.0, color: 'var(--chart-3)' },
+          { label: '安全缓冲', gb: 7.1, color: 'var(--success)' }
+        ],
+        tips: '若业务明确刚需 106B–122B 模型（如 <code>gpt-oss-120b</code>、<code>Qwen3.5-122B</code>、<code>Mistral-Small-4</code>），请直接预算 128GB 版或两台 64GB 组 QSFP 集群。'
+      }
+    ];
+
+    // =========================================================================
+    // State Management
+    // =========================================================================
+    let state = {
+      activeTab: 'matrix',
+      tier: 'all',
+      arch: 'all',
+      modality: 'all',
+      engine: 'all',
+      sort: 'recommend',
+      search: '',
+      selectedId: 'qwen4-35b-a3b',
+      radarIds: ['qwen4-35b-a3b', 'nemotron-35-lightning', 'qwen38-27b'],
+      showMtpBoost: true,
+      activeScenario: 'image_studio'
+    };
+
+    const RADAR_DIMS = [
+      { key: 'speed', label: '速度/响应' },
+      { key: 'headroom', label: '内存余裕' },
+      { key: 'coding', label: '代码/工具' },
+      { key: 'reasoning', label: '逻辑推理' },
+      { key: 'longctx', label: '长文稳健' },
+      { key: 'multimodal', label: '多模态力' }
+    ];
+    const RADAR_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-5)'];
+
+    function getTierBadgeHTML(tier, label) {
+      if (tier === 'sweet') return `<span class="px-2 py-0.5 rounded-full text-xs font-medium badge-sweet whitespace-nowrap">${label}</span>`;
+      if (tier === 'tight') return `<span class="px-2 py-0.5 rounded-full text-xs font-medium badge-tight whitespace-nowrap">${label}</span>`;
+      if (tier === 'light') return `<span class="px-2 py-0.5 rounded-full text-xs font-medium badge-light whitespace-nowrap">${label}</span>`;
+      return `<span class="px-2 py-0.5 rounded-full text-xs font-medium badge-nofit whitespace-nowrap">${label}</span>`;
+    }
+    function calcHeadroom(m) { return 55.0 - m.weightGB - m.runtimeGB; }
+    function escapeHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    // =========================================================================
+    // Tab Switching
+    // =========================================================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.className = isActive
+          ? 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      });
+      if (tabId === 'charts') {
+        renderScatter();
+        renderRadarCheckboxes();
+        renderRadar();
+        renderMediaBars();
+      }
+      if (tabId === 'scenarios') renderScenarios();
+      if (tabId === 'simulator') updateSimulator();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.getElementById('openSimQuickBtn').addEventListener('click', () => switchTab('simulator'));
+
+    // =========================================================================
+    // Tab 1: Matrix
+    // =========================================================================
+    function getFilteredModels() {
+      let list = MODELS.filter(m => {
+        if (state.tier !== 'all' && m.tier !== state.tier) return false;
+        if (state.arch !== 'all' && m.arch !== state.arch) return false;
+        if (state.modality !== 'all' && m.modality !== state.modality) return false;
+        if (state.engine !== 'all' && m.engine !== state.engine) return false;
+        if (state.search.trim()) {
+          const q = state.search.toLowerCase();
+          const hay = (m.name + ' ' + m.vendor + ' ' + m.archDetail + ' ' + m.summary + ' ' + m.agentRole + ' ' + m.modalityLabel).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (state.sort === 'speed_desc') list.sort((a, b) => (b.tier === 'nofit' ? -1 : b.speedMtp) - (a.tier === 'nofit' ? -1 : a.speedMtp));
+      else if (state.sort === 'weight_asc') list.sort((a, b) => a.weightGB - b.weightGB);
+      else if (state.sort === 'headroom_desc') list.sort((a, b) => calcHeadroom(b) - calcHeadroom(a));
+      else if (state.sort === 'overall_desc') {
+        const avg = m => Object.values(m.scores).reduce((x, y) => x + y, 0);
+        list.sort((a, b) => avg(b) - avg(a));
+      }
+      return list;
+    }
+
+    function renderDetailHtml(m) {
+      const hr = calcHeadroom(m);
+      const hrText = hr > 0 ? `+${hr.toFixed(1)} GiB` : `${hr.toFixed(1)} GiB (超限)`;
+      const hrColor = hr > 15 ? 'text-[var(--success)]' : (hr > 0 ? 'text-[var(--warning)]' : 'text-[var(--error)]');
+      const isLLM = m.arch === 'MoE' || m.arch === 'Dense';
+
+      const bars = RADAR_DIMS.map(d => {
+        const val = m.scores[d.key];
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">${d.label}</span>
+              <span class="font-mono tabular-nums text-[var(--foreground)]">${val}/100</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-[var(--content)] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${val}%; background: var(--primary);"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const simBtnHtml = isLLM
+        ? `<button type="button" onclick="sendToSim('${m.id}')" class="text-[var(--link)] hover:underline cursor-pointer">送入内存沙盘 →</button>`
+        : `<button type="button" onclick="switchTab('simulator')" class="text-[var(--link)] hover:underline cursor-pointer">在沙盘中同框测试 →</button>`;
+
+      return `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <h3 class="text-base font-bold text-[var(--foreground)]">${m.name}</h3>
+              ${getTierBadgeHTML(m.tier, m.tierLabel)}
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${m.vendor} · ${m.license} · ${m.modalityLabel}</p>
+          </div>
+        </div>
+
+        <div class="p-2.5 rounded-lg border tint-primary text-xs space-y-1">
+          <div class="text-[var(--primary)] font-semibold">Agent 协同角色</div>
+          <div class="font-medium text-[var(--foreground)]">${m.agentRole}</div>
+        </div>
+
+        <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs space-y-1">
+          <div class="text-[var(--muted-foreground)]">架构与精度解析</div>
+          <div class="font-medium text-[var(--foreground)]">${m.archDetail} (${m.quant})</div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <div class="p-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">工作集占用</div>
+            <div class="font-semibold tabular-nums mt-0.5 text-[var(--foreground)]">${m.weightGB} GB</div>
+          </div>
+          <div class="p-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">协同净余量</div>
+            <div class="font-semibold tabular-nums mt-0.5 ${hrColor}">${hrText}</div>
+          </div>
+          <div class="p-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">性能 / 速度</div>
+            <div class="font-semibold tabular-nums mt-0.5 text-[var(--foreground)]">${m.speedText}</div>
+          </div>
+        </div>
+
+        <p class="text-xs leading-relaxed text-[var(--foreground)]">${m.summary}</p>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-2 pt-1">${bars}</div>
+
+        <div class="space-y-1 pt-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--muted-foreground)] font-medium">部署参考命令 (${m.engine})</span>
+            ${simBtnHtml}
+          </div>
+          <pre class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs font-mono text-[var(--code-foreground)] whitespace-pre-wrap break-all">${escapeHtml(m.cmd)}</pre>
+        </div>
+      `;
+    }
+
+    window.sendToSim = function(id) {
+      document.getElementById('mobileDetailModal').classList.add('hidden');
+      const sel = document.getElementById('simModel');
+      if ([...sel.options].some(o => o.value === id)) sel.value = id;
+      switchTab('simulator');
+    };
+
+    function renderMatrix() {
+      const list = getFilteredModels();
+      const tbody = document.getElementById('modelTableBody');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-[var(--muted-foreground)]">未找到匹配条件的模型，请放宽筛选。</td></tr>`;
+        document.getElementById('tableCountText').textContent = '显示 0 个模型';
+        return;
+      }
+
+      tbody.innerHTML = list.map(m => {
+        const hr = calcHeadroom(m);
+        const hrStr = hr > 0 ? `+${hr.toFixed(1)}` : `${hr.toFixed(1)}`;
+        const hrCls = hr > 15 ? 'text-[var(--success)]' : (hr > 0 ? 'text-[var(--warning)]' : 'text-[var(--error)]');
+        const isSel = m.id === state.selectedId;
+        const rowBg = isSel ? 'row-selected' : 'hover:bg-[var(--content)]';
+        return `
+          <tr data-id="${m.id}" class="cursor-pointer transition ${rowBg}">
+            <td class="py-2.5 px-3">
+              <div class="font-semibold text-[var(--foreground)]">${m.name}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${m.arch} · ${m.modalityLabel}</div>
+            </td>
+            <td class="py-2.5 px-2.5">${getTierBadgeHTML(m.tier, m.tierLabel)}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono tabular-nums font-medium text-[var(--foreground)]">${m.weightGB.toFixed(1)}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono tabular-nums font-semibold ${hrCls}">${hrStr}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono tabular-nums text-[var(--foreground)] whitespace-nowrap">${m.speedText}</td>
+            <td class="py-2.5 px-2.5 text-[var(--muted-foreground)] whitespace-nowrap">${m.safeCtx}</td>
+            <td class="py-2.5 px-3 text-[var(--foreground)]">${m.agentRole}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('tableCountText').textContent = `显示 ${list.length} / ${MODELS.length} 个模型 · 点击任意行查看配置与协同详情`;
+
+      tbody.querySelectorAll('tr[data-id]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          state.selectedId = tr.dataset.id;
+          renderMatrix();
+          const m = MODELS.find(x => x.id === state.selectedId);
+          if (m) {
+            const html = renderDetailHtml(m);
+            document.getElementById('detailContentDesktop').innerHTML = html;
+            if (window.innerWidth < 1280) {
+              document.getElementById('detailContentMobile').innerHTML = html;
+              document.getElementById('mobileDetailModal').classList.remove('hidden');
+            }
+          }
+        });
+      });
+
+      const current = MODELS.find(x => x.id === state.selectedId) || list[0];
+      if (current) document.getElementById('detailContentDesktop').innerHTML = renderDetailHtml(current);
+    }
+
+    document.querySelectorAll('.tier-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tier = btn.dataset.tier;
+        document.querySelectorAll('.tier-pill').forEach(b => {
+          b.className = b.dataset.tier === state.tier
+            ? 'tier-pill px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'tier-pill px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer border border-[var(--border)] text-[var(--muted-foreground)]';
+        });
+        renderMatrix();
+      });
+    });
+    document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; renderMatrix(); });
+    document.getElementById('archFilter').addEventListener('change', e => { state.arch = e.target.value; renderMatrix(); });
+    document.getElementById('modFilter').addEventListener('change', e => { state.modality = e.target.value; renderMatrix(); });
+    document.getElementById('engineFilter').addEventListener('change', e => { state.engine = e.target.value; renderMatrix(); });
+    document.getElementById('sortSelect').addEventListener('change', e => { state.sort = e.target.value; renderMatrix(); });
+    document.getElementById('toggleExtraFilters').addEventListener('click', () => {
+      document.getElementById('extraFiltersRow').classList.toggle('hidden');
+      document.getElementById('extraFiltersRow').classList.toggle('flex');
+    });
+    document.getElementById('closeMobileModal').addEventListener('click', () => {
+      document.getElementById('mobileDetailModal').classList.add('hidden');
+    });
+
+    // =========================================================================
+    // Tab 2A: Scatter Chart (LLM/VLM Autoregressive Models)
+    // =========================================================================
+    function renderScatter() {
+      const wrap = document.getElementById('scatterChartWrap');
+      const W = 680, H = 370;
+      const pad = { top: 28, right: 24, bottom: 44, left: 52 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+      const xMax = 80, yMax = 155;
+      const sx = x => pad.left + (x / xMax) * plotW;
+      const sy = y => pad.top + plotH - (y / yMax) * plotH;
+
+      const x44 = sx(44.7), x55 = sx(55.0), y30 = sy(30);
+      let grid = '';
+      for (let x = 0; x <= 80; x += 10) {
+        const px = sx(x);
+        grid += `<line x1="${px}" y1="${pad.top}" x2="${px}" y2="${pad.top+plotH}" stroke="var(--card-border)" stroke-dasharray="3 3" />`;
+        grid += `<text x="${px}" y="${pad.top+plotH+18}" text-anchor="middle" fill="var(--muted-foreground)">${x}G</text>`;
+      }
+      for (let y = 0; y <= 150; y += 30) {
+        const py = sy(y);
+        grid += `<line x1="${pad.left}" y1="${py}" x2="${pad.left+plotW}" y2="${py}" stroke="var(--card-border)" stroke-dasharray="3 3" />`;
+        grid += `<text x="${pad.left-8}" y="${py+4}" text-anchor="end" fill="var(--muted-foreground)">${y}</text>`;
+      }
+
+      const dangerZone = `<rect x="${x55}" y="${pad.top}" width="${sx(xMax)-x55}" height="${plotH}" fill="var(--error)" fill-opacity="0.08" />`;
+      const lines = `
+        <line x1="${x44}" y1="${pad.top}" x2="${x44}" y2="${pad.top+plotH}" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="5 3" />
+        <text x="${x44-4}" y="${pad.top+14}" text-anchor="end" fill="var(--warning)">vLLM 0.75 (44.7G)</text>
+        <line x1="${x55}" y1="${pad.top}" x2="${x55}" y2="${pad.top+plotH}" stroke="var(--error)" stroke-width="1.8" stroke-dasharray="5 3" />
+        <text x="${x55+4}" y="${pad.top+14}" text-anchor="start" fill="var(--error)">64GB 净红线 (55G)</text>
+        <line x1="${pad.left}" y1="${y30}" x2="${pad.left+plotW}" y2="${y30}" stroke="var(--muted-foreground)" stroke-opacity="0.45" stroke-dasharray="2 3" />
+        <text x="${pad.left+6}" y="${y30-5}" fill="var(--muted-foreground)">30 tok/s 流畅线</text>
+      `;
+
+      const pointsData = MODELS.filter(m => m.arch === 'MoE' || m.arch === 'Dense');
+      const labelOffsets = {
+        'nemotron-35-lightning': [8, -8],
+        'qwen4-35b-a3b': [8, -6],
+        'qwen35-35b-a3b': [8, -8],
+        'gpt-oss-20b': [-8, -10],
+        'glm-47-flash': [8, 12],
+        'qwen3-coder-30b': [-8, 14],
+        'gemma4-26b-a4b': [8, 4],
+        'qwen38-27b': [8, -6],
+        'muse-glimmer-30b': [8, 12],
+        'gemma4-31b': [8, 12],
+        'qwen3-vl-30b-a3b': [8, 4],
+        'deepseek-r1-32b': [8, 12],
+        'gemma4-12b': [8, 4],
+        'qwen3-next-80b': [-8, -10],
+        'qwen3-coder-next': [-8, 14],
+        'llama33-70b': [-8, -8],
+        'gpt-oss-120b': [-6, -10],
+        'qwen35-122b-a10b': [-10, -10]
+      };
+
+      const dots = pointsData.map(m => {
+        const yVal = m.tier === 'nofit' ? 12 : (state.showMtpBoost ? m.speedMtp : m.speedMid);
+        const cx = sx(Math.min(m.weightGB, 76));
+        const cy = sy(yVal);
+        let fill = 'var(--chart-1)';
+        if (m.tier === 'nofit') fill = 'var(--error)';
+        else if (m.tier === 'tight') fill = 'var(--chart-4)';
+        else if (m.arch === 'Dense') fill = 'var(--chart-2)';
+
+        const off = labelOffsets[m.id] || [8, -6];
+        const anchor = off[0] < 0 ? 'end' : 'start';
+        const shortName = m.name.replace('Instruct','').replace('Distill-','').split(' / ')[0];
+
+        let boostLine = '';
+        if (state.showMtpBoost && m.tier !== 'nofit' && m.speedMtp > m.speedMid + 3) {
+          const cyBase = sy(m.speedMid);
+          boostLine = `<line x1="${cx}" y1="${cyBase}" x2="${cx}" y2="${cy}" stroke="${fill}" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="2 2" />
+                       <circle cx="${cx}" cy="${cyBase}" r="3.5" fill="none" stroke="${fill}" stroke-opacity="0.7" stroke-width="1.2" />`;
+        }
+
+        return `
+          ${boostLine}
+          <g class="cursor-pointer" onclick="selectFromChart('${m.id}')">
+            <circle cx="${cx}" cy="${cy}" r="6.5" fill="${fill}" fill-opacity="0.88" stroke="var(--card)" stroke-width="1.5">
+              <title>${m.name}: ${m.weightGB} GB | 约 ${yVal} tok/s</title>
+            </circle>
+            <text x="${cx + off[0]}" y="${cy + off[1]}" text-anchor="${anchor}" fill="var(--foreground)" style="font-size:12px;">${shortName}</text>
+          </g>
+        `;
+      }).join('');
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
+          ${dangerZone}
+          ${grid}
+          <line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${pad.top+plotH}" stroke="var(--border)" />
+          <line x1="${pad.left}" y1="${pad.top+plotH}" x2="${pad.left+plotW}" y2="${pad.top+plotH}" stroke="var(--border)" />
+          ${lines}
+          ${dots}
+          <text x="${pad.left + plotW/2}" y="${H - 6}" text-anchor="middle" fill="var(--muted-foreground)">4-bit / NVFP4 权重大小 (GB)</text>
+          <text x="14" y="${pad.top + plotH/2}" text-anchor="middle" fill="var(--muted-foreground)" transform="rotate(-90 14 ${pad.top + plotH/2})">生成速度 (tok/s)</text>
+        </svg>
+      `;
+    }
+
+    window.selectFromChart = function(id) {
+      state.selectedId = id;
+      switchTab('matrix');
+      renderMatrix();
+    };
+    document.getElementById('toggleMtpBoost').addEventListener('change', e => {
+      state.showMtpBoost = e.target.checked;
+      renderScatter();
+    });
+
+    // =========================================================================
+    // Tab 2B: Media (Image / Video / Audio / OCR) Capacity Bar Chart
+    // =========================================================================
+    function renderMediaBars() {
+      const wrap = document.getElementById('mediaBarChart');
+      const media = MODELS.filter(m => m.arch === 'Diffusion' || m.arch === 'AudioOCR');
+      const maxGB = 46;
+      wrap.innerHTML = media.map(m => {
+        const pct = Math.min(100, (m.weightGB / maxGB) * 100);
+        const coFit = m.weightGB <= 24;
+        const barCol = m.modality === 'Image' ? 'var(--chart-4)' : (m.modality === 'Video' ? 'var(--chart-5)' : 'var(--chart-2)');
+        const tag = coFit
+          ? `<span class="text-[var(--success)] font-medium">可与大脑同框</span>`
+          : `<span class="text-[var(--warning)] font-medium">须串行独占</span>`;
+        return `
+          <div class="grid grid-cols-12 items-center gap-2">
+            <div class="col-span-5 sm:col-span-4 truncate font-medium text-[var(--foreground)]" title="${m.name}">${m.name}</div>
+            <div class="col-span-5 sm:col-span-6 h-4 rounded bg-[var(--content)] border border-[var(--card-border)] overflow-hidden relative">
+              <div style="width:${pct}%; background:${barCol}; opacity:0.88;" class="h-full"></div>
+            </div>
+            <div class="col-span-2 text-right tabular-nums whitespace-nowrap">
+              <span class="font-mono font-semibold text-[var(--foreground)]">${m.weightGB}G</span>
+              <span class="hidden sm:inline ml-1.5">${tag}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // Tab 2C: Multi-Dimension Radar PK
+    // =========================================================================
+    function renderRadarCheckboxes() {
+      const box = document.getElementById('radarCheckboxes');
+      const candidates = MODELS.filter(m => m.tier !== 'nofit' && (m.arch === 'MoE' || m.arch === 'Dense' || m.id === 'qwen35-omni-7b'));
+      box.innerHTML = candidates.map(m => {
+        const checked = state.radarIds.includes(m.id);
+        return `
+          <label class="inline-flex items-center gap-1 px-2 py-0.5 rounded border cursor-pointer text-xs ${checked ? 'tint-primary text-[var(--foreground)] font-medium' : 'border-[var(--card-border)] text-[var(--muted-foreground)]'}">
+            <input type="checkbox" value="${m.id}" ${checked ? 'checked' : ''} class="radar-chk accent-[var(--primary)]" />
+            <span>${m.name}</span>
+          </label>
+        `;
+      }).join('');
+
+      box.querySelectorAll('.radar-chk').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const val = chk.value;
+          if (chk.checked) {
+            if (state.radarIds.length >= 4) state.radarIds.shift();
+            state.radarIds.push(val);
+          } else {
+            if (state.radarIds.length <= 1) { chk.checked = true; return; }
+            state.radarIds = state.radarIds.filter(x => x !== val);
+          }
+          renderRadarCheckboxes();
+          renderRadar();
+        });
+      });
+    }
+
+    document.querySelectorAll('.preset-pk').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.preset === 'sweet3') state.radarIds = ['qwen4-35b-a3b', 'nemotron-35-lightning', 'qwen38-27b'];
+        if (btn.dataset.preset === 'vlm') state.radarIds = ['qwen4-35b-a3b', 'qwen35-35b-a3b', 'muse-glimmer-30b', 'qwen35-omni-7b'];
+        if (btn.dataset.preset === 'coding') state.radarIds = ['nemotron-35-lightning', 'qwen3-coder-30b', 'muse-glimmer-30b', 'qwen3-coder-next'];
+        if (btn.dataset.preset === 'ceiling') state.radarIds = ['qwen3-next-80b', 'qwen4-35b-a3b', 'qwen35-35b-a3b', 'llama33-70b'];
+        renderRadarCheckboxes();
+        renderRadar();
+      });
+    });
+
+    function renderRadar() {
+      const wrap = document.getElementById('radarChartWrap');
+      const legend = document.getElementById('radarLegend');
+      const size = 320, cx = 160, cy = 160, rMax = 104;
+      const n = RADAR_DIMS.length;
+
+      let bg = '';
+      for (let level = 0.25; level <= 1.0; level += 0.25) {
+        const pts = [];
+        for (let i = 0; i < n; i++) {
+          const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+          pts.push(`${cx + Math.cos(ang)*rMax*level},${cy + Math.sin(ang)*rMax*level}`);
+        }
+        bg += `<polygon points="${pts.join(' ')}" fill="none" stroke="var(--card-border)" stroke-width="1" />`;
+      }
+      let axes = '';
+      for (let i = 0; i < n; i++) {
+        const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const x2 = cx + Math.cos(ang)*rMax;
+        const y2 = cy + Math.sin(ang)*rMax;
+        const lx = cx + Math.cos(ang)*(rMax + 24);
+        const ly = cy + Math.sin(ang)*(rMax + 18);
+        axes += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="var(--card-border)" stroke-width="1" />`;
+        axes += `<text x="${lx}" y="${ly+4}" text-anchor="middle" fill="var(--muted-foreground)">${RADAR_DIMS[i].label}</text>`;
+      }
+
+      const polygons = state.radarIds.map((id, idx) => {
+        const m = MODELS.find(x => x.id === id);
+        if (!m) return '';
+        const col = RADAR_COLORS[idx % RADAR_COLORS.length];
+        const pts = RADAR_DIMS.map((d, i) => {
+          const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+          const r = (m.scores[d.key] / 100) * rMax;
+          return `${cx + Math.cos(ang)*r},${cy + Math.sin(ang)*r}`;
+        }).join(' ');
+        return `<polygon points="${pts}" fill="${col}" fill-opacity="0.16" stroke="${col}" stroke-width="2" />`;
+      }).join('');
+
+      wrap.innerHTML = `<svg viewBox="0 0 ${size} ${size}" class="w-full max-w-[320px] h-auto">${bg}${axes}${polygons}</svg>`;
+      legend.innerHTML = state.radarIds.map((id, idx) => {
+        const m = MODELS.find(x => x.id === id);
+        const col = RADAR_COLORS[idx % RADAR_COLORS.length];
+        return `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${col}"></span><span>${m ? m.name : id}</span></span>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // Tab 3: Scenarios (8 Scenarios with Agent Orchestration)
+    // =========================================================================
+    function renderScenarios() {
+      const listEl = document.getElementById('scenarioList');
+      listEl.innerHTML = SCENARIOS.map(s => {
+        const active = s.id === state.activeScenario;
+        return `
+          <button data-sid="${s.id}" type="button"
+            class="w-full text-left p-3 rounded-xl border transition cursor-pointer ${active ? 'bg-[var(--card)] border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--muted-foreground)]'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-medium px-2 py-0.5 rounded bg-[var(--content)] text-[var(--primary)]">${s.badge}</span>
+            </div>
+            <div class="text-sm font-semibold text-[var(--foreground)] mt-1">${s.title}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${s.subtitle}</div>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('button[data-sid]').forEach(btn => {
+        btn.addEventListener('click', () => { state.activeScenario = btn.dataset.sid; renderScenarios(); });
+      });
+
+      const cur = SCENARIOS.find(s => s.id === state.activeScenario) || SCENARIOS[0];
+      const totalStack = cur.stack.reduce((a, b) => a + b.gb, 0);
+      const barSegs = cur.stack.map(seg => {
+        const pct = (seg.gb / totalStack) * 100;
+        return `<div style="width:${pct}%; background:${seg.color};" title="${seg.label}: ${seg.gb} GiB" class="h-full"></div>`;
+      }).join('');
+      const barLegend = cur.stack.map(seg => `
+        <span class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+          <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${seg.color}"></span>
+          <span>${seg.label}: <b class="text-[var(--foreground)] tabular-nums">${seg.gb} GiB</b></span>
+        </span>
+      `).join('');
+
+      document.getElementById('scenarioDetail').innerHTML = `
+        <div class="space-y-1">
+          <span class="text-xs font-medium text-[var(--primary)]">${cur.badge}</span>
+          <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)]">${cur.title}</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">${cur.subtitle}</p>
+        </div>
+
+        <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">配合的 Agent 编排底座与交互协议</div>
+          <div class="text-xs font-medium text-[var(--foreground)]">${cur.agentStack}</div>
+        </div>
+
+        <div class="p-3.5 rounded-lg border tint-primary space-y-1">
+          <div class="text-xs font-semibold text-[var(--primary)]">首选推荐方案</div>
+          <div class="text-sm font-bold text-[var(--foreground)]">${cur.primary.name}</div>
+          <p class="text-xs text-[var(--foreground)] leading-relaxed">${cur.primary.why}</p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">同场景备选对比</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${cur.alternatives.map(a => `
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+                <div class="text-xs font-semibold text-[var(--foreground)]">${a.name}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${a.note}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">典型 64GB 统一内存切分示例（~59.6 GiB 总物理池）</div>
+          <div class="w-full h-6 rounded-lg overflow-hidden flex border border-[var(--border)]">${barSegs}</div>
+          <div class="flex flex-wrap gap-x-4 gap-y-1">${barLegend}</div>
+        </div>
+
+        <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--foreground)]">
+          <b>实战避坑建议：</b>${cur.tips}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // Tab 4: Joint Agent + Multimodal 64GB Simulator
+    // =========================================================================
+    function initSimulator() {
+      const sel = document.getElementById('simModel');
+      sel.innerHTML = MODELS.filter(m => m.arch === 'MoE' || m.arch === 'Dense' || m.id === 'qwen35-omni-7b').map(m =>
+        `<option value="${m.id}">${m.name} (${m.weightGB} GB · ${m.tierLabel})</option>`
+      ).join('');
+      sel.value = 'qwen35-35b-a3b';
+
+      ['simModel', 'simOsMode', 'simEngine', 'simMedia', 'simRag', 'simKvDtype', 'simCtx', 'simConc', 'simChkClaw', 'simChkOcr', 'simChkVoice', 'simChkEager'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateSimulator);
+        document.getElementById(id).addEventListener('change', updateSimulator);
+      });
+    }
+
+    function updateSimulator() {
+      const m = MODELS.find(x => x.id === document.getElementById('simModel').value) || MODELS[0];
+      const osGB = document.getElementById('simOsMode').value === 'headless' ? 3.5 : 5.5;
+      const engine = document.getElementById('simEngine').value;
+      const mediaRaw = document.getElementById('simMedia').value;
+      const mediaGB = parseFloat(mediaRaw) || 0;
+      const ragGB = parseFloat(document.getElementById('simRag').value);
+      const clawGB = document.getElementById('simChkClaw').checked ? 1.5 : 0;
+      const ocrGB = document.getElementById('simChkOcr').checked ? 7.5 : 0;
+      const voiceGB = document.getElementById('simChkVoice').checked ? 10.0 : 0;
+      const useEager = document.getElementById('simChkEager').checked;
+      const kvMult = document.getElementById('simKvDtype').value === 'fp8' ? 1 : 2;
+      const ctxK = parseInt(document.getElementById('simCtx').value, 10);
+      const conc = parseInt(document.getElementById('simConc').value, 10);
+
+      document.getElementById('simCtxLabel').textContent = `${ctxK}K tokens`;
+      document.getElementById('simConcLabel').textContent = `${conc} 路`;
+
+      const kvGB = (m.kvKibFp8 * kvMult * ctxK * 1024 * conc) / (1024 * 1024 * 1024);
+      let runtimeGB = engine === 'llamacpp' ? Math.max(1.2, m.runtimeGB * 0.65) : (useEager ? Math.max(1.5, m.runtimeGB * 0.7) : m.runtimeGB + 1.5);
+      const coMediaRuntime = mediaGB > 0 ? 2.5 : 0;
+      const enginePool = m.weightGB + runtimeGB + kvGB;
+      const sideToolsGB = mediaGB + coMediaRuntime + ragGB + clawGB + ocrGB + voiceGB;
+      const totalUsed = osGB + enginePool + sideToolsGB;
+      const phys = 59.6;
+      const remain = phys - totalUsed;
+
+      let statusTxt = '🟢 可同框永久常驻', statusCls = 'badge-sweet';
+      let adviceCls = 'tint-success text-[var(--foreground)]';
+      let adviceMsg = `当前全套“大脑 + Agent + 多模态组件”共占 ${totalUsed.toFixed(1)} GiB，还余 ${remain.toFixed(1)} GiB 安全空间，无需卸载即可零延迟协同工作！`;
+
+      if (totalUsed > phys) {
+        statusTxt = '🔴 溢出死锁 (须改串行)';
+        statusCls = 'badge-nofit';
+        adviceCls = 'tint-error text-[var(--foreground)]';
+        adviceMsg = `总需求 ${totalUsed.toFixed(1)} GiB 已超过 59.6 GiB 物理内存！若要保留重型生图/视频或大模型，请改用“策略 B：串行接力模式”（先卸载大脑释放空间给 ComfyUI，生成完再唤回 VLM 质检），或换用 Qwen3.5-35B (18G) / gpt-oss-20b (13.5G) 作为轻大脑。`;
+      } else if (engine === 'vllm75' && sideToolsGB === 0 && enginePool > 44.7) {
+        statusTxt = '🟡 超出 vLLM 0.75 安全线';
+        statusCls = 'badge-tight';
+        adviceCls = 'tint-warning text-[var(--foreground)]';
+        adviceMsg = `主模型引擎池 (${enginePool.toFixed(1)} GiB) 超过 vLLM 0.75 (44.7 GiB) 默认安全上限，建议改用 llama.cpp 或在 Headless 下调至 0.82。`;
+      } else if (engine !== 'llamacpp' && sideToolsGB > 0 && !useEager) {
+        statusTxt = '🟡 同框须开启 --enforce-eager';
+        statusCls = 'badge-tight';
+        adviceCls = 'tint-warning text-[var(--foreground)]';
+        adviceMsg = `多模型同框时若未加 --enforce-eager，vLLM CUDA Graph 会额外多吃掉数 GB 显存；请勾选左侧 --enforce-eager 并压低 --gpu-memory-utilization。`;
+      } else if (remain < 3.5) {
+        statusTxt = '🟡 缓冲偏紧 (<3.5 GiB)';
+        statusCls = 'badge-tight';
+        adviceCls = 'tint-warning text-[var(--foreground)]';
+        adviceMsg = `物理余量偏紧 (${remain.toFixed(1)} GiB)，重型扩散激活峰值或长文 Prefill 时容易卡顿，建议切换 Headless 模式并清理页缓存。`;
+      }
+
+      const badge = document.getElementById('simStatusBadge');
+      badge.textContent = statusTxt;
+      badge.className = 'px-3 py-1 rounded-full text-xs font-semibold ' + statusCls;
+
+      const scaleMax = Math.max(phys, totalUsed);
+      const segs = [
+        { label: 'OS系统', val: osGB, color: 'var(--muted-foreground)' },
+        { label: '主大脑权重', val: m.weightGB, color: 'var(--chart-1)' },
+        { label: 'KV Cache', val: kvGB, color: 'var(--chart-3)' },
+        { label: '生图/视频', val: mediaGB + coMediaRuntime, color: 'var(--chart-4)' },
+        { label: 'OCR/语音/Agent', val: clawGB + ocrGB + voiceGB, color: 'var(--chart-5)' },
+        { label: 'RAG向量', val: ragGB, color: 'var(--chart-2)' },
+        { label: '引擎开销', val: runtimeGB, color: 'var(--chart-6)' }
+      ].filter(s => s.val > 0);
+      if (remain > 0) segs.push({ label: '安全空闲', val: remain, color: 'var(--success)' });
+
+      document.getElementById('simBarWrap').innerHTML = segs.map(s => {
+        const w = (s.val / scaleMax) * 100;
+        const opacity = s.label === '安全空闲' ? '0.25' : '0.9';
+        return `<div style="width:${w}%; background:${s.color}; opacity:${opacity}; border-right: 1px solid var(--background);" title="${s.label}: ${s.val.toFixed(1)} GiB" class="h-full last:border-0"></div>`;
+      }).join('');
+
+      document.getElementById('simBarLegend').innerHTML = segs.map(s => `
+        <span class="flex items-center gap-1">
+          <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${s.color}"></span>
+          <span>${s.label} <b class="text-[var(--foreground)] tabular-nums">${s.val.toFixed(1)}G</b></span>
+        </span>
+      `).join('');
+
+      document.getElementById('simTotalMem').textContent = `${totalUsed.toFixed(1)} / 59.6 GiB`;
+      document.getElementById('simRemainMem').textContent = remain >= 0 ? `+${remain.toFixed(1)} GiB` : `${remain.toFixed(1)} GiB`;
+      document.getElementById('simKvMem').textContent = `${kvGB.toFixed(2)} GiB`;
+
+      if (totalUsed > phys || m.tier === 'nofit') {
+        document.getElementById('simSpeedOut').textContent = 'OOM / 须串行';
+      } else {
+        const single = m.speedMid;
+        const exp = m.arch === 'Dense' ? 0.72 : 0.60;
+        const aggFactor = engine === 'llamacpp' ? Math.min(conc, 4) * 0.85 : Math.pow(conc, exp);
+        const agg = single * aggFactor;
+        const perStream = agg / conc;
+        document.getElementById('simSpeedOut').textContent = conc === 1 ? `~${single.toFixed(0)} tok/s` : `单 ${perStream.toFixed(0)} / 总 ${agg.toFixed(0)} tok/s`;
+      }
+
+      document.getElementById('simAdviceBox').className = 'p-3 rounded-lg border text-xs space-y-1 ' + adviceCls;
+      document.getElementById('simAdviceBox').innerHTML = `<b>实时协同诊断：</b>${adviceMsg}`;
+
+      const kvFlag = document.getElementById('simKvDtype').value === 'fp8' ? '--kv-cache-dtype fp8' : '--kv-cache-dtype auto';
+      const utilCap = sideToolsGB > 0 ? Math.max(0.25, Math.min(0.65, (enginePool + 2) / 59.6)).toFixed(2) : (engine === 'vllm82' ? '0.82' : '0.75');
+      const eagerFlag = useEager ? ' --enforce-eager' : '';
+      let script = `sudo sh -c 'sync; echo 3 > /proc/sys/vm/drop_caches'\n`;
+      if (engine === 'llamacpp') {
+        script += `llama-server -m ${m.id}.gguf -c ${ctxK * 1024} -np ${conc} -ngl 99 ${kvFlag.includes('fp8') ? '--cache-type-k q8_0 --cache-type-v q8_0' : ''}`;
+      } else {
+        script += `vllm serve ${m.name} --gpu-memory-utilization ${utilCap} ${kvFlag} --max-model-len ${ctxK * 1024}${eagerFlag} --enable-prefix-caching`;
+      }
+      if (mediaGB > 0) script += `\n# 启动媒体生成 (ComfyUI MCP):\npython main.py --listen 0.0.0.0 --disable-async-offload --disable-pinned-memory`;
+      if (ocrGB > 0) script += `\n# 启动 OCR 解析服务:\nvllm serve deepseek-ai/DeepSeek-OCR-2 --gpu-memory-utilization 0.16 --enforce-eager`;
+      if (clawGB > 0) script += `\n# OpenClaw / NemoClaw 沙盒接入 http://127.0.0.1:8000/v1`;
+      document.getElementById('simCmdBox').textContent = script;
+    }
+
+    renderMatrix();
+    initSimulator();
+  </script>
+</body>
+</html>

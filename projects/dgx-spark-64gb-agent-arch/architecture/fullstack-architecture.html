@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DGX Spark 64GB 多功能 AI Agent 动画架构图</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0b0f17;
+      --content: #111827;
+      --card: #151c2c;
+      --border: #253047;
+      --card-border: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #7dd3fc;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #10b981;
+      --chart-3: #8b5cf6;
+      --chart-4: #f59e0b;
+      --chart-5: #ec4899;
+      --chart-6: #06b6d4;
+    }
+    html.light {
+      color-scheme: light;
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --code-foreground: #0369a1;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #7c3aed;
+      --chart-4: #d97706;
+      --chart-5: #db2777;
+      --chart-6: #0891b2;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background-color: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    svg text { font-size: 12px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; padding: 1px 4px; border-radius: 4px; background: var(--content); color: var(--code-foreground); }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Layout & Spacing */
+    .max-w-7xl { max-width: 80rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-\\[320px\\] { max-width: 320px; }
+    .min-w-\\[540px\\] { min-width: 540px; }
+    .min-w-0 { min-width: 0; }
+    .w-full { width: 100%; }
+    .w-2\\.5 { width: 0.625rem; }
+    .h-1\\.5 { height: 0.375rem; }
+    .h-2\\.5 { height: 0.625rem; }
+    .h-4 { height: 1rem; }
+    .h-6 { height: 1.5rem; }
+    .h-8 { height: 2rem; }
+    .h-full { height: 100%; }
+    .h-auto { height: auto; }
+    .max-h-28 { max-height: 7rem; }
+    .max-h-\\[85vh\\] { max-height: 85vh; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .m-0 { margin: 0; }
+    .ml-1\\.5 { margin-left: 0.375rem; }
+    .mt-0\\.5 { margin-top: 0.125rem; }
+    .mt-1\\.5 { margin-top: 0.375rem; }
+    .p-0 { padding: 0; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .py-0\\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .col-span-5 { grid-column: span 5 / span 5; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-x-4 { column-gap: 1rem; }
+    .gap-y-1 { row-gap: 0.25rem; }
+    .gap-y-2 { row-gap: 0.5rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-3\\.5 > * + * { margin-top: 0.875rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .divide-y > * + * { border-top: 1px solid var(--card-border); }
+    table th, table td { border-color: var(--card-border); }
+
+    .hidden { display: none; }
+    .relative { position: relative; }
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-4 { top: 1rem; }
+    .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .whitespace-pre-wrap { white-space: pre-wrap; }
+    .break-all { word-break: break-all; }
+
+    /* Typography & Surfaces */
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .leading-relaxed { line-height: 1.625; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-sm { border-radius: 0.125rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-collapse { border-collapse: collapse; }
+    .last\\:border-0:last-child { border: 0; }
+    .cursor-pointer { cursor: pointer; }
+    .transition { transition: all 0.15s ease; }
+
+    .bg-\\[var\\(--background\\)\\] { background-color: var(--background); }
+    .bg-\\[var\\(--card\\)\\] { background-color: var(--card); }
+    .bg-\\[var\\(--content\\)\\] { background-color: var(--content); }
+    .bg-\\[var\\(--primary\\)\\] { background-color: var(--primary); }
+    .bg-black\\/50 { background-color: rgba(0, 0, 0, 0.5); }
+    .border-\\[var\\(--border\\)\\] { border-color: var(--border); }
+    .border-\\[var\\(--card-border\\)\\] { border-color: var(--card-border); }
+    .border-\\[var\\(--primary\\)\\] { border-color: var(--primary); }
+    .text-\\[var\\(--foreground\\)\\] { color: var(--foreground); }
+    .text-\\[var\\(--muted-foreground\\)\\] { color: var(--muted-foreground); }
+    .text-\\[var\\(--primary\\)\\] { color: var(--primary); }
+    .text-\\[var\\(--primary-foreground\\)\\] { color: var(--primary-foreground); }
+    .text-\\[var\\(--code-foreground\\)\\] { color: var(--code-foreground); }
+    .text-\\[var\\(--link\\)\\] { color: var(--link); }
+    .text-\\[var\\(--success\\)\\] { color: var(--success); }
+    .text-\\[var\\(--warning\\)\\] { color: var(--warning); }
+    .text-\\[var\\(--error\\)\\] { color: var(--error); }
+    .accent-\\[var\\(--primary\\)\\] { accent-color: var(--primary); }
+    .placeholder\\:text-\\[var\\(--placeholder\\)\\]::placeholder { color: var(--placeholder); }
+    .focus\\:outline-none:focus { outline: none; border-color: var(--primary); }
+    .hover\\:bg-\\[var\\(--content\\)\\]:hover { background-color: var(--content); }
+    .hover\\:text-\\[var\\(--foreground\\)\\]:hover { color: var(--foreground); }
+    .hover\\:border-\\[var\\(--primary\\)\\]:hover { border-color: var(--primary); }
+    .hover\\:border-\\[var\\(--muted-foreground\\)\\]:hover { border-color: var(--muted-foreground); }
+    .hover\\:opacity-90:hover { opacity: 0.9; }
+    .hover\\:underline:hover { text-decoration: underline; }
+
+    .badge-sweet { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent); }
+    .badge-tight { background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent); }
+    .badge-light { background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent); }
+    .badge-nofit { background: color-mix(in srgb, var(--error) 15%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 35%, transparent); }
+    .tint-primary { background: color-mix(in srgb, var(--primary) 10%, transparent); border-color: color-mix(in srgb, var(--primary) 32%, transparent); }
+    .tint-success { background: color-mix(in srgb, var(--success) 10%, transparent); border-color: color-mix(in srgb, var(--success) 32%, transparent); }
+    .tint-warning { background: color-mix(in srgb, var(--warning) 10%, transparent); border-color: color-mix(in srgb, var(--warning) 32%, transparent); }
+    .tint-error { background: color-mix(in srgb, var(--error) 10%, transparent); border-color: color-mix(in srgb, var(--error) 32%, transparent); }
+    .row-selected { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\\:flex { display: flex; }
+      .sm\\:inline { display: inline; }
+      .sm\\:hidden { display: none; }
+      .sm\\:col-span-4 { grid-column: span 4 / span 4; }
+      .sm\\:col-span-6 { grid-column: span 6 / span 6; }
+      .sm\\:flex-row { flex-direction: row; }
+      .sm\\:items-center { align-items: center; }
+      .sm\\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\\:gap-3 { gap: 0.75rem; }
+      .sm\\:p-4 { padding: 1rem; }
+      .sm\\:p-5 { padding: 1.25rem; }
+      .sm\\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\\:w-56 { width: 14rem; }
+      .sm\\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    }
+    @media (min-width: 768px) {
+      .md\\:flex-row { flex-direction: row; }
+      .md\\:items-center { align-items: center; }
+      .md\\:justify-between { justify-content: space-between; }
+      .md\\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .lg\\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+    @media (min-width: 1280px) {
+      .xl\\:block { display: block; }
+      .xl\\:hidden { display: none; }
+      .xl\\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .xl\\:col-span-4 { grid-column: span 4 / span 4; }
+      .xl\\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+    button { background: transparent; border: none; }
+    button.border { border: 1px solid var(--border); }
+    button.bg-\\[var\\(--primary\\)\\] { background-color: var(--primary); }
+
+    .min-w-\[740px\] { min-width: 740px; }
+    .gap-x-3 { column-gap: 0.75rem; }
+    .list-disc { list-style-type: disc; }
+    .pl-4 { padding-left: 1rem; }
+    .space-y-0\.5 > * + * { margin-top: 0.125rem; }
+    @media (min-width: 640px) {
+      .sm\:py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    }
+    @media (min-width: 1280px) {
+      .xl\:sticky { position: sticky; }
+      .xl\:top-4 { top: 1rem; }
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -24; } }
+    .edge-active { stroke-dasharray: 6 6; animation: flowDash 0.85s linear infinite; }
+
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4 min-w-0">
+
+    <!-- Compact Top Bar: Title + Play Scenarios + Controls -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+        <div class="space-y-0.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">Spark 64GB 架构蓝图</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)]">点击任意架构模块查看选型 · 选择上方玩法触发实时数据流动画</span>
+          </div>
+          <h1 class="text-base sm:text-xl font-bold tracking-tight text-[var(--foreground)]">
+            基于 DGX Spark 64GB 的多功能、高可玩性 AI Agent 全栈动画架构图
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button id="themeToggleBtn" type="button" onclick="document.documentElement.classList.toggle('light')" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)]">明/暗主题</button>
+          <button id="btnPlayPause" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-90">
+            ⏸ 暂停动画
+          </button>
+          <button id="btnNextStep" type="button" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)]">
+            下一步 ▶
+          </button>
+          <button id="btnDiyToggle" type="button" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)]">
+            🛠️ DIY 自由拼装
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 High-Fun Playable Scenario Triggers -->
+      <div id="scenarioBar" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap no-scrollbar pt-2 border-t border-[var(--card-border)]"></div>
+
+      <!-- Optional DIY Feature Assembly Strip (toggled by DIY button) -->
+      <div id="diyStrip" class="hidden pt-2 border-t border-[var(--card-border)] space-y-2 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-semibold text-[var(--primary)]">🛠️ 自定义勾选你想在 Spark 64GB 上点亮的功能模块（实时计算内存与调度方式）：</span>
+          <span id="diySummaryBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+        </div>
+        <div id="diyCheckboxes" class="flex flex-wrap gap-2"></div>
+      </div>
+    </header>
+
+    <!-- Main Workspace: Left/Top Interactive Animated Architecture SVG + Right Inspector -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+      <!-- Main Animated Architecture Canvas -->
+      <div class="xl:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <!-- Step Banner & Live Timeline Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="stepBadge" class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-semibold shrink-0">STEP 1/4</span>
+            <span id="stepTitle" class="font-semibold text-[var(--foreground)] truncate"></span>
+          </div>
+          <div id="stepDots" class="flex items-center gap-1 shrink-0"></div>
+        </div>
+
+        <!-- Animated SVG Architecture Diagram -->
+        <div class="w-full overflow-x-auto">
+          <div class="min-w-[740px]">
+            <svg id="archSvg" viewBox="0 0 920 556" class="w-full h-auto block"></svg>
+          </div>
+        </div>
+
+        <!-- Step Narrative Footer -->
+        <div id="stepNarrative" class="p-3 rounded-lg border tint-primary text-xs leading-relaxed"></div>
+      </div>
+
+      <!-- Right Panel: Node Detail Inspector + Playability Guide -->
+      <aside class="xl:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 xl:sticky xl:top-4">
+        <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-2">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)]">模块详情与可玩性指南 (点击架构图切换)</span>
+          <span id="nodeBadge" class="px-2 py-0.5 rounded-full text-xs font-medium badge-sweet"></span>
+        </div>
+
+        <div id="nodeInspector" class="space-y-3 text-xs"></div>
+
+        <!-- Mini Quick Architecture Legend -->
+        <div class="pt-2 border-t border-[var(--card-border)] space-y-1.5 text-xs text-[var(--muted-foreground)]">
+          <div class="font-semibold text-[var(--foreground)]">图例说明</div>
+          <div class="flex flex-wrap gap-x-3 gap-y-1">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--primary);"></span> 推理/控制流</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--chart-4);"></span> 媒体生图/视频流</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--chart-2);"></span> 记忆/OCR/语音流</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--warning);"></span> 内存卸载/清场信号</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Architecture Nodes Definition (Clickable Interactive Blueprint)
+    // =========================================================================
+    const NODES = {
+      entry_chat: {
+        x: 20, y: 40, w: 155, h: 64, col: 'var(--chart-6)',
+        title: '📱 多端聊天入口', sub: 'Telegram · 微信 · Slack',
+        tag: 'Zero-Cost 接入', tagCls: 'badge-sweet',
+        tech: 'OpenClaw Native Channels (25+ 平台适配器)',
+        mem: '0.2 GiB (常驻网关)',
+        fun: [
+          '在通勤路上用 Telegram 发一段文字或图片，家里桌上的 Spark 自动改完代码或画好海报回传。',
+          '支持群聊 @机器人 触发科研摘要、图片二次编辑或家庭服务器巡检。'
+        ],
+        sparkTip: '无需在 Spark 上装沉重桌面聊天软件，仅跑轻量 Webhook / Bot 长连接。'
+      },
+      entry_voice: {
+        x: 20, y: 124, w: 155, h: 64, col: 'var(--chart-2)',
+        title: '🎙️ 语音实时入口', sub: 'WebRTC · 麦克风流',
+        tag: '声音克隆玩法', tagCls: 'badge-sweet',
+        tech: 'OpenClaw Voice Gateway / LiveKit / 本地 WebUI 音频流',
+        mem: '0.2 GiB',
+        fun: [
+          '录入 10 秒自己或喜欢角色的干声，让 AI 用克隆音色陪聊、读每日科技早报、讲睡前故事。',
+          '全离线会议录音转写 + 自动提取待办并生成会议纪要写入本地笔记。'
+        ],
+        sparkTip: '结合 Qwen3-ASR (<250ms) + CosyVoice 2 可实现亚秒级全离线语音对讲。'
+      },
+      entry_ide: {
+        x: 20, y: 208, w: 155, h: 64, col: 'var(--chart-1)',
+        title: '💻 IDE 与控制台', sub: 'VS Code · Cline · WebUI',
+        tag: '本地零 Token', tagCls: 'badge-sweet',
+        tech: 'NVIDIA Sync / SSH Remote + Cline / OpenCode / OpenWebUI',
+        mem: '0.1 GiB (客户端在电脑)',
+        fun: [
+          '笔记本连上 Spark 局域网 API，写代码、看前端报错截图、自动补全不再花一分钱云端费。',
+          '在浏览器打开统一控制台监控内存水位与当前活跃的推理引擎。'
+        ],
+        sparkTip: 'IDE 本身跑在你的 Mac/PC 上，Spark 只做后台算力服务器（无头模式省 2 GiB）。'
+      },
+      entry_cron: {
+        x: 20, y: 292, w: 155, h: 64, col: 'var(--chart-5)',
+        title: '⏰ Cron & 自动化', sub: '定时抓取 · GitHub 事件',
+        tag: '7×24 无人值守', tagCls: 'badge-sweet',
+        tech: 'OpenClaw Cron Scheduler + n8n / Webhook 触发器',
+        mem: '0.1 GiB',
+        fun: [
+          '每天凌晨自动爬取 arXiv 最新论文、GitHub Trending 或关注博主动态，生成中文精华推到手机。',
+          '监听 GitHub Issue / PR 评论，半夜自动启动沙盒写补丁并跑通单元测试。'
+        ],
+        sparkTip: '利用 Spark 140W 低功耗静音特点，7×24 充当永不下线的个人 AI 后台管家。'
+      },
+      core_openclaw: {
+        x: 232, y: 44, w: 208, h: 90, col: 'var(--primary)',
+        title: '🦞 OpenClaw 自主大脑中枢', sub: '任务规划 · 子Agent派生 · MCP调度',
+        tag: '核心编排引擎', tagCls: 'badge-sweet',
+        tech: 'OpenClaw Runtime + LiteLLM + ComfyUI MCP / Browser MCP',
+        mem: '0.8 GiB',
+        fun: [
+          '自带任务规划与多步循环：一句话同时调用“搜资料 → 写文案 → 画配图 → 自我质检重绘”。',
+          '可动态派生临时 Sub-Agent 并行调研多个网页或代码模块，汇总结果后再答复。'
+        ],
+        sparkTip: '在 Spark 上强烈建议以 NemoClaw 模式运行，用 OpenShell 给它穿上安全防弹衣！'
+      },
+      core_memory: {
+        x: 232, y: 154, w: 208, h: 88, col: 'var(--chart-2)',
+        title: '🧠 长期记忆 & ClawHub 技能', sub: 'Markdown 记忆 · 向量库 · 插件',
+        tag: '越用越懂你', tagCls: 'badge-sweet',
+        tech: 'Local Markdown Memory + Qdrant/SQLite-vec + ClawHub Skills',
+        mem: '0.4 GiB (库服务)',
+        fun: [
+          '所有偏好、项目背景、历史对话全以可读 Markdown + 向量形式存在本地硬盘，换模型也不失忆！',
+          '从 ClawHub 社区直接装技能包：接管智能家居、操作本地日历/Notion、自动剪辑视频、画思维导图。'
+        ],
+        sparkTip: '搭配永久常驻的 bge-m3 (2.3G)，任何场景都能毫秒召回历史记忆。'
+      },
+      core_sandbox: {
+        x: 232, y: 262, w: 208, h: 92, col: 'var(--chart-3)',
+        title: '🛡️ OpenShell + 沙盒执行器', sub: 'Landlock隔离 · 浏览器 · Docker终端',
+        tag: '安全防失控', tagCls: 'badge-sweet',
+        tech: 'NVIDIA NemoClaw (OpenShell + Landlock) + OpenHands Docker + Playwright (arm64)',
+        mem: '0.8–2.5 GiB (按需容器)',
+        fun: [
+          '安全放手让 AI 执行 Bash、操作无头浏览器抓动态网页/填表单、截屏排查前端页面 Bug！',
+          '严格目录白名单（仅 /sandbox）与出站网络过滤，防止 Prompt 注入误删系统或偷传密钥。'
+        ],
+        sparkTip: 'Spark 为 ARM64 架构，拉取 Playwright / Docker 沙盒镜像时请务必选 linux/arm64 版本。'
+      },
+      orch_swap: {
+        x: 492, y: 66, w: 162, h: 146, col: 'var(--warning)',
+        title: '⚡ llama-swap 智能调度', sub: '懒加载 · TTL回收 · 互斥清场',
+        tag: '64GB 灵魂中枢', tagCls: 'badge-tight',
+        tech: 'mostlygeek/llama-swap + ComfyUI /free Hook + drop_caches',
+        mem: '0.2 GiB',
+        fun: [
+          '平时仅占极少内存；你说“画张图”，它瞬间同框唤醒生图引擎；10 分钟不用自动踢出归还内存！',
+          '你说“拍电影级视频”，它自动优雅清退大脑并清理页缓存，腾出 50 GiB 独占空间给重型模型。'
+        ],
+        sparkTip: '切忌在 Spark UMA 上用 vLLM Sleep Level 1（同池零释放）；用 llama-swap 进程组切换最稳！'
+      },
+      orch_nvme: {
+        x: 492, y: 236, w: 162, h: 118, col: 'var(--muted-foreground)',
+        title: '💾 NVMe 模型弹药库', sub: '1TB–4TB SED SSD · 快速流加载',
+        tag: '零 PCIe 二次搬运', tagCls: 'badge-sweet',
+        tech: 'NVFP4 / GGUF Q4_K_M / FP8 仓库 + flashtensors 加速加载',
+        mem: '磁盘存储 (不占内存)',
+        fun: [
+          '本地硬盘同时囤下十几种不同风格的模型（编程、写作、二次元生图、写实摄影、视频、克隆音色）。',
+          '得益于 UMA 统一内存，模型从 NVMe 直接映射进 LPDDR5x，18GB 模型冷拉起仅约 5–12 秒。'
+        ],
+        sparkTip: '建议直接选 4TB SSD 配置或外接高速 USB4/雷电 NVMe 存放庞大的视频模型权重（LTX-2/Wan）。'
+      },
+      eng_brain: {
+        x: 706, y: 38, w: 194, h: 56, col: 'var(--chart-1)',
+        title: '🤖 主力大脑 & VLM 质检', sub: 'Qwen3.5-35B / Nemotron / Qwen4',
+        tag: 'MoE 60–144 tok/s', tagCls: 'badge-sweet',
+        tech: 'vLLM (--enforce-eager, fp8 kv) / SGLang (DFlash2)',
+        mem: '18–22.6 GiB (Qwen4 独占 34G)',
+        fun: [
+          '日常主力用 Qwen3.5-35B (18G) 或 Nemotron-3.5 (21.6G)，既能极速思考又能直接看图检查生图质量！',
+          '需要深度代码或审片时切换旗舰 Qwen4-35B-A3B (34G, 74–98+ tok/s)。'
+        ],
+        sparkTip: '绝对不要在 Spark 上用无 MTP 的 70B Dense 跑 Agent（会卡成 5 tok/s）！'
+      },
+      eng_rag: {
+        x: 706, y: 106, w: 194, h: 56, col: 'var(--chart-2)',
+        title: '📚 向量检索 & 文档 OCR', sub: 'bge-m3 常驻 · DeepSeek-OCR-2',
+        tag: '永久/按需同框', tagCls: 'badge-sweet',
+        tech: 'llama.cpp (bge-m3) + vLLM (DeepSeek-OCR-2 util=0.16)',
+        mem: 'bge 2.3G (常驻) + OCR 9.5G (TTL)',
+        fun: [
+          '丢进任意乱七八糟的扫描 PDF、多栏论文、财务发票截图，DeepSeek-OCR-2 直接转成干净 Markdown 表格。',
+          'bge-m3 永久受 persistent 保护常驻内存，保证知识库随时秒查。'
+        ],
+        sparkTip: 'DeepSeek-OCR-2 设 10 分钟空闲 TTL，读完文件自动释放 9.5 GiB 还给系统。'
+      },
+      eng_voice: {
+        x: 706, y: 174, w: 194, h: 56, col: 'var(--chart-6)',
+        title: '🗣️ 语音识别 & 克隆合成', sub: 'Qwen3-ASR · CosyVoice 2',
+        tag: '10G 轻量语音组', tagCls: 'badge-sweet',
+        tech: 'Qwen3-ASR (1.7B) + CosyVoice 2 / Kokoro (82M)',
+        mem: '合计 ~10.0 GiB (可与大脑同框)',
+        fun: [
+          '可玩性爆表：把喜欢的角色/家人/自己声音克隆进本地，配合早报与微信语音交互彻底打破屏幕限制！',
+          '也可直接单挂 Qwen3.5-Omni (7B INT4, 24G) 体验可随时打断的原生端到端语音视觉对话。'
+        ],
+        sparkTip: '避坑：切勿下载 70–145 GB 的 Qwen3-Omni-30B BF16 原版，64GB 必爆！'
+      },
+      eng_image: {
+        x: 706, y: 242, w: 194, h: 56, col: 'var(--chart-4)',
+        title: '🎨 ComfyUI 创意生图工坊', sub: 'Z-Image-Turbo / FLUX.2-klein',
+        tag: '同框 8 步秒出', tagCls: 'badge-sweet',
+        tech: 'ComfyUI (--disable-async-offload --disable-pinned-memory)',
+        mem: '9–16 GiB (轻) / 36 GiB (dev)',
+        fun: [
+          '聊天里直接喊 Agent 做电商海报、PPT 配图、Emoji 表情包或 Midjourney 级摄影大片，还能自动修错字！',
+          '平时用 Z-Image-Turbo (14G) 或 FLUX.2-klein-4B (9G) 与大脑同框；追 6–10 图角色一致性时切 FLUX.2 [dev]。'
+        ],
+        sparkTip: '必须禁用 pinned-memory 与 async-offload，否则 UMA 会复制两份权重导致翻倍爆内存！'
+      },
+      eng_video: {
+        x: 706, y: 310, w: 194, h: 56, col: 'var(--chart-5)',
+        title: '🎬 视频导演 (互斥独占)', sub: 'Hunyuan 1.5 · Wan 2.2 · LTX-2',
+        tag: '重型接力出片', tagCls: 'badge-tight',
+        tech: 'ComfyUI 视频工作流 + /free 释放信号 + VLM 审片回传',
+        mem: '18.5 GiB (敏捷) / 38.5 GiB (旗舰)',
+        fun: [
+          '一句话让 Agent 自编 5 镜头分镜 → 生关键帧 → 渲染带配音音效的短片（LTX-2）或电影物理运镜（Wan 2.2 A14B）！',
+          '支持视频局部重拍（LTX Retake），如果抽帧 VLM 质检发现穿帮会自动打回重渲染。'
+        ],
+        sparkTip: '重型视频必须由 llama-swap 互斥清退大脑后独占运行，绝不与 FLUX/35B 大脑同时加载。'
+      }
+    };
+
+    // SVG Paths between Nodes
+    const EDGES = {
+      e_chat_claw:   'M 175 72 C 202 72, 205 78, 232 78',
+      e_voice_claw:  'M 175 156 C 202 156, 205 92, 232 92',
+      e_ide_claw:    'M 175 240 C 202 240, 205 106, 232 106',
+      e_cron_claw:   'M 175 324 C 205 324, 205 120, 232 120',
+      e_claw_mem:    'M 336 134 L 336 154',
+      e_claw_sand:   'M 336 242 L 336 262',
+      e_claw_swap:   'M 440 90 C 466 90, 468 122, 492 122',
+      e_sand_swap:   'M 440 308 C 468 308, 466 168, 492 168',
+      e_nvme_swap:   'M 573 236 L 573 212',
+      e_swap_brain:  'M 654 100 C 680 100, 680 66, 706 66',
+      e_swap_rag:    'M 654 124 C 675 124, 678 134, 706 134',
+      e_swap_voice:  'M 654 148 C 680 148, 680 202, 706 202',
+      e_swap_image:  'M 654 172 C 680 172, 680 270, 706 270',
+      e_swap_video:  'M 654 196 C 680 196, 680 338, 706 338',
+      e_uma_load:    'M 573 354 L 573 404'
+    };
+
+    // =========================================================================
+    // 2. Six Playable Animated Scenarios
+    // =========================================================================
+    const SCENARIOS = [
+      {
+        id: 'daily_chat',
+        name: '⚡ 1. 日常全能助手 + 记忆',
+        steps: [
+          {
+            title: 'Telegram 发来消息，OpenClaw 唤醒长期记忆',
+            nodes: ['entry_chat', 'core_openclaw', 'core_memory'],
+            edges: ['e_chat_claw', 'e_claw_mem'],
+            pktColor: 'var(--primary)',
+            mem: [
+              { label: 'OS+框架', gb: 5.0, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3 (常驻)', gb: 2.3, col: 'var(--chart-2)' }
+            ],
+            text: '平时仅占 <b>7.3 GiB</b>！你在 Telegram 问了一个项目相关问题，<code>OpenClaw</code> 先查本地 <code>Markdown 记忆 + bge-m3</code> 召回背景。'
+          },
+          {
+            title: 'llama-swap 从 NVMe 懒加载 Qwen3.5-35B 大脑',
+            nodes: ['core_openclaw', 'orch_swap', 'orch_nvme', 'eng_brain', 'eng_rag'],
+            edges: ['e_claw_swap', 'e_nvme_swap', 'e_uma_load', 'e_swap_brain', 'e_swap_rag'],
+            pktColor: 'var(--primary)',
+            mem: [
+              { label: 'OS+框架', gb: 5.0, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' },
+              { label: 'Qwen3.5-35B (NVFP4)', gb: 22.6, col: 'var(--chart-1)' }
+            ],
+            text: '<code>llama-swap</code> 仅耗时 ~8 秒把 <code>Qwen3.5-35B-A3B</code> 从 NVMe 注入统一内存，总占用 <b>29.9 GiB</b>，以 82 tok/s 秒回手机。'
+          },
+          {
+            title: '对话结束，大脑保持热响应（1小时 TTL）并更新记忆',
+            nodes: ['entry_chat', 'core_openclaw', 'core_memory', 'eng_brain'],
+            edges: ['e_chat_claw', 'e_claw_mem', 'e_claw_swap', 'e_swap_brain'],
+            pktColor: 'var(--success)',
+            mem: [
+              { label: 'OS+框架', gb: 5.0, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' },
+              { label: 'Qwen3.5-35B (热态)', gb: 22.6, col: 'var(--chart-1)' }
+            ],
+            text: '后续追问 0 等待直出！重要结论自动写入本地 Markdown 记忆，系统仍留有 <b>29.7 GiB</b> 充裕空间随时接生图或 OCR。'
+          }
+        ]
+      },
+      {
+        id: 'voice_clone',
+        name: '🎙️ 2. 语音克隆私人管家',
+        steps: [
+          {
+            title: '手机语音条进入，Qwen3-ASR 亚秒转写',
+            nodes: ['entry_voice', 'core_openclaw', 'orch_swap', 'eng_voice'],
+            edges: ['e_voice_claw', 'e_claw_swap', 'e_swap_voice'],
+            pktColor: 'var(--chart-2)',
+            mem: [
+              { label: 'OS+框架', gb: 5.0, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' },
+              { label: 'Qwen3-ASR + CosyVoice2', gb: 10.0, col: 'var(--chart-6)' }
+            ],
+            text: '手机端发送语音指令（如“帮我总结今天的日程并查下昨晚股票新闻”），<code>Qwen3-ASR</code> (<250ms 延迟) 直接听写为文本。'
+          },
+          {
+            title: 'Nemotron-3.5 同框极速思考 + 沙盒查信息',
+            nodes: ['core_openclaw', 'core_sandbox', 'orch_swap', 'eng_brain'],
+            edges: ['e_claw_sand', 'e_claw_swap', 'e_swap_brain'],
+            pktColor: 'var(--primary)',
+            mem: [
+              { label: 'OS+框架', gb: 5.0, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' },
+              { label: 'ASR + CosyVoice2', gb: 10.0, col: 'var(--chart-6)' },
+              { label: 'Nemotron-3.5 (NVFP4)', gb: 21.6, col: 'var(--chart-1)' }
+            ],
+            text: '听+想+说全套模型同框总占仅 <b>38.9 GiB</b>！<code>Nemotron-3.5-Lightning</code> 以 80–144 tok/s 极速生成口语化回复文本。'
+          },
+          {
+            title: 'CosyVoice 2 用克隆音色流式语音回复！',
+            nodes: ['entry_voice', 'core_openclaw', 'orch_swap', 'eng_voice'],
+            edges: ['e_swap_voice', 'e_claw_swap', 'e_voice_claw'],
+            pktColor: 'var(--chart-6)',
+            mem: [
+              { label: 'OS+框架', gb: 5.0, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' },
+              { label: 'ASR + CosyVoice2', gb: 10.0, col: 'var(--chart-6)' },
+              { label: 'Nemotron-3.5', gb: 21.6, col: 'var(--chart-1)' }
+            ],
+            text: '全离线零云端费用！<code>CosyVoice 2</code> 用你预先录制的 10 秒角色/个人音色直接流式朗读回复，全链路延迟 <500ms。'
+          }
+        ]
+      },
+      {
+        id: 'image_critic',
+        name: '🎨 3. 聊天秒出图 + VLM 自动修图',
+        steps: [
+          {
+            title: '下达海报创意，大脑生成中英排版 Prompt',
+            nodes: ['entry_chat', 'core_openclaw', 'orch_swap', 'eng_brain'],
+            edges: ['e_chat_claw', 'e_claw_swap', 'e_swap_brain'],
+            pktColor: 'var(--primary)',
+            mem: [
+              { label: 'OS+框架', gb: 5.0, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' },
+              { label: 'Qwen3.5-35B (VLM大脑)', gb: 22.6, col: 'var(--chart-1)' }
+            ],
+            text: '在聊天里说“画一张带中文标题的赛博咖啡馆周年海报”，<code>Qwen3.5-35B</code> 自动把大白话润色为专业构图与中文文字描述。'
+          },
+          {
+            title: 'ComfyUI MCP 同框拉起 Z-Image-Turbo 8步出图',
+            nodes: ['core_openclaw', 'orch_swap', 'orch_nvme', 'eng_image'],
+            edges: ['e_claw_swap', 'e_nvme_swap', 'e_uma_load', 'e_swap_image'],
+            pktColor: 'var(--chart-4)',
+            mem: [
+              { label: 'OS+框架', gb: 5.0, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' },
+              { label: 'Qwen3.5-35B', gb: 22.6, col: 'var(--chart-1)' },
+              { label: 'Z-Image-Turbo (6B)', gb: 14.0, col: 'var(--chart-4)' }
+            ],
+            text: '不踢出大脑！同框叠加 <code>Z-Image-Turbo</code> (14G)，总占 <b>43.9 GiB</b>（安全线上！），8 步蒸馏极速渲染出带中文文字的海报。'
+          },
+          {
+            title: 'VLM 调用 view_image 自动审图（发现错字就重画！）',
+            nodes: ['entry_chat', 'core_openclaw', 'eng_brain', 'eng_image'],
+            edges: ['e_swap_image', 'e_swap_brain', 'e_claw_swap', 'e_chat_claw'],
+            pktColor: 'var(--success)',
+            mem: [
+              { label: 'OS+框架', gb: 5.0, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' },
+              { label: 'Qwen3.5-35B (审图中)', gb: 22.6, col: 'var(--chart-1)' },
+              { label: 'Z-Image-Turbo (热态)', gb: 14.0, col: 'var(--chart-4)' }
+            ],
+            text: '<code>Qwen3.5-35B</code> 自带视觉直接“看”刚生成的图，检查手指与汉字无误后发回你手机；10 分钟不用后生图自动 TTL 卸载。'
+          }
+        ]
+      },
+      {
+        id: 'video_director',
+        name: '🎬 4. 电影级短视频自动导演 (互斥清场)',
+        steps: [
+          {
+            title: 'Stage 1: Qwen4-35B 编写 5 镜头分镜与音效脚本',
+            nodes: ['entry_chat', 'core_openclaw', 'orch_swap', 'eng_brain'],
+            edges: ['e_chat_claw', 'e_claw_swap', 'e_swap_brain'],
+            pktColor: 'var(--primary)',
+            mem: [
+              { label: 'OS+框架', gb: 5.0, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' },
+              { label: 'Qwen4-35B-A3B (分镜)', gb: 34.0, col: 'var(--chart-1)' }
+            ],
+            text: '触发重型导演模式！<code>Qwen4-35B-A3B</code> 先输出完整分镜 JSON（景别、运镜、声音提示词），占 <b>41.3 GiB</b>。'
+          },
+          {
+            title: 'Stage 2: llama-swap 互斥清场 + drop_caches 归还内存！',
+            nodes: ['orch_swap', 'orch_nvme'],
+            edges: ['e_uma_load', 'e_nvme_swap'],
+            pktColor: 'var(--warning)',
+            mem: [
+              { label: 'OS+框架', gb: 5.0, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3 (受保护)', gb: 2.3, col: 'var(--chart-2)' }
+            ],
+            text: '准备跑重型视频前，<code>llama-swap</code> 触发 <b>exclusive 清场</b>：彻底退出 Qwen4 并清理页缓存，瞬间腾出 <b>52.3 GiB</b> 纯净空间！'
+          },
+          {
+            title: 'Stage 3: 独占拉起 Wan 2.2 A14B / LTX-2 渲染音画视频',
+            nodes: ['core_openclaw', 'orch_swap', 'eng_video'],
+            edges: ['e_claw_swap', 'e_swap_video', 'e_uma_load'],
+            pktColor: 'var(--chart-5)',
+            mem: [
+              { label: 'OS+框架', gb: 5.0, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' },
+              { label: 'Wan 2.2 A14B / LTX-2', gb: 38.5, col: 'var(--chart-5)' }
+            ],
+            text: '<b>45.8 GiB</b> 稳定独占渲染（加 <code>--disable-pinned-memory</code> 防双倍拷贝），不触发灾难性 SSD 交换，产出电影感短片。'
+          },
+          {
+            title: 'Stage 4: ComfyUI /free 卸载后唤起 VLM 抽帧质检交付',
+            nodes: ['entry_chat', 'core_openclaw', 'orch_swap', 'eng_brain'],
+            edges: ['e_swap_video', 'e_swap_brain', 'e_claw_swap', 'e_chat_claw'],
+            pktColor: 'var(--success)',
+            mem: [
+              { label: 'OS+框架', gb: 5.0, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' },
+              { label: 'Qwen4-35B (审片验收)', gb: 34.0, col: 'var(--chart-1)' }
+            ],
+            text: '先发 <code>POST /free</code> 释放视频模型，再唤回 <code>Qwen4-35B</code> 抽帧看片，确认没有画面崩坏后剪辑拼接推送给你！'
+          }
+        ]
+      },
+      {
+        id: 'browser_ocr',
+        name: '🕵️ 5. 定时爬虫 + OCR 知识入库',
+        steps: [
+          {
+            title: '凌晨 Cron 自动唤醒，OpenShell 沙盒打开网页',
+            nodes: ['entry_cron', 'core_openclaw', 'core_sandbox'],
+            edges: ['e_cron_claw', 'e_claw_sand'],
+            pktColor: 'var(--chart-5)',
+            mem: [
+              { label: 'OS+沙盒浏览器', gb: 6.5, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' }
+            ],
+            text: '凌晨 3 点定时任务触发！<code>NemoClaw</code> 在 <code>OpenShell</code> 隔离沙盒内用 arm64 Playwright 访问目标研报/PDF 页面并截图下载。'
+          },
+          {
+            title: 'DeepSeek-OCR-2 + 大脑同框解析复杂表格与公式',
+            nodes: ['core_openclaw', 'orch_swap', 'eng_rag', 'eng_brain'],
+            edges: ['e_claw_swap', 'e_swap_rag', 'e_swap_brain'],
+            pktColor: 'var(--chart-2)',
+            mem: [
+              { label: 'OS+沙盒浏览器', gb: 6.5, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' },
+              { label: 'DeepSeek-OCR-2', gb: 9.5, col: 'var(--chart-2)' },
+              { label: 'Qwen3.5-35B', gb: 22.6, col: 'var(--chart-1)' }
+            ],
+            text: '<b>40.9 GiB 同框高效运转</b>：<code>DeepSeek-OCR-2</code> 精准把多栏表格转为 Markdown，再由大脑提炼精华要点。'
+          },
+          {
+            title: '向量入库 + 推送每日早报到手机，OCR 超时回收',
+            nodes: ['entry_chat', 'core_openclaw', 'core_memory', 'eng_rag'],
+            edges: ['e_claw_mem', 'e_chat_claw'],
+            pktColor: 'var(--success)',
+            mem: [
+              { label: 'OS+框架', gb: 5.0, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' },
+              { label: 'Qwen3.5-35B (热态)', gb: 22.6, col: 'var(--chart-1)' }
+            ],
+            text: '早报直接推到你 Telegram，新知识向量存入本地库，10 分钟后 OCR 服务自动回收归还 <b>9.5 GiB</b>！'
+          }
+        ]
+      },
+      {
+        id: 'auto_coder',
+        name: '💻 6. 夜间自主修 Bug 程序员',
+        steps: [
+          {
+            title: 'GitHub Issue / IDE 触发，派生沙盒编码流水线',
+            nodes: ['entry_ide', 'core_openclaw', 'core_sandbox'],
+            edges: ['e_ide_claw', 'e_claw_sand'],
+            pktColor: 'var(--chart-1)',
+            mem: [
+              { label: 'OS+Docker沙盒', gb: 6.8, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' }
+            ],
+            text: '收到 Bug 工单后，<code>OpenClaw</code> 在严格隔离的 Git 工作区沙盒中拉取分支，确保永远不会破坏宿主系统。'
+          },
+          {
+            title: '拉起 Nemotron-3.5 / Qwen4 读 128K 仓库改代码',
+            nodes: ['core_openclaw', 'orch_swap', 'eng_brain'],
+            edges: ['e_claw_swap', 'e_swap_brain'],
+            pktColor: 'var(--primary)',
+            mem: [
+              { label: 'OS+Docker沙盒', gb: 6.8, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' },
+              { label: 'Nemotron-3.5 / Qwen3.8', gb: 21.6, col: 'var(--chart-1)' }
+            ],
+            text: '吃满 Spark 超强 Prefill 算力（2,800+ tok/s 读入整个仓库），以 <b>80–144 tok/s</b> 改写多文件代码，总占仅 <b>30.7 GiB</b>！'
+          },
+          {
+            title: '沙盒跑 pytest + Playwright 看界面截图自愈修复',
+            nodes: ['entry_ide', 'core_openclaw', 'core_sandbox', 'eng_brain'],
+            edges: ['e_claw_sand', 'e_sand_swap', 'e_swap_brain', 'e_ide_claw'],
+            pktColor: 'var(--success)',
+            mem: [
+              { label: 'OS+Docker沙盒', gb: 6.8, col: 'var(--muted-foreground)' },
+              { label: 'bge-m3', gb: 2.3, col: 'var(--chart-2)' },
+              { label: 'Qwen4-35B (多模态查截图)', gb: 34.0, col: 'var(--chart-1)' }
+            ],
+            text: '单元测试或网页报错截图直接丢回给多模态大脑定位修复，全绿通过后自动提交 PR 通知你！'
+          }
+        ]
+      }
+    ];
+
+    // DIY Toggle Modules
+    const DIY_MODULES = [
+      { id: 'base', label: '底座 (Headless OS + OpenClaw + bge-m3)', gb: 7.3, fixed: true, nodes: ['entry_chat','core_openclaw','core_memory','orch_swap'], edges: ['e_chat_claw','e_claw_mem','e_claw_swap'], col: 'var(--chart-2)' },
+      { id: 'brain35', label: '主力大脑 Qwen3.5-35B (+22.6G)', gb: 22.6, checked: true, nodes: ['eng_brain'], edges: ['e_swap_brain'], col: 'var(--chart-1)' },
+      { id: 'ocr', label: '文档 OCR DeepSeek-OCR-2 (+9.5G)', gb: 9.5, checked: false, nodes: ['eng_rag'], edges: ['e_swap_rag'], col: 'var(--chart-2)' },
+      { id: 'voice', label: '语音克隆 ASR+CosyVoice2 (+10.0G)', gb: 10.0, checked: false, nodes: ['entry_voice','eng_voice'], edges: ['e_voice_claw','e_swap_voice'], col: 'var(--chart-6)' },
+      { id: 'img_turbo', label: '轻量秒出图 Z-Image-Turbo (+14.0G)', gb: 14.0, checked: true, nodes: ['eng_image'], edges: ['e_swap_image'], col: 'var(--chart-4)' },
+      { id: 'sandbox', label: '安全浏览器/代码沙盒 (+2.0G)', gb: 2.0, checked: true, nodes: ['entry_ide','core_sandbox'], edges: ['e_ide_claw','e_claw_sand','e_sand_swap'], col: 'var(--chart-3)' },
+      { id: 'video_heavy', label: '电影级视频 Wan 2.2 A14B (+38.5G)', gb: 38.5, checked: false, nodes: ['eng_video'], edges: ['e_swap_video'], col: 'var(--chart-5)' }
+    ];
+
+    // =========================================================================
+    // 3. State & Animation Loop
+    // =========================================================================
+    let state = {
+      scenarioId: 'daily_chat',
+      stepIdx: 0,
+      playing: true,
+      diyMode: false,
+      selectedNode: 'core_openclaw',
+      diySelected: new Set(['base', 'brain35', 'img_turbo', 'sandbox']),
+      stepTimer: null,
+      pktPhase: 0,
+      rafId: null
+    };
+
+    // =========================================================================
+    // 4. SVG Drawing + Smooth Packet Animation
+    // =========================================================================
+    function renderArchSvg() {
+      const svg = document.getElementById('archSvg');
+      let activeNodes = new Set();
+      let activeEdges = new Set();
+      let pktColor = 'var(--primary)';
+      let memBlocks = [];
+      let narrativeHtml = '';
+      let stepBadge = '';
+      let stepTitle = '';
+
+      if (state.diyMode) {
+        DIY_MODULES.forEach(m => {
+          if (m.fixed || state.diySelected.has(m.id)) {
+            m.nodes.forEach(n => activeNodes.add(n));
+            m.edges.forEach(e => activeEdges.add(e));
+            memBlocks.push({ label: m.label.split(' ')[0], gb: m.gb, col: m.col });
+          }
+        });
+        activeNodes.add('orch_nvme');
+        const total = memBlocks.reduce((s, x) => s + x.gb, 0);
+        const over = total > 59.6;
+        stepBadge = 'DIY 拼装';
+        stepTitle = `已选 ${state.diySelected.size} 个组件 · 预计全开占用 ${total.toFixed(1)} / 59.6 GiB`;
+        narrativeHtml = over
+          ? `⚠️ <b>超过 59.6 GiB！无法全部同时常驻：</b>您勾选的组合合计 <b>${total.toFixed(1)} GiB</b>。请不要担心——通过架构图中的 <code>llama-swap</code>（互斥组 + TTL 回收），Spark 会自动把重型模块改为<b>按需轮流装入</b>，一样全能玩！`
+          : `✅ <b>完美同框常驻！</b>您勾选的全套功能合计仅 <b>${total.toFixed(1)} GiB</b>（还剩 <b>${(59.6 - total).toFixed(1)} GiB</b> 安全缓冲），所有勾选项可 7×24 同时常驻、零切换延迟协同！`;
+
+        const diyBadge = document.getElementById('diySummaryBadge');
+        diyBadge.textContent = over ? `合计 ${total.toFixed(1)}G · 须 llama-swap 互斥轮换` : `合计 ${total.toFixed(1)}G · 可全部同框常驻`;
+        diyBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold ${over ? 'badge-tight' : 'badge-sweet'}`;
+      } else {
+        const sc = SCENARIOS.find(x => x.id === state.scenarioId) || SCENARIOS[0];
+        const st = sc.steps[state.stepIdx] || sc.steps[0];
+        st.nodes.forEach(n => activeNodes.add(n));
+        st.edges.forEach(e => activeEdges.add(e));
+        pktColor = st.pktColor;
+        memBlocks = st.mem;
+        narrativeHtml = st.text;
+        stepBadge = `STEP ${state.stepIdx + 1}/${sc.steps.length}`;
+        stepTitle = st.title;
+
+        // Step dots
+        document.getElementById('stepDots').innerHTML = sc.steps.map((_, i) => `
+          <button data-sidx="${i}" type="button" class="px-2 py-0.5 rounded text-xs font-mono cursor-pointer ${i === state.stepIdx ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-bold' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]'}">${i+1}</button>
+        `).join('');
+        document.querySelectorAll('#stepDots button').forEach(b => {
+          b.addEventListener('click', () => { state.stepIdx = parseInt(b.dataset.sidx, 10); renderArchSvg(); });
+        });
+      }
+
+      document.getElementById('stepBadge').textContent = stepBadge;
+      document.getElementById('stepTitle').textContent = stepTitle;
+      document.getElementById('stepNarrative').innerHTML = narrativeHtml;
+
+      // 1. Background Column Group Zones
+      const zonesHtml = `
+        <rect x="12" y="14" width="171" height="362" rx="12" fill="var(--content)" fill-opacity="0.45" stroke="var(--card-border)" />
+        <text x="97" y="30" text-anchor="middle" fill="var(--muted-foreground)" font-weight="600">1. 多端交互入口</text>
+
+        <rect x="220" y="14" width="232" height="362" rx="12" fill="color-mix(in srgb, var(--chart-3) 6%, var(--content))" stroke="var(--chart-3)" stroke-opacity="0.45" stroke-dasharray="5 3" />
+        <text x="336" y="30" text-anchor="middle" fill="var(--chart-3)" font-weight="600">2. NemoClaw / OpenShell 边界</text>
+
+        <rect x="482" y="14" width="182" height="362" rx="12" fill="var(--content)" fill-opacity="0.45" stroke="var(--card-border)" />
+        <text x="573" y="30" text-anchor="middle" fill="var(--muted-foreground)" font-weight="600">3. 编排与模型仓库</text>
+
+        <rect x="696" y="14" width="214" height="362" rx="12" fill="var(--content)" fill-opacity="0.45" stroke="var(--card-border)" />
+        <text x="803" y="30" text-anchor="middle" fill="var(--muted-foreground)" font-weight="600">4. Spark 技能与计算引擎</text>
+      `;
+
+      // 2. Edges
+      const edgesHtml = Object.entries(EDGES).map(([id, d]) => {
+        const on = activeEdges.has(id);
+        const col = on ? pktColor : 'var(--card-border)';
+        return `<path id="svg_${id}" d="${d}" fill="none" stroke="${col}" stroke-width="${on ? 2.4 : 1.3}" stroke-opacity="${on ? 0.95 : 0.7}" class="${on ? 'edge-active' : ''}" />`;
+      }).join('');
+
+      // 3. Nodes
+      const nodesHtml = Object.entries(NODES).map(([id, n]) => {
+        const on = activeNodes.has(id);
+        const sel = state.selectedNode === id;
+        const stroke = sel ? 'var(--foreground)' : (on ? n.col : 'var(--border)');
+        const sw = sel ? 2.5 : (on ? 2 : 1);
+        const bg = on ? `color-mix(in srgb, ${n.col} 15%, var(--card))` : 'var(--card)';
+        const opacity = on ? 1 : 0.62;
+        return `
+          <g class="cursor-pointer" opacity="${opacity}" onclick="selectNode('${id}')">
+            <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10" fill="${bg}" stroke="${stroke}" stroke-width="${sw}" />
+            <text x="${n.x + n.w/2}" y="${n.y + 24}" text-anchor="middle" font-weight="700" fill="var(--foreground)">${n.title}</text>
+            <text x="${n.x + n.w/2}" y="${n.y + 43}" text-anchor="middle" fill="var(--muted-foreground)">${n.sub}</text>
+          </g>
+        `;
+      }).join('');
+
+      // 4. Bottom Hardware UMA Memory Chassis (y=404..544)
+      const totalUsed = memBlocks.reduce((s, b) => s + b.gb, 0);
+      const scaleMax = Math.max(62, totalUsed + 2);
+      const barX = 36, barY = 446, barW = 848, barH = 38;
+      let curX = barX;
+      const segRects = memBlocks.map(b => {
+        const w = (b.gb / scaleMax) * barW;
+        const rect = `<rect x="${curX}" y="${barY}" width="${w}" height="${barH}" fill="${b.col}" fill-opacity="0.88" stroke="var(--card)" stroke-width="1" />`;
+        const lbl = w > 72 ? `<text x="${curX + w/2}" y="${barY + 23}" text-anchor="middle" fill="#ffffff" font-weight="600">${b.label} (${b.gb}G)</text>` : '';
+        curX += w;
+        return rect + lbl;
+      }).join('');
+
+      const x44 = barX + (44.7 / scaleMax) * barW;
+      const x59 = barX + (59.6 / scaleMax) * barW;
+      const hwStateCol = totalUsed > 59.6 ? 'var(--error)' : (totalUsed > 44.7 ? 'var(--warning)' : 'var(--success)');
+      const hwStateText = totalUsed > 59.6
+        ? `🔴 合计 ${totalUsed.toFixed(1)} / 59.6 GiB（超出单机同框上限：请启用 llama-swap 互斥清场）`
+        : `🟢 当前物理池占用 ${totalUsed.toFixed(1)} / 59.6 GiB · 剩余 ${(59.6 - totalUsed).toFixed(1)} GiB 安全缓冲`;
+
+      const chassisHtml = `
+        <rect x="12" y="404" width="896" height="142" rx="12" fill="var(--card)" stroke="${hwStateCol}" stroke-width="1.6" />
+        <text x="36" y="428" font-weight="700" fill="var(--foreground)">DGX Spark 64GB 统一内存实时池 (GB10 Blackwell · 273 GB/s · ARM64)</text>
+        <text x="884" y="428" text-anchor="end" font-weight="700" fill="${hwStateCol}">${hwStateText}</text>
+        <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="6" fill="var(--content)" stroke="var(--border)" />
+        ${segRects}
+        <line x1="${x44}" y1="${barY-4}" x2="${x44}" y2="${barY+barH+4}" stroke="var(--warning)" stroke-width="1.8" stroke-dasharray="4 3" />
+        <text x="${x44}" y="${barY+barH+18}" text-anchor="middle" fill="var(--warning)">44.7G vLLM 安全线</text>
+        <line x1="${x59}" y1="${barY-4}" x2="${x59}" y2="${barY+barH+4}" stroke="var(--error)" stroke-width="2" stroke-dasharray="4 3" />
+        <text x="${x59}" y="${barY+barH+18}" text-anchor="middle" fill="var(--error)">59.6G 物理极限</text>
+        <text x="36" y="534" fill="var(--muted-foreground)">实装组件：${memBlocks.map(b => `${b.label} ${b.gb.toFixed(1)}G`).join('  +  ')}</text>
+      `;
+
+      // 5. Packet Layer (animated via RAF)
+      const pktsHtml = `<g id="pktLayer" data-edges="${[...activeEdges].join(',')}" data-col="${pktColor}"></g>`;
+
+      svg.innerHTML = zonesHtml + edgesHtml + nodesHtml + chassisHtml + pktsHtml;
+    }
+
+    // 60fps Moving Light Packets along Active SVG Paths
+    function tickPackets() {
+      state.pktPhase = (state.pktPhase + 0.014) % 1;
+      const layer = document.getElementById('pktLayer');
+      if (layer) {
+        const edgeIds = (layer.dataset.edges || '').split(',').filter(Boolean);
+        const col = layer.dataset.col || 'var(--primary)';
+        let circles = '';
+        edgeIds.forEach((eid, idx) => {
+          const p = document.getElementById('svg_' + eid);
+          if (p && p.getTotalLength) {
+            const len = p.getTotalLength();
+            const t = (state.pktPhase + idx * 0.17) % 1;
+            const pt = p.getPointAtLength(t * len);
+            circles += `<circle cx="${pt.x}" cy="${pt.y}" r="4.5" fill="${col}" stroke="var(--card)" stroke-width="1.5" />`;
+          }
+        });
+        layer.innerHTML = circles;
+      }
+      state.rafId = requestAnimationFrame(tickPackets);
+    }
+
+    // =========================================================================
+    // 5. Node Inspector & UI Builders
+    // =========================================================================
+    window.selectNode = function(id) {
+      state.selectedNode = id;
+      renderArchSvg();
+      renderNodeInspector();
+    };
+
+    function renderNodeInspector() {
+      const n = NODES[state.selectedNode] || NODES.core_openclaw;
+      const badge = document.getElementById('nodeBadge');
+      badge.textContent = n.tag;
+      badge.className = `px-2 py-0.5 rounded-full text-xs font-medium ${n.tagCls}`;
+
+      document.getElementById('nodeInspector').innerHTML = `
+        <div>
+          <h2 class="text-base font-bold text-[var(--foreground)]">${n.title}</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${n.sub}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="p-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">推荐开源组件</div>
+            <div class="font-semibold text-[var(--foreground)] mt-0.5">${n.tech}</div>
+          </div>
+          <div class="p-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">64GB 内存开销</div>
+            <div class="font-semibold tabular-nums text-[var(--foreground)] mt-0.5">${n.mem}</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-lg border tint-primary space-y-1.5">
+          <div class="font-semibold text-[var(--primary)]">高可玩性扩展玩法</div>
+          <ul class="space-y-1 list-disc pl-4 text-[var(--foreground)]">
+            ${n.fun.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="p-2.5 rounded-lg border tint-warning text-[var(--foreground)]">
+          <b>Spark 部署提示：</b>${n.sparkTip}
+        </div>
+      `;
+    }
+
+    function renderScenarioBar() {
+      const bar = document.getElementById('scenarioBar');
+      bar.innerHTML = SCENARIOS.map(s => {
+        const on = !state.diyMode && state.scenarioId === s.id;
+        return `
+          <button data-scid="${s.id}" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition ${on ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+            ${s.name}
+          </button>
+        `;
+      }).join('');
+      bar.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          state.diyMode = false;
+          document.getElementById('diyStrip').classList.add('hidden');
+          state.scenarioId = b.dataset.scid;
+          state.stepIdx = 0;
+          state.playing = true;
+          document.getElementById('btnPlayPause').textContent = '⏸ 暂停动画';
+          renderScenarioBar();
+          renderArchSvg();
+          startStepTimer();
+        });
+      });
+    }
+
+    function renderDiyCheckboxes() {
+      const wrap = document.getElementById('diyCheckboxes');
+      wrap.innerHTML = DIY_MODULES.map(m => {
+        const chk = m.fixed || state.diySelected.has(m.id);
+        return `
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border cursor-pointer ${chk ? 'tint-primary text-[var(--foreground)] font-medium' : 'bg-[var(--content)] border-[var(--card-border)] text-[var(--muted-foreground)]'}">
+            <input type="checkbox" value="${m.id}" ${chk ? 'checked' : ''} ${m.fixed ? 'disabled' : ''} class="diy-chk accent-[var(--primary)]" />
+            <span>${m.label}</span>
+          </label>
+        `;
+      }).join('');
+      wrap.querySelectorAll('.diy-chk').forEach(el => {
+        el.addEventListener('change', () => {
+          if (el.checked) state.diySelected.add(el.value);
+          else state.diySelected.delete(el.value);
+          renderDiyCheckboxes();
+          renderArchSvg();
+        });
+      });
+    }
+
+    function startStepTimer() {
+      if (state.stepTimer) clearInterval(state.stepTimer);
+      if (!state.playing || state.diyMode) return;
+      state.stepTimer = setInterval(() => {
+        const sc = SCENARIOS.find(x => x.id === state.scenarioId) || SCENARIOS[0];
+        state.stepIdx = (state.stepIdx + 1) % sc.steps.length;
+        renderArchSvg();
+      }, 2800);
+    }
+
+    document.getElementById('btnPlayPause').addEventListener('click', () => {
+      state.playing = !state.playing;
+      document.getElementById('btnPlayPause').textContent = state.playing ? '⏸ 暂停动画' : '▶ 继续动画';
+      if (state.playing) startStepTimer();
+      else if (state.stepTimer) clearInterval(state.stepTimer);
+    });
+    document.getElementById('btnNextStep').addEventListener('click', () => {
+      if (state.diyMode) return;
+      const sc = SCENARIOS.find(x => x.id === state.scenarioId) || SCENARIOS[0];
+      state.stepIdx = (state.stepIdx + 1) % sc.steps.length;
+      renderArchSvg();
+      if (state.playing) startStepTimer();
+    });
+    document.getElementById('btnDiyToggle').addEventListener('click', () => {
+      state.diyMode = !state.diyMode;
+      document.getElementById('diyStrip').classList.toggle('hidden', !state.diyMode);
+      if (state.diyMode && state.stepTimer) clearInterval(state.stepTimer);
+      else startStepTimer();
+      renderScenarioBar();
+      renderDiyCheckboxes();
+      renderArchSvg();
+    });
+
+    // Boot
+    renderScenarioBar();
+    renderNodeInspector();
+    renderArchSvg();
+    startStepTimer();
+    tickPackets();
+  </script>
+</body>
+</html>

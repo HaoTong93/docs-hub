@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DGX Spark 64GB 智能编排启动动画演示</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0b0f17;
+      --content: #111827;
+      --card: #151c2c;
+      --border: #253047;
+      --card-border: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #7dd3fc;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #10b981;
+      --chart-3: #8b5cf6;
+      --chart-4: #f59e0b;
+      --chart-5: #ec4899;
+      --chart-6: #06b6d4;
+    }
+    html.light {
+      color-scheme: light;
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --code-foreground: #0369a1;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #7c3aed;
+      --chart-4: #d97706;
+      --chart-5: #db2777;
+      --chart-6: #0891b2;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background-color: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    svg text { font-size: 12px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; padding: 1px 4px; border-radius: 4px; background: var(--content); color: var(--code-foreground); }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Layout & Spacing */
+    .max-w-7xl { max-width: 80rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-\[320px\] { max-width: 320px; }
+    .min-w-\[540px\] { min-width: 540px; }
+    .min-w-0 { min-width: 0; }
+    .w-full { width: 100%; }
+    .w-2\.5 { width: 0.625rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-4 { height: 1rem; }
+    .h-6 { height: 1.5rem; }
+    .h-8 { height: 2rem; }
+    .h-full { height: 100%; }
+    .h-auto { height: auto; }
+    .max-h-28 { max-height: 7rem; }
+    .max-h-\[85vh\] { max-height: 85vh; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .m-0 { margin: 0; }
+    .ml-1\.5 { margin-left: 0.375rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .p-0 { padding: 0; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .col-span-5 { grid-column: span 5 / span 5; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-x-4 { column-gap: 1rem; }
+    .gap-y-1 { row-gap: 0.25rem; }
+    .gap-y-2 { row-gap: 0.5rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-3\.5 > * + * { margin-top: 0.875rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .divide-y > * + * { border-top: 1px solid var(--card-border); }
+    table th, table td { border-color: var(--card-border); }
+
+    .hidden { display: none; }
+    .relative { position: relative; }
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-4 { top: 1rem; }
+    .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .whitespace-pre-wrap { white-space: pre-wrap; }
+    .break-all { word-break: break-all; }
+
+    /* Typography & Surfaces */
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .leading-relaxed { line-height: 1.625; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-sm { border-radius: 0.125rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-collapse { border-collapse: collapse; }
+    .last\:border-0:last-child { border: 0; }
+    .cursor-pointer { cursor: pointer; }
+    .transition { transition: all 0.15s ease; }
+
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--content\)\] { background-color: var(--content); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-black\/50 { background-color: rgba(0, 0, 0, 0.5); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--code-foreground\)\] { color: var(--code-foreground); }
+    .text-\[var\(--link\)\] { color: var(--link); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+    .placeholder\:text-\[var\(--placeholder\)\]::placeholder { color: var(--placeholder); }
+    .focus\:outline-none:focus { outline: none; border-color: var(--primary); }
+    .hover\:bg-\[var\(--content\)\]:hover { background-color: var(--content); }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .hover\:border-\[var\(--muted-foreground\)\]:hover { border-color: var(--muted-foreground); }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .hover\:underline:hover { text-decoration: underline; }
+
+    .badge-sweet { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent); }
+    .badge-tight { background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent); }
+    .badge-light { background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent); }
+    .badge-nofit { background: color-mix(in srgb, var(--error) 15%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 35%, transparent); }
+    .tint-primary { background: color-mix(in srgb, var(--primary) 10%, transparent); border-color: color-mix(in srgb, var(--primary) 32%, transparent); }
+    .tint-success { background: color-mix(in srgb, var(--success) 10%, transparent); border-color: color-mix(in srgb, var(--success) 32%, transparent); }
+    .tint-warning { background: color-mix(in srgb, var(--warning) 10%, transparent); border-color: color-mix(in srgb, var(--warning) 32%, transparent); }
+    .tint-error { background: color-mix(in srgb, var(--error) 10%, transparent); border-color: color-mix(in srgb, var(--error) 32%, transparent); }
+    .row-selected { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:flex { display: flex; }
+      .sm\:inline { display: inline; }
+      .sm\:hidden { display: none; }
+      .sm\:col-span-4 { grid-column: span 4 / span 4; }
+      .sm\:col-span-6 { grid-column: span 6 / span 6; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:gap-3 { gap: 0.75rem; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:w-56 { width: 14rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:flex-row { flex-direction: row; }
+      .md\:items-center { align-items: center; }
+      .md\:justify-between { justify-content: space-between; }
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+    @media (min-width: 1280px) {
+      .xl\:block { display: block; }
+      .xl\:hidden { display: none; }
+      .xl\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .xl\:col-span-4 { grid-column: span 4 / span 4; }
+      .xl\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+    button { background: transparent; border: none; }
+    button.border { border: 1px solid var(--border); }
+    button.bg-\[var\(--primary\)\] { background-color: var(--primary); }
+
+    .max-w-6xl { max-width: 72rem; }
+    .min-w-\[520px\] { min-width: 520px; }
+    .h-11 { height: 2.75rem; }
+    .w-0\.5 { width: 2px; }
+    .top-0 { top: 0; }
+    .bottom-0 { bottom: 0; }
+    .pb-0\.5 { padding-bottom: 0.125rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .absolute { position: absolute; }
+    .pointer-events-none { pointer-events: none; }
+    .border-l-2 { border-left-width: 2px; border-left-style: solid; }
+    .border-dashed { border-style: dashed; }
+    .border-\[var\(--warning\)\] { border-color: var(--warning); }
+    .border-\[var\(--error\)\] { border-color: var(--error); }
+    @media (min-width: 640px) {
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    }
+    .mem-seg { transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; }
+    @keyframes flowDash { to { stroke-dashoffset: -24; } }
+    .flow-active { stroke-dasharray: 6 6; animation: flowDash 0.8s linear infinite; }
+    @keyframes nodePulse {
+      0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+      50% { filter: drop-shadow(0 0 6px var(--primary)); }
+    }
+    .node-pulse { animation: nodePulse 1.6s ease-in-out infinite; }
+    @keyframes shakeOom {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-3px); }
+      40% { transform: translateX(3px); }
+      60% { transform: translateX(-2px); }
+      80% { transform: translateX(2px); }
+    }
+    .oom-shake { animation: shakeOom 0.4s ease-in-out 2; }
+
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 min-w-0">
+
+    <!-- Header + Mode Switcher + Playback Bar -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">交互式动态演练</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)]">59.60 GiB UMA 统一内存池</span>
+          </div>
+          <h1 class="text-base sm:text-xl font-bold tracking-tight text-[var(--foreground)]">
+            DGX Spark 64GB 编排启动 vs 静态常驻 vs 串行接力 — 实时动画演示
+          </h1>
+        </div>
+
+        <!-- Playback Controls -->
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button id="themeToggleBtn" type="button" onclick="document.documentElement.classList.toggle('light')" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)]">
+            明/暗主题
+          </button>
+          <button id="btnPlayPause" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-90 transition">
+            ⏸ 暂停演示
+          </button>
+          <button id="btnPrev" type="button" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)]">
+            ◀ 上一步
+          </button>
+          <button id="btnNext" type="button" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)]">
+            下一步 ▶
+          </button>
+          <button id="btnReset" type="button" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer hover:text-[var(--foreground)]">
+            ↺ 重播
+          </button>
+          <select id="speedSelect" class="px-2 py-1.5 rounded-lg text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="3600">0.7× 慢速细看</option>
+            <option value="2500" selected>1.0× 标准</option>
+            <option value="1400">1.8× 快速</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Scenario Mode Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap no-scrollbar pt-2 border-t border-[var(--card-border)]">
+        <button data-mode="orchestrated" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]">
+          ★ 模式 1：智能编排启动 (llama-swap + TTL + /free)
+        </button>
+        <button data-mode="serial" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition border border-[var(--border)] text-[var(--muted-foreground)]">
+          模式 2：电影级四阶段串行接力 (方案 1B)
+        </button>
+        <button data-mode="static_fail" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition border border-[var(--border)] text-[var(--muted-foreground)]">
+          ⚠ 模式 3：反面对照 (静态硬塞 / UMA OOM 崩溃)
+        </button>
+      </div>
+    </header>
+
+    <!-- Timeline Step Scrubber -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="stepClock" class="font-mono font-semibold text-[var(--primary)] tabular-nums">T = 0s · Step 1 / 7</span>
+        <span id="stepTitle" class="font-semibold text-[var(--foreground)]"></span>
+        <span id="stepStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+      </div>
+      <div id="timelinePills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+    </div>
+
+    <!-- Main Stage: Architecture Flow SVG + Animated 64GB Memory Tank -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+      <!-- Left: Animated Pipeline & Data Flow SVG -->
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-[var(--foreground)]">动态路由与进程调度拓扑图</h2>
+          <span id="flowCaption" class="text-xs text-[var(--muted-foreground)]">实时演示进程唤醒与内存释放信号</span>
+        </div>
+        <div class="w-full overflow-x-auto">
+          <div id="topoSvgWrap" class="min-w-[520px]"></div>
+        </div>
+        <!-- Live Action Narrative Box -->
+        <div id="narrativeBox" class="p-3 rounded-lg border text-xs leading-relaxed space-y-1"></div>
+      </div>
+
+      <!-- Right: Animated 59.6 GiB Unified Memory Tank & Event Log -->
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-[var(--foreground)]">统一内存水位实时监控 (总池 59.6 GiB)</h2>
+          <span id="memSummaryText" class="font-mono text-xs font-bold tabular-nums"></span>
+        </div>
+
+        <!-- Animated Tank Container -->
+        <div id="memTankOuter" class="space-y-2">
+          <div class="relative w-full h-11 rounded-lg bg-[var(--content)] border border-[var(--border)] overflow-hidden flex">
+            <div id="memSegments" class="w-full h-full flex"></div>
+            <!-- 44.7 GiB vLLM safe marker (44.7/66 scale) & 59.6 GiB physical dead line -->
+            <div id="line44" title="vLLM 0.75 安全线 (44.7 GiB)" style="left: 67.7%;" class="absolute top-0 bottom-0 w-0.5 border-l-2 border-dashed border-[var(--warning)] pointer-events-none"></div>
+            <div id="line59" title="物理内存上限 (59.6 GiB)" style="left: 90.3%;" class="absolute top-0 bottom-0 w-0.5 border-l-2 border-dashed border-[var(--error)] pointer-events-none"></div>
+          </div>
+          <div class="flex justify-between text-xs text-[var(--muted-foreground)] font-mono tabular-nums">
+            <span>0 GiB</span>
+            <span class="text-[var(--warning)]">44.7G (vLLM安全线)</span>
+            <span class="text-[var(--error)]">59.6G 死线</span>
+          </div>
+        </div>
+
+        <!-- Live Block Breakdown List -->
+        <div id="memBlockList" class="space-y-1.5 text-xs"></div>
+
+        <!-- Telemetry Gauges -->
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">已用内存</div>
+            <div id="kpiUsed" class="text-sm font-bold font-mono tabular-nums mt-0.5"></div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">MemAvailable</div>
+            <div id="kpiAvail" class="text-sm font-bold font-mono tabular-nums mt-0.5"></div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">冷切换 / 响应</div>
+            <div id="kpiLatency" class="text-sm font-bold font-mono tabular-nums mt-0.5"></div>
+          </div>
+        </div>
+
+        <!-- Live System Event Console -->
+        <div class="space-y-1">
+          <div class="text-xs font-medium text-[var(--muted-foreground)]">编排器控制台日志 (Orchestrator Log)</div>
+          <pre id="eventLog" class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs font-mono text-[var(--code-foreground)] whitespace-pre-wrap break-all leading-relaxed"></pre>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Animation Scripts for 3 Modes
+    // =========================================================================
+    const SCENARIO_SCRIPTS = {
+      orchestrated: {
+        name: '智能编排启动 (llama-swap + TTL + /free)',
+        steps: [
+          {
+            clock: 'T = 0s',
+            title: '微内核待命：极低内存静默守候',
+            badge: '🟢 空闲待命 (52.3 GiB 可用)',
+            badgeCls: 'badge-sweet',
+            adviceCls: 'tint-success',
+            latency: '待机中',
+            activeNodes: ['agent', 'router', 'bge'],
+            activeEdges: ['agent-router'],
+            packetEdge: null,
+            oom: false,
+            blocks: [
+              { id: 'os', label: 'Headless OS', gb: 3.5, color: 'var(--muted-foreground)' },
+              { id: 'ctrl', label: 'OpenClaw + llama-swap', gb: 1.5, color: 'var(--chart-6)' },
+              { id: 'bge', label: 'bge-m3 (persistent)', gb: 2.3, color: 'var(--chart-2)' }
+            ],
+            narrative: '开机仅启动微内核：<code>OpenClaw</code>、<code>llama-swap</code> 代理与被设为 <code>persistent: true</code> 的 <code>bge-m3</code> 向量底座，合计仅占 <b>7.3 GiB</b>，比静态全量启动省出 <b>40+ GiB</b> 机动空间。',
+            log: '[llama-swap] Ready on :8080 | group=always-on-utilities (bge-m3) pinned\n[meminfo] MemAvailable = 52.3 GiB'
+          },
+          {
+            clock: 'T = 2s',
+            title: '按需懒加载：代码与对话请求唤醒大脑',
+            badge: '🟢 按需加载 (29.9 GiB / 82 tok/s)',
+            badgeCls: 'badge-sweet',
+            adviceCls: 'tint-primary',
+            latency: '冷启 ~8s / 热 82 t/s',
+            activeNodes: ['agent', 'router', 'brain', 'bge'],
+            activeEdges: ['agent-router', 'router-brain'],
+            packetEdge: 'router-brain',
+            oom: false,
+            blocks: [
+              { id: 'os', label: 'Headless OS', gb: 3.5, color: 'var(--muted-foreground)' },
+              { id: 'ctrl', label: 'OpenClaw + llama-swap', gb: 1.5, color: 'var(--chart-6)' },
+              { id: 'bge', label: 'bge-m3 (persistent)', gb: 2.3, color: 'var(--chart-2)' },
+              { id: 'brain', label: 'Qwen3.5-35B-A3B (util=0.38)', gb: 22.6, color: 'var(--chart-1)' }
+            ],
+            narrative: '用户发来开发任务，<code>llama-swap</code> 拦截请求并从 NVMe 流式拉起 <code>co-resident-daily</code> 组的 <code>Qwen3.5-35B-A3B</code>（加 <code>--enforce-eager</code> 锁死 22.6 GiB），剩余 <b>29.7 GiB</b> 充裕。',
+            log: '[llama-swap] Incoming /v1/chat/completions -> spawning qwen3.5-35b-brain\n[vllm] Loaded NVFP4 in 8.1s (--enforce-eager, fp8 kv) | ttl=3600s'
+          },
+          {
+            clock: 'T = 15s',
+            title: '同组共存：追加文档 OCR 任务不踢出大脑',
+            badge: '🟢 同框共存 (39.4 GiB)',
+            badgeCls: 'badge-sweet',
+            adviceCls: 'tint-success',
+            latency: '并行加载 ~5s',
+            activeNodes: ['agent', 'router', 'brain', 'ocr', 'bge'],
+            activeEdges: ['agent-router', 'router-brain', 'router-ocr'],
+            packetEdge: 'router-ocr',
+            oom: false,
+            blocks: [
+              { id: 'os', label: 'Headless OS', gb: 3.5, color: 'var(--muted-foreground)' },
+              { id: 'ctrl', label: 'OpenClaw + llama-swap', gb: 1.5, color: 'var(--chart-6)' },
+              { id: 'bge', label: 'bge-m3 (persistent)', gb: 2.3, color: 'var(--chart-2)' },
+              { id: 'brain', label: 'Qwen3.5-35B-A3B', gb: 22.6, color: 'var(--chart-1)' },
+              { id: 'ocr', label: 'DeepSeek-OCR-2 (util=0.16)', gb: 9.5, color: 'var(--chart-5)' }
+            ],
+            narrative: 'Agent 需要解析 PDF 合同表格。由于 <code>deepseek-ocr-2</code> 与大脑同属 <code>swap: false</code> 协同组，编排器<b>保留大脑</b>并直接同框拉起 <code>DeepSeek-OCR-2</code>（9.5 GiB），总占 <b>39.4 GiB</b>。',
+            log: '[llama-swap] Group co-resident-daily (swap=false): keeping brain alive\n[llama-swap] Spawning deepseek-ocr-2 (ttl=600s) | MemAvailable = 20.2 GiB'
+          },
+          {
+            clock: 'T = 28s',
+            title: 'MCP 触发轻量生图：VLM 审图零延迟闭环',
+            badge: '🟢 全栈同框 (53.4 GiB · 余 6.2G)',
+            badgeCls: 'badge-tight',
+            adviceCls: 'tint-primary',
+            latency: '8步极速出图',
+            activeNodes: ['agent', 'router', 'brain', 'ocr', 'comfy'],
+            activeEdges: ['agent-router', 'router-brain', 'agent-comfy'],
+            packetEdge: 'agent-comfy',
+            oom: false,
+            blocks: [
+              { id: 'os', label: 'Headless OS', gb: 3.5, color: 'var(--muted-foreground)' },
+              { id: 'ctrl', label: 'OpenClaw + MCP', gb: 1.5, color: 'var(--chart-6)' },
+              { id: 'bge', label: 'bge-m3', gb: 2.3, color: 'var(--chart-2)' },
+              { id: 'brain', label: 'Qwen3.5-35B-A3B', gb: 22.6, color: 'var(--chart-1)' },
+              { id: 'ocr', label: 'DeepSeek-OCR-2', gb: 9.5, color: 'var(--chart-5)' },
+              { id: 'zimg', label: 'Z-Image-Turbo (6B)', gb: 14.0, color: 'var(--chart-4)' }
+            ],
+            narrative: '用户顺手要一张宣传配图，<code>ComfyUI MCP</code> 以防双倍参数拉起 <code>Z-Image-Turbo</code> (14 GiB)。出图后直接回传给常驻的 <code>Qwen3.5-35B</code> 视觉质检，全程无重型重载！',
+            log: '[comfyui-mcp] Executed Z-Image-Turbo (8 NFE steps) -> image saved\n[openclaw] Brain VLM inspected output: PASS (no text typo)'
+          },
+          {
+            clock: 'T = 630s',
+            title: 'TTL 超时自动回收：释放 23.5 GiB 僵尸内存',
+            badge: '🟢 TTL 自动回收 (回落 29.9 GiB)',
+            badgeCls: 'badge-sweet',
+            adviceCls: 'tint-success',
+            latency: '自动释放完毕',
+            activeNodes: ['agent', 'router', 'brain', 'bge'],
+            activeEdges: ['agent-router', 'router-brain'],
+            packetEdge: null,
+            oom: false,
+            blocks: [
+              { id: 'os', label: 'Headless OS', gb: 3.5, color: 'var(--muted-foreground)' },
+              { id: 'ctrl', label: 'OpenClaw + llama-swap', gb: 1.5, color: 'var(--chart-6)' },
+              { id: 'bge', label: 'bge-m3 (persistent)', gb: 2.3, color: 'var(--chart-2)' },
+              { id: 'brain', label: 'Qwen3.5-35B-A3B', gb: 22.6, color: 'var(--chart-1)' }
+            ],
+            narrative: '10 分钟未使用 OCR 与生图，<code>ttl: 600</code> 触发自动卸载 + ComfyUI <code>/free</code> + <code>drop_caches</code>，瞬间归还 <b>23.5 GiB</b>！如果换成静态常驻，这 23.5 GiB 将永远被白白锁死。',
+            log: '[llama-swap] TTL expired (600s) -> evicted deepseek-ocr-2\n[comfyui] POST /free -> unloaded Z-Image-Turbo | MemAvailable = 29.7 GiB'
+          },
+          {
+            clock: 'T = 650s',
+            title: '触发重型视频任务：互斥组自动清场！',
+            badge: '🟢 互斥清场独占 (45.8 GiB)',
+            badgeCls: 'badge-sweet',
+            adviceCls: 'tint-warning',
+            latency: '清场切换 ~18s',
+            activeNodes: ['agent', 'router', 'comfy', 'bge'],
+            activeEdges: ['agent-comfy'],
+            packetEdge: 'agent-comfy',
+            oom: false,
+            blocks: [
+              { id: 'os', label: 'Headless OS', gb: 3.5, color: 'var(--muted-foreground)' },
+              { id: 'ctrl', label: 'OpenClaw + MCP', gb: 1.5, color: 'var(--chart-6)' },
+              { id: 'bge', label: 'bge-m3 (persistent)', gb: 2.3, color: 'var(--chart-2)' },
+              { id: 'wan', label: 'Wan 2.2 A14B (独占工作集)', gb: 38.5, color: 'var(--chart-4)' }
+            ],
+            narrative: '用户提交电影级视频需求。编排器触发 <code>heavy-exclusive</code> 排他清场：优雅卸载大脑（仅保留 <code>persistent</code> 的 <code>bge-m3</code>）并清理页缓存，安全独占跑起 <b>38.5 GiB 的 Wan 2.2 A14B</b>！',
+            log: '[orchestrator] Heavy video request -> unloading co-resident-daily\n[guard] sync; drop_caches -> MemAvailable=52.3G -> spawning Wan 2.2 A14B'
+          },
+          {
+            clock: 'T = 740s',
+            title: '视频交付后 /free 释放，按需唤回审片质检',
+            badge: '🟢 闭环完成 (41.3 GiB)',
+            badgeCls: 'badge-sweet',
+            adviceCls: 'tint-success',
+            latency: '成片验收交付',
+            activeNodes: ['agent', 'router', 'heavy', 'bge'],
+            activeEdges: ['agent-router', 'router-heavy'],
+            packetEdge: 'router-heavy',
+            oom: false,
+            blocks: [
+              { id: 'os', label: 'Headless OS', gb: 3.5, color: 'var(--muted-foreground)' },
+              { id: 'ctrl', label: 'OpenClaw + llama-swap', gb: 1.5, color: 'var(--chart-6)' },
+              { id: 'bge', label: 'bge-m3 (persistent)', gb: 2.3, color: 'var(--chart-2)' },
+              { id: 'q4', label: 'Qwen4-35B-A3B (抽帧审片)', gb: 34.0, color: 'var(--chart-1)' }
+            ],
+            narrative: '视频渲染结束立即调用 ComfyUI <code>/free</code> 释放 38.5 GiB，再按需唤醒 <b>Qwen4-35B-A3B</b> 对成品抽帧审片，确认物理连贯性达标后交付！',
+            log: '[comfyui] POST /free + drop_caches -> MemAvailable = 52.3 GiB\n[llama-swap] Spawning qwen4-35b-flagship for video critic -> Delivered!'
+          }
+        ]
+      },
+
+      serial: {
+        name: '电影级四阶段串行接力 (方案 1B)',
+        steps: [
+          {
+            clock: 'Stage 1',
+            title: '阶段 1：Qwen4-35B-A3B 编写剧本与分镜 JSON',
+            badge: '🟢 剧本阶段 (43.0 GiB)',
+            badgeCls: 'badge-sweet',
+            adviceCls: 'tint-primary',
+            latency: '74–98 tok/s',
+            activeNodes: ['agent', 'router', 'heavy'],
+            activeEdges: ['agent-router', 'router-heavy'],
+            packetEdge: 'router-heavy',
+            oom: false,
+            blocks: [
+              { id: 'os', label: 'Headless OS', gb: 3.5, color: 'var(--muted-foreground)' },
+              { id: 'ctrl', label: 'Serial Orchestrator', gb: 1.5, color: 'var(--chart-6)' },
+              { id: 'q4', label: 'Qwen4-35B-A3B + KV', gb: 38.0, color: 'var(--chart-1)' }
+            ],
+            narrative: 'Stage 1 独占拉起 <b>Qwen4-35B-A3B</b>（含 64K 上下文共 38 GiB），一次性规划全部分镜脚本、构图指令与中英提示词，输出 <code>storyboard.json</code>。',
+            log: '[Stage 1] llama-server Qwen4-35B-A3B ready -> generated 6-shot storyboard.json'
+          },
+          {
+            clock: 'Guard 1→2',
+            title: '交接门禁 1：进程退出 + drop_caches 校验',
+            badge: '🟢 回收完成 (54.6 GiB 可用)',
+            badgeCls: 'badge-sweet',
+            adviceCls: 'tint-success',
+            latency: '释放耗时 ~2s',
+            activeNodes: ['agent'],
+            activeEdges: [],
+            packetEdge: null,
+            oom: false,
+            blocks: [
+              { id: 'os', label: 'Headless OS', gb: 3.5, color: 'var(--muted-foreground)' },
+              { id: 'ctrl', label: 'Serial Orchestrator', gb: 1.5, color: 'var(--chart-6)' }
+            ],
+            narrative: '调用 <code>stop_process_cleanly(min_free_gib=49.0)</code> 发送 SIGTERM 彻底销毁进程并清理 Linux 页缓存，校验 <code>MemAvailable = 54.6 GiB ≥ 49.0 GiB</code> 才放行下一阶段。',
+            log: '[Memory Guard] SIGTERM llama-server + drop_caches -> MemAvailable = 54.6 GiB PASS'
+          },
+          {
+            clock: 'Stage 2',
+            title: '阶段 2：FLUX.2 [dev] (32B FP8) 生成多图一致关键帧',
+            badge: '🟢 关键帧独占 (41.0 GiB)',
+            badgeCls: 'badge-sweet',
+            adviceCls: 'tint-primary',
+            latency: '独占出图',
+            activeNodes: ['agent', 'comfy'],
+            activeEdges: ['agent-comfy'],
+            packetEdge: 'agent-comfy',
+            oom: false,
+            blocks: [
+              { id: 'os', label: 'Headless OS', gb: 3.5, color: 'var(--muted-foreground)' },
+              { id: 'ctrl', label: 'Serial Orchestrator', gb: 1.5, color: 'var(--chart-6)' },
+              { id: 'flux', label: 'FLUX.2 [dev] 32B FP8 + T5', gb: 36.0, color: 'var(--chart-4)' }
+            ],
+            narrative: '以 <code>--disable-async-offload --disable-pinned-memory</code> 启动 ComfyUI，独占运行 <b>FLUX.2 [dev]</b> 传入 6 张参考图生成角色绝对一致的电影关键帧。',
+            log: '[Stage 2] ComfyUI running FLUX.2-dev-fp8 (6 reference images) -> keyframes saved'
+          },
+          {
+            clock: 'Guard 2→3',
+            title: '交接门禁 2：调用 ComfyUI /free 卸载关键帧模型',
+            badge: '🟢 /free 释放 (52.6 GiB 可用)',
+            badgeCls: 'badge-sweet',
+            adviceCls: 'tint-success',
+            latency: '卸载 ~3s',
+            activeNodes: ['agent', 'comfy'],
+            activeEdges: ['agent-comfy'],
+            packetEdge: null,
+            oom: false,
+            blocks: [
+              { id: 'os', label: 'Headless OS', gb: 3.5, color: 'var(--muted-foreground)' },
+              { id: 'ctrl', label: 'Serial Orchestrator', gb: 1.5, color: 'var(--chart-6)' },
+              { id: 'comfybase', label: 'ComfyUI 空壳框架', gb: 2.0, color: 'var(--chart-3)' }
+            ],
+            narrative: '在加载视频模型前，<b>必须先发送 <code>POST /free {"unload_models":true,"free_memory":true}</code></b> 彻底卸掉 FLUX.2 与 T5 编码器，否则必定与下一步的视频模型撞车 OOM！',
+            log: '[Stage 2->3] POST http://127.0.0.1:8188/free -> FLUX.2 unloaded | free=52.6 GiB'
+          },
+          {
+            clock: 'Stage 3',
+            title: '阶段 3：Wan 2.2 A14B / LTX-2 渲染音画同步视频',
+            badge: '🟡 高峰独占 (45.5 GiB · 余 14.1G)',
+            badgeCls: 'badge-tight',
+            adviceCls: 'tint-warning',
+            latency: '无块交换渲染',
+            activeNodes: ['agent', 'comfy'],
+            activeEdges: ['agent-comfy'],
+            packetEdge: 'agent-comfy',
+            oom: false,
+            blocks: [
+              { id: 'os', label: 'Headless OS', gb: 3.5, color: 'var(--muted-foreground)' },
+              { id: 'ctrl', label: 'Serial Orchestrator', gb: 1.5, color: 'var(--chart-6)' },
+              { id: 'wan', label: 'Wan 2.2 A14B / LTX-2 工作集', gb: 40.5, color: 'var(--chart-5)' }
+            ],
+            narrative: '独占 40.5 GiB 工作集运行 <b>Wan 2.2 A14B</b> 或 <b>LTX-2</b>（同步生成音轨与 720p 视频），全程在统一内存中高速运行，不触发灾难性 SSD 块交换。',
+            log: '[Stage 3] Wan 2.2 A14B I2V rendering 6 shots without block-swapping -> done'
+          },
+          {
+            clock: 'Stage 4',
+            title: '阶段 4：回收 ComfyUI 后唤起 Qwen3-VL 审片交付',
+            badge: '🟢 质检交付 (27.0 GiB)',
+            badgeCls: 'badge-sweet',
+            adviceCls: 'tint-success',
+            latency: '64 tok/s 审片',
+            activeNodes: ['agent', 'router', 'brain'],
+            activeEdges: ['agent-router', 'router-brain'],
+            packetEdge: 'router-brain',
+            oom: false,
+            blocks: [
+              { id: 'os', label: 'Headless OS', gb: 3.5, color: 'var(--muted-foreground)' },
+              { id: 'ctrl', label: 'Serial Orchestrator', gb: 1.5, color: 'var(--chart-6)' },
+              { id: 'vlm', label: 'Qwen3-VL-30B-A3B (Q4+mmproj)', gb: 22.0, color: 'var(--chart-1)' }
+            ],
+            narrative: '销毁 ComfyUI 释放全部媒体显存后，拉起 <code>Qwen3-VL-30B-A3B</code> 抽帧审查成片，通过即输出最终成片，否则自动写回修正 Prompt 重新入队。',
+            log: '[Stage 4] ComfyUI stopped -> Qwen3-VL critic score 9.2/10 -> Pipeline Success!'
+          }
+        ]
+      },
+
+      static_fail: {
+        name: '反面对照：静态硬塞 / UMA 陷阱导致 OOM 死锁',
+        steps: [
+          {
+            clock: 'Error 1',
+            title: '盲目静态开机全量启动：内存瞬间只剩 5.1 GiB',
+            badge: '🟡 高危逼近红线 (54.5 GiB)',
+            badgeCls: 'badge-tight',
+            adviceCls: 'tint-warning',
+            latency: '余量危急',
+            activeNodes: ['agent', 'brain', 'ocr', 'comfy'],
+            activeEdges: ['agent-router', 'router-brain', 'router-ocr', 'agent-comfy'],
+            packetEdge: null,
+            oom: false,
+            blocks: [
+              { id: 'os', label: 'Desktop OS (未无头)', gb: 5.5, color: 'var(--muted-foreground)' },
+              { id: 'brain', label: 'Qwen3.5-35B (未设 eager)', gb: 24.5, color: 'var(--chart-1)' },
+              { id: 'ocr', label: 'DeepSeek-OCR-2', gb: 9.5, color: 'var(--chart-5)' },
+              { id: 'zimg', label: 'Z-Image-Turbo', gb: 15.0, color: 'var(--chart-4)' }
+            ],
+            narrative: '开着桌面模式（多占 2 GiB），没用 <code>llama-swap</code> 懒加载而是一次性静态常驻所有服务，还没开始处理长文本就已经吃掉 <b>54.5 GiB</b>！',
+            log: '[WARN] Desktop mode + static all-in-one -> MemAvailable only 5.1 GiB!'
+          },
+          {
+            clock: 'Error 2',
+            title: '误用 Sleep Level 1 试图卸载大脑：UMA 下 0 释放！',
+            badge: '🟡 假释放陷阱 (依然 54.5 GiB)',
+            badgeCls: 'badge-tight',
+            adviceCls: 'tint-warning',
+            latency: '卸载无效!',
+            activeNodes: ['agent', 'brain', 'comfy'],
+            activeEdges: ['router-brain'],
+            packetEdge: null,
+            oom: false,
+            blocks: [
+              { id: 'os', label: 'Desktop OS', gb: 5.5, color: 'var(--muted-foreground)' },
+              { id: 'brain', label: 'vLLM Sleep L1 (仍在同一物理池!)', gb: 24.5, color: 'var(--chart-1)' },
+              { id: 'ocr', label: 'DeepSeek-OCR-2', gb: 9.5, color: 'var(--chart-5)' },
+              { id: 'zimg', label: 'Z-Image-Turbo', gb: 15.0, color: 'var(--chart-4)' }
+            ],
+            narrative: '传统双卡玩家习惯调用 <code>vLLM Sleep Level 1</code> 把权重“挪到 CPU 内存”。但在 DGX Spark <b>UMA 统一内存</b>中，CPU 与 GPU 就是同一块条子——<b>一字节都没释放！</b>',
+            log: '[vLLM] sleep(level=1) called -> weights moved CPU<->GPU (same LPDDR5x!)\n[meminfo] MemAvailable STILL 5.1 GiB!'
+          },
+          {
+            clock: 'Error 3',
+            title: 'ComfyUI 忘加防双倍参数 + 加载重型模型：冲破 59.6G 死锁！',
+            badge: '🔴 OOM 内核级死锁 (68.5 GiB > 59.6G)',
+            badgeCls: 'badge-nofit',
+            adviceCls: 'tint-error',
+            latency: '系统卡死!',
+            activeNodes: ['comfy'],
+            activeEdges: ['agent-comfy'],
+            packetEdge: null,
+            oom: true,
+            blocks: [
+              { id: 'os', label: 'Desktop OS', gb: 5.5, color: 'var(--muted-foreground)' },
+              { id: 'brain', label: '未释放的常驻进程', gb: 24.5, color: 'var(--chart-1)' },
+              { id: 'dup1', label: 'ComfyUI 模型 (GPU 视图)', gb: 19.5, color: 'var(--chart-4)' },
+              { id: 'dup2', label: 'Pinned/mmap 双倍拷贝 (CPU 视图!)', gb: 19.0, color: 'var(--error)' }
+            ],
+            narrative: '强行在 ComfyUI 加载 <code>Wan/FLUX</code> 且未加 <code>--disable-async-offload --disable-pinned-memory</code>，触发 PyTorch/safetensors <b>双倍内存拷贝</b>，总需求瞬间飙至 <b>68.5 GiB</b> 冲垮 59.6 GiB 物理池，触发系统硬死锁！',
+            log: '[CRITICAL] Safetensors pinned-memory duplicated weights in UMA!\n[kernel] Out of memory / NVMe swap thrashing -> System Hard Freeze!'
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // Playback Engine & UI Rendering
+    // =========================================================================
+    let simState = {
+      mode: 'orchestrated',
+      stepIdx: 0,
+      playing: true,
+      intervalMs: 2500,
+      timer: null
+    };
+
+    function renderTopoSvg(step) {
+      const wrap = document.getElementById('topoSvgWrap');
+      const isActive = id => step.activeNodes.includes(id);
+      const edgeActive = id => step.activeEdges.includes(id);
+
+      const nodeBox = (id, x, y, w, h, title, sub, color) => {
+        const active = isActive(id);
+        const stroke = step.oom && id === 'comfy' ? 'var(--error)' : (active ? color : 'var(--border)');
+        const bg = active ? `color-mix(in srgb, ${stroke} 14%, var(--card))` : 'var(--content)';
+        const cls = active ? (step.oom && id === 'comfy' ? 'oom-shake' : 'node-pulse') : '';
+        const textCol = active ? 'var(--foreground)' : 'var(--muted-foreground)';
+        return `
+          <g class="${cls}">
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${bg}" stroke="${stroke}" stroke-width="${active ? 2 : 1}" />
+            <text x="${x + w/2}" y="${y + 22}" text-anchor="middle" font-weight="700" fill="${textCol}">${title}</text>
+            <text x="${x + w/2}" y="${y + 38}" text-anchor="middle" fill="var(--muted-foreground)">${sub}</text>
+          </g>
+        `;
+      };
+
+      const edgeLine = (id, x1, y1, x2, y2, label, lx, ly) => {
+        const active = edgeActive(id);
+        const col = step.oom && id === 'agent-comfy' ? 'var(--error)' : (active ? 'var(--primary)' : 'var(--card-border)');
+        const cls = active ? 'flow-active' : '';
+        const w = active ? 2.2 : 1.2;
+        return `
+          <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}" class="${cls}" />
+          ${active && label ? `<text x="${lx}" y="${ly}" text-anchor="middle" fill="${col}">${label}</text>` : ''}
+        `;
+      };
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 560 270" class="w-full h-auto">
+          <!-- Edges -->
+          ${edgeLine('agent-router', 130, 135, 195, 135, '路由请求', 162, 126)}
+          ${edgeLine('router-brain', 325, 115, 390, 42, '懒加载/热响', 354, 68)}
+          ${edgeLine('router-ocr', 325, 135, 390, 115, '同框共存', 356, 116)}
+          ${edgeLine('router-heavy', 325, 145, 390, 185, '互斥独占', 356, 178)}
+          ${edgeLine('agent-comfy', 75, 165, 390, 238, 'MCP + /free', 225, 224)}
+
+          <!-- Nodes -->
+          ${nodeBox('agent', 15, 105, 115, 58, 'OpenClaw', 'Agent / 调度入口', 'var(--chart-6)')}
+          ${nodeBox('router', 195, 105, 130, 58, 'llama-swap', '分组 / TTL / 互斥', 'var(--primary)')}
+          ${nodeBox('bge', 195, 25, 130, 50, 'bge-m3 (2.3G)', 'persistent 常驻', 'var(--chart-2)')}
+
+          ${nodeBox('brain', 390, 14, 155, 52, 'Qwen3.5-35B (22.6G)', '甜点大脑 / VLM质检', 'var(--chart-1)')}
+          ${nodeBox('ocr', 390, 82, 155, 52, 'DeepSeek-OCR-2 (9.5G)', '按需同框 / 10m TTL', 'var(--chart-5)')}
+          ${nodeBox('heavy', 390, 150, 155, 52, 'Qwen4-35B / 80B', '重型互斥组 (exclusive)', 'var(--chart-1)')}
+          ${nodeBox('comfy', 390, 214, 155, 50, 'ComfyUI (图/视频)', 'Z-Image / FLUX / Wan', 'var(--chart-4)')}
+        </svg>
+      `;
+    }
+
+    function renderFrame() {
+      const script = SCENARIO_SCRIPTS[simState.mode];
+      const step = script.steps[simState.stepIdx] || script.steps[0];
+      const phys = 59.6;
+      const scaleMax = 66.0; // allows showing OOM overflow > 59.6 cleanly
+      const totalUsed = step.blocks.reduce((acc, b) => acc + b.gb, 0);
+      const avail = phys - totalUsed;
+
+      document.getElementById('stepClock').textContent = `${step.clock} · Step ${simState.stepIdx + 1} / ${script.steps.length}`;
+      document.getElementById('stepTitle').textContent = step.title;
+      const badge = document.getElementById('stepStatusBadge');
+      badge.textContent = step.badge;
+      badge.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold ${step.badgeCls}`;
+
+      // Timeline Pills
+      document.getElementById('timelinePills').innerHTML = script.steps.map((s, idx) => {
+        const cur = idx === simState.stepIdx;
+        return `
+          <button data-idx="${idx}" type="button"
+            class="px-2.5 py-1 rounded-md text-xs font-mono whitespace-nowrap cursor-pointer transition ${cur ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold' : 'bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--card-border)]'}">
+            ${s.clock}
+          </button>
+        `;
+      }).join('');
+      document.querySelectorAll('#timelinePills button').forEach(b => {
+        b.addEventListener('click', () => {
+          simState.stepIdx = parseInt(b.dataset.idx, 10);
+          renderFrame();
+        });
+      });
+
+      // Topology SVG & Narrative
+      renderTopoSvg(step);
+      const nar = document.getElementById('narrativeBox');
+      nar.className = `p-3 rounded-lg border text-xs leading-relaxed space-y-1 ${step.adviceCls}`;
+      nar.innerHTML = `<div><b>步骤解析：</b>${step.narrative}</div>`;
+
+      // Memory Tank Animated Segments
+      const tankOuter = document.getElementById('memTankOuter');
+      tankOuter.className = step.oom ? 'space-y-2 oom-shake' : 'space-y-2';
+
+      document.getElementById('memSegments').innerHTML = step.blocks.map(b => {
+        const w = (b.gb / scaleMax) * 100;
+        return `<div style="width:${w}%; background:${b.color}; border-right: 1px solid var(--background);" title="${b.label}: ${b.gb} GiB" class="mem-seg h-full"></div>`;
+      }).join('');
+
+      document.getElementById('memBlockList').innerHTML = step.blocks.map(b => `
+        <div class="flex items-center justify-between px-2.5 py-1 rounded bg-[var(--content)] border border-[var(--card-border)]">
+          <span class="flex items-center gap-2 text-[var(--foreground)]">
+            <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${b.color}"></span>
+            <span>${b.label}</span>
+          </span>
+          <span class="font-mono font-semibold tabular-nums text-[var(--foreground)]">${b.gb.toFixed(1)} GiB</span>
+        </div>
+      `).join('');
+
+      document.getElementById('memSummaryText').textContent = `${totalUsed.toFixed(1)} / 59.6 GiB`;
+      document.getElementById('kpiUsed').textContent = `${totalUsed.toFixed(1)} GiB`;
+      document.getElementById('kpiUsed').className = `text-sm font-bold font-mono tabular-nums mt-0.5 ${avail < 0 ? 'text-[var(--error)]' : 'text-[var(--foreground)]'}`;
+      document.getElementById('kpiAvail').textContent = avail >= 0 ? `+${avail.toFixed(1)} GiB` : `${avail.toFixed(1)} GiB (OOM)`;
+      document.getElementById('kpiAvail').className = `text-sm font-bold font-mono tabular-nums mt-0.5 ${avail < 0 ? 'text-[var(--error)]' : (avail < 8 ? 'text-[var(--warning)]' : 'text-[var(--success)]')}`;
+      document.getElementById('kpiLatency').textContent = step.latency;
+      document.getElementById('eventLog').textContent = step.log;
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (!simState.playing) return;
+      simState.timer = setInterval(() => {
+        const len = SCENARIO_SCRIPTS[simState.mode].steps.length;
+        simState.stepIdx = (simState.stepIdx + 1) % len;
+        renderFrame();
+      }, simState.intervalMs);
+    }
+
+    function stopTimer() {
+      if (simState.timer) { clearInterval(simState.timer); simState.timer = null; }
+    }
+
+    function syncPlayBtn() {
+      const btn = document.getElementById('btnPlayPause');
+      btn.textContent = simState.playing ? '⏸ 暂停演示' : '▶ 继续播放';
+    }
+
+    document.getElementById('btnPlayPause').addEventListener('click', () => {
+      simState.playing = !simState.playing;
+      syncPlayBtn();
+      if (simState.playing) startTimer(); else stopTimer();
+    });
+    document.getElementById('btnNext').addEventListener('click', () => {
+      const len = SCENARIO_SCRIPTS[simState.mode].steps.length;
+      simState.stepIdx = (simState.stepIdx + 1) % len;
+      renderFrame();
+      if (simState.playing) startTimer();
+    });
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      const len = SCENARIO_SCRIPTS[simState.mode].steps.length;
+      simState.stepIdx = (simState.stepIdx - 1 + len) % len;
+      renderFrame();
+      if (simState.playing) startTimer();
+    });
+    document.getElementById('btnReset').addEventListener('click', () => {
+      simState.stepIdx = 0;
+      simState.playing = true;
+      syncPlayBtn();
+      renderFrame();
+      startTimer();
+    });
+    document.getElementById('speedSelect').addEventListener('change', e => {
+      simState.intervalMs = parseInt(e.target.value, 10);
+      if (simState.playing) startTimer();
+    });
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        simState.mode = btn.dataset.mode;
+        simState.stepIdx = 0;
+        simState.playing = true;
+        syncPlayBtn();
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          b.className = b.dataset.mode === simState.mode
+            ? 'mode-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'mode-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition border border-[var(--border)] text-[var(--muted-foreground)]';
+        });
+        renderFrame();
+        startTimer();
+      });
+    });
+
+    // Boot
+    renderFrame();
+    startTimer();
+  </script>
+</body>
+</html>

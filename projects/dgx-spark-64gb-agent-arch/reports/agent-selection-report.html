@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DGX Spark 64GB Agent 选型推荐与优缺点动画报告</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0b0f17;
+      --content: #111827;
+      --card: #151c2c;
+      --border: #253047;
+      --card-border: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #7dd3fc;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #10b981;
+      --chart-3: #8b5cf6;
+      --chart-4: #f59e0b;
+      --chart-5: #ec4899;
+      --chart-6: #06b6d4;
+    }
+    html.light {
+      color-scheme: light;
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --code-foreground: #0369a1;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #7c3aed;
+      --chart-4: #d97706;
+      --chart-5: #db2777;
+      --chart-6: #0891b2;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background-color: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    svg text { font-size: 12px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; padding: 1px 4px; border-radius: 4px; background: var(--content); color: var(--code-foreground); }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Layout & Spacing */
+    .max-w-7xl { max-width: 80rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-\\[320px\\] { max-width: 320px; }
+    .min-w-\\[540px\\] { min-width: 540px; }
+    .min-w-0 { min-width: 0; }
+    .w-full { width: 100%; }
+    .w-2\\.5 { width: 0.625rem; }
+    .h-1\\.5 { height: 0.375rem; }
+    .h-2\\.5 { height: 0.625rem; }
+    .h-4 { height: 1rem; }
+    .h-6 { height: 1.5rem; }
+    .h-8 { height: 2rem; }
+    .h-full { height: 100%; }
+    .h-auto { height: auto; }
+    .max-h-28 { max-height: 7rem; }
+    .max-h-\\[85vh\\] { max-height: 85vh; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .m-0 { margin: 0; }
+    .ml-1\\.5 { margin-left: 0.375rem; }
+    .mt-0\\.5 { margin-top: 0.125rem; }
+    .mt-1\\.5 { margin-top: 0.375rem; }
+    .p-0 { padding: 0; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .py-0\\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .col-span-5 { grid-column: span 5 / span 5; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-x-4 { column-gap: 1rem; }
+    .gap-y-1 { row-gap: 0.25rem; }
+    .gap-y-2 { row-gap: 0.5rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-3\\.5 > * + * { margin-top: 0.875rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .divide-y > * + * { border-top: 1px solid var(--card-border); }
+    table th, table td { border-color: var(--card-border); }
+
+    .hidden { display: none; }
+    .relative { position: relative; }
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-4 { top: 1rem; }
+    .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .whitespace-pre-wrap { white-space: pre-wrap; }
+    .break-all { word-break: break-all; }
+
+    /* Typography & Surfaces */
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .leading-relaxed { line-height: 1.625; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-sm { border-radius: 0.125rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-collapse { border-collapse: collapse; }
+    .last\\:border-0:last-child { border: 0; }
+    .cursor-pointer { cursor: pointer; }
+    .transition { transition: all 0.15s ease; }
+
+    .bg-\\[var\\(--background\\)\\] { background-color: var(--background); }
+    .bg-\\[var\\(--card\\)\\] { background-color: var(--card); }
+    .bg-\\[var\\(--content\\)\\] { background-color: var(--content); }
+    .bg-\\[var\\(--primary\\)\\] { background-color: var(--primary); }
+    .bg-black\\/50 { background-color: rgba(0, 0, 0, 0.5); }
+    .border-\\[var\\(--border\\)\\] { border-color: var(--border); }
+    .border-\\[var\\(--card-border\\)\\] { border-color: var(--card-border); }
+    .border-\\[var\\(--primary\\)\\] { border-color: var(--primary); }
+    .text-\\[var\\(--foreground\\)\\] { color: var(--foreground); }
+    .text-\\[var\\(--muted-foreground\\)\\] { color: var(--muted-foreground); }
+    .text-\\[var\\(--primary\\)\\] { color: var(--primary); }
+    .text-\\[var\\(--primary-foreground\\)\\] { color: var(--primary-foreground); }
+    .text-\\[var\\(--code-foreground\\)\\] { color: var(--code-foreground); }
+    .text-\\[var\\(--link\\)\\] { color: var(--link); }
+    .text-\\[var\\(--success\\)\\] { color: var(--success); }
+    .text-\\[var\\(--warning\\)\\] { color: var(--warning); }
+    .text-\\[var\\(--error\\)\\] { color: var(--error); }
+    .accent-\\[var\\(--primary\\)\\] { accent-color: var(--primary); }
+    .placeholder\\:text-\\[var\\(--placeholder\\)\\]::placeholder { color: var(--placeholder); }
+    .focus\\:outline-none:focus { outline: none; border-color: var(--primary); }
+    .hover\\:bg-\\[var\\(--content\\)\\]:hover { background-color: var(--content); }
+    .hover\\:text-\\[var\\(--foreground\\)\\]:hover { color: var(--foreground); }
+    .hover\\:border-\\[var\\(--primary\\)\\]:hover { border-color: var(--primary); }
+    .hover\\:border-\\[var\\(--muted-foreground\\)\\]:hover { border-color: var(--muted-foreground); }
+    .hover\\:opacity-90:hover { opacity: 0.9; }
+    .hover\\:underline:hover { text-decoration: underline; }
+
+    .badge-sweet { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent); }
+    .badge-tight { background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent); }
+    .badge-light { background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent); }
+    .badge-nofit { background: color-mix(in srgb, var(--error) 15%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 35%, transparent); }
+    .tint-primary { background: color-mix(in srgb, var(--primary) 10%, transparent); border-color: color-mix(in srgb, var(--primary) 32%, transparent); }
+    .tint-success { background: color-mix(in srgb, var(--success) 10%, transparent); border-color: color-mix(in srgb, var(--success) 32%, transparent); }
+    .tint-warning { background: color-mix(in srgb, var(--warning) 10%, transparent); border-color: color-mix(in srgb, var(--warning) 32%, transparent); }
+    .tint-error { background: color-mix(in srgb, var(--error) 10%, transparent); border-color: color-mix(in srgb, var(--error) 32%, transparent); }
+    .row-selected { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\\:flex { display: flex; }
+      .sm\\:inline { display: inline; }
+      .sm\\:hidden { display: none; }
+      .sm\\:col-span-4 { grid-column: span 4 / span 4; }
+      .sm\\:col-span-6 { grid-column: span 6 / span 6; }
+      .sm\\:flex-row { flex-direction: row; }
+      .sm\\:items-center { align-items: center; }
+      .sm\\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\\:gap-3 { gap: 0.75rem; }
+      .sm\\:p-4 { padding: 1rem; }
+      .sm\\:p-5 { padding: 1.25rem; }
+      .sm\\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\\:w-56 { width: 14rem; }
+      .sm\\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    }
+    @media (min-width: 768px) {
+      .md\\:flex-row { flex-direction: row; }
+      .md\\:items-center { align-items: center; }
+      .md\\:justify-between { justify-content: space-between; }
+      .md\\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .lg\\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+    @media (min-width: 1280px) {
+      .xl\\:block { display: block; }
+      .xl\\:hidden { display: none; }
+      .xl\\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .xl\\:col-span-4 { grid-column: span 4 / span 4; }
+      .xl\\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+    button { background: transparent; border: none; }
+    button.border { border: 1px solid var(--border); }
+    button.bg-\\[var\\(--primary\\)\\] { background-color: var(--primary); }
+
+    .h-3\.5 { height: 0.875rem; }
+    .h-5 { height: 1.25rem; }
+    .rounded-l-md { border-top-left-radius: 0.375rem; border-bottom-left-radius: 0.375rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .border-\[var\(--error\)\] { border-color: var(--error); }
+    .race-bar { transition: width 0.25s linear; }
+    @media (min-width: 1280px) {
+      .xl\:col-span-5 { grid-column: span 5 / span 5; }
+      .xl\:col-span-7 { grid-column: span 7 / span 7; }
+    }
+
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 min-w-0">
+
+    <!-- Hero Summary Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">2026.12 Agent 专项动画报告</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)]">NemoClaw · OpenClaw · OpenHands · Cline · LangGraph · CrewAI · OpenCode</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+            DGX Spark 64GB Agent 选型推荐 · 适配优势与硬伤缺点动画报告
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            用实时动态赛跑、多维雷达对比与物理故障推演，讲透 Spark 64GB（$4,999 / 55 GiB 净内存 / 273 GB/s / ARM64）跑 Agent 的真实战力与短板。
+          </p>
+        </div>
+        <div class="shrink-0">
+          <button id="themeToggleBtn" type="button" onclick="document.documentElement.classList.toggle('light')" class="px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)]">
+            切换明/暗主题
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Executive Verdict Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div class="p-3 rounded-lg border tint-success space-y-1">
+          <div class="text-xs font-semibold text-[var(--success)]">★ 天选首选 Agent</div>
+          <div class="text-sm font-bold text-[var(--foreground)]">NemoClaw (OpenClaw + OpenShell)</div>
+          <div class="text-xs text-[var(--muted-foreground)]">原生沙盒隔离 + vLLM 优化，吃透 Spark 强 Prefill 与大上下文优势</div>
+        </div>
+        <div class="p-3 rounded-lg border tint-primary space-y-1">
+          <div class="text-xs font-semibold text-[var(--primary)]">★ 编码 / 并发首选</div>
+          <div class="text-sm font-bold text-[var(--foreground)]">OpenHands / LangGraph</div>
+          <div class="text-xs text-[var(--muted-foreground)]">异步沙盒修 Bug、多子 Agent 并发批处理把 1 PFLOP FP4 算力吃满</div>
+        </div>
+        <div class="p-3 rounded-lg border tint-warning space-y-1">
+          <div class="text-xs font-semibold text-[var(--warning)]">⚠ 最大硬件短板</div>
+          <div class="text-sm font-bold text-[var(--foreground)]">273 GB/s 带宽墙 + 55 GiB 瓶颈</div>
+          <div class="text-xs text-[var(--muted-foreground)]">严禁配 Dense 70B (仅 5 tok/s)，且卡在 120B 级模型门槛下方</div>
+        </div>
+        <div class="p-3 rounded-lg border tint-error space-y-1">
+          <div class="text-xs font-semibold text-[var(--error)]">⚠ 生态与物理隐忧</div>
+          <div class="text-sm font-bold text-[var(--foreground)]">ARM64 兼容 + 满载散热/噪声</div>
+          <div class="text-xs text-[var(--muted-foreground)]">小机身长跑满载易热降频；部分 x86 RPA/扩展需源码编译或容器适配</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav aria-label="Agent Report Sections" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap no-scrollbar pb-1 border-b border-[var(--border)]">
+      <button data-tab="race" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]">
+        1. 动画演示：5 步 Agent 任务赛跑
+      </button>
+      <button data-tab="matrix" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+        2. 7 大 Agent 选型矩阵与雷达 PK
+      </button>
+      <button data-tab="proscons" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+        3. Spark 适合谁 vs 6 大缺点实景演示
+      </button>
+      <button data-tab="advisor" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+        4. 一分钟硬件 + Agent 决策器
+      </button>
+    </nav>
+
+    <!-- TAB 1: ANIMATED 5-STEP AGENT TASK RACE -->
+    <section id="tab-race" class="tab-panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)]">
+              动画对比：同一 5 轮工具调用 Agent 任务，不同组合为何速度天差地别？
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              揭示 Spark 64GB 的核心物理学：<b>Prefill 极快（吃 FP4 算力）</b> vs <b>Decode 受限于 273 GB/s</b>，以及为何 MoE/MTP 是唯一解。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <select id="raceTaskSelect" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="long_repo">任务 A：64K 仓库排错 + 5 轮终端工具修复 (NemoClaw / OpenHands)</option>
+              <option value="ide_chat">任务 B：8K 上下文 IDE 实时多轮交互修改 (Cline / OpenCode)</option>
+              <option value="multi_agent">任务 C：8 路子 Agent 并发批处理与代码审查 (LangGraph / vLLM)</option>
+            </select>
+            <button id="btnRacePlay" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-90">
+              ⏸ 暂停赛跑
+            </button>
+            <button id="btnRaceReset" type="button" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
+              ↺ 重跑
+            </button>
+          </div>
+        </div>
+
+        <!-- Race Clock & Phase -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs">
+          <span id="raceClock" class="font-mono font-bold text-[var(--primary)] tabular-nums">模拟耗时: 0.0 s</span>
+          <span id="raceTaskDesc" class="text-[var(--muted-foreground)]"></span>
+        </div>
+
+        <!-- 5 Animated Tracks -->
+        <div id="raceTracks" class="space-y-3"></div>
+
+        <!-- Dynamic Insight Banner -->
+        <div id="raceInsight" class="p-3 rounded-lg border tint-primary text-xs leading-relaxed"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 7 AGENT FRAMEWORKS MATRIX & RADAR -->
+    <section id="tab-matrix" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+        <!-- Table + Detail -->
+        <div class="xl:col-span-7 space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+            <div class="p-3 border-b border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-[var(--foreground)]">2026 主流开源 Agent 选型全景矩阵（点击行看详情）</span>
+              <span class="text-xs text-[var(--muted-foreground)]">按 Spark 64GB 契合度分级</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-[var(--content)] border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                    <th class="py-2.5 px-3 font-medium">Agent 框架</th>
+                    <th class="py-2.5 px-2.5 font-medium">Spark 适配</th>
+                    <th class="py-2.5 px-2.5 font-medium">安全沙盒</th>
+                    <th class="py-2.5 px-2.5 font-medium">ARM64 兼容</th>
+                    <th class="py-2.5 px-3 font-medium">最佳本地模型拍档</th>
+                  </tr>
+                </thead>
+                <tbody id="agentTableBody" class="divide-y divide-[var(--card-border)]"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="agentDetailBox" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3"></div>
+        </div>
+
+        <!-- Radar Comparison -->
+        <div class="xl:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">Agent 6 维能力雷达 PK</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">勾选 2–4 个 Agent 对比（侧重安全治理、长文收益、Spark 生态协同）</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-apreset="personal" class="apreset-btn px-2.5 py-1 rounded text-xs border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">常驻安全对比</button>
+            <button data-apreset="coding" class="apreset-btn px-2.5 py-1 rounded text-xs border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">编程 Agent 三强</button>
+            <button data-apreset="backend" class="apreset-btn px-2.5 py-1 rounded text-xs border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">企业后端编排</button>
+          </div>
+          <div id="agentRadarChks" class="flex flex-wrap gap-1.5 p-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)]"></div>
+          <div id="agentRadarSvg" class="w-full flex justify-center"></div>
+          <div id="agentRadarLegend" class="flex flex-wrap justify-center gap-3 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SPARK SUITABILITY VS 6 CONS (WITH INTERACTIVE FAULT ANIMATION) -->
+    <section id="tab-proscons" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left: What Spark 64GB IS Best For -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm sm:text-base font-bold text-[var(--success)]">✅ Spark 64GB 最适合哪类 Agent？</h2>
+          </div>
+          <div id="prosList" class="space-y-2.5 text-xs"></div>
+
+          <!-- Competitive Positioning Table -->
+          <div class="pt-2 space-y-2">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">与竞品硬件跑 Agent 的核心差异（实话对比）</div>
+            <div class="overflow-x-auto border border-[var(--card-border)] rounded-lg text-xs">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-[var(--content)] border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                    <th class="p-2 font-medium">设备</th>
+                    <th class="p-2 font-medium">强项 Agent</th>
+                    <th class="p-2 font-medium">明显劣势</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--card-border)]">
+                  <tr>
+                    <td class="p-2 font-semibold">Spark 64GB ($4,999)</td>
+                    <td class="p-2 text-[var(--success)]">NemoClaw + OpenShell、高并发异步、NVFP4 长文 MoE</td>
+                    <td class="p-2 text-[var(--warning)]">273 GB/s 带宽低；卡在 120B 之下；ARM64 摩擦</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold">RTX 5090 (32GB)</td>
+                    <td class="p-2">Cline / 单人极速编程（1,792 GB/s 极快）</td>
+                    <td class="p-2 text-[var(--error)]">32GB 硬顶，难塞 35B+RAG+OCR 或大并发</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold">Mac Studio Ultra</td>
+                    <td class="p-2">70B+ 单流慢思考（819–1200 GB/s 带宽 3–4 倍）</td>
+                    <td class="p-2 text-[var(--error)]">无 CUDA / NVFP4 / TensorRT / OpenShell 生态</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 6 Cons + Interactive Bottleneck Animation Inspector -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm sm:text-base font-bold text-[var(--error)]">❌ Spark 64GB 跑 Agent 的 6 大真实缺点（点击故障卡片看动态模拟）</h2>
+          </div>
+
+          <div id="consGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+
+          <!-- Interactive Con Visualizer -->
+          <div id="conVisualizer" class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 1-MINUTE DECISION ADVISOR -->
+    <section id="tab-advisor" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+          <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)]">一分钟硬件 & Agent 匹配决策器</h2>
+          <div class="space-y-3 text-xs">
+            <label class="block space-y-1">
+              <span class="font-medium text-[var(--muted-foreground)]">1. 你的核心 Agent 工作模式是什么？</span>
+              <select id="advMode" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="always_on">7×24 私人/企业常驻助理（接聊天软件+文件/工具自动化）</option>
+                <option value="ide_fast">个人 IDE 紧耦合即时写代码（追求打字机级低延迟）</option>
+                <option value="repo_auto">无人值守自动修 Bug / 跑测试 / 多文件重构</option>
+                <option value="media_agent">文/图/视频/OCR 全模态媒体创作工作流</option>
+                <option value="team_api">团队内部 5–20 人共享 / 多子 Agent 高并发服务</option>
+              </select>
+            </label>
+
+            <label class="block space-y-1">
+              <span class="font-medium text-[var(--muted-foreground)]">2. 对数据隐私与沙盒隔离的要求？</span>
+              <select id="advSec" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="strict">严格（涉密代码/内网数据，必须防 Agent 误删和外传）</option>
+                <option value="normal">普通（个人开发机/可控内网）</option>
+              </select>
+            </label>
+
+            <label class="block space-y-1">
+              <span class="font-medium text-[var(--muted-foreground)]">3. 你期望运行的开源模型智商级别？</span>
+              <select id="advModel" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="35b">30B–35B MoE / 27B Dense（如 Qwen4-35B / Nemotron 3.5 / Qwen3.8）</option>
+                <option value="80b">80B MoE（如 Qwen3-Next-80B / Coder-Next）</option>
+                <option value="120b">必须跑 106B–122B+（如 gpt-oss-120b / DeepSeek-V4 / Qwen3.5-122B）</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3" id="advOutput"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Race Animation Data (5-Step Agent Task Simulation)
+    // =========================================================================
+    const RACE_TASKS = {
+      long_repo: {
+        desc: '模拟场景：读取 64K 仓库上下文 → 连续执行 5 轮分析与工具调用（每轮 Prefill ~4K，Decode ~450 tokens，共 2,250 输出 tokens）',
+        tracks: [
+          {
+            id: 'spark_nemo',
+            label: 'Spark 64GB + NemoClaw + Nemotron-3.5 (MoE 3B)',
+            prefillTps: 2800, decodeTps: 95, maxCtx: 512, oom: false, color: 'var(--success)',
+            note: 'Prefill 极快 + MoE 突破带宽墙 (~95 t/s) + OpenShell 零风险沙盒'
+          },
+          {
+            id: 'spark_qwen4',
+            label: 'Spark 64GB + OpenHands + Qwen4-35B-A3B (MoE 3.8B)',
+            prefillTps: 2500, decodeTps: 82, maxCtx: 256, oom: false, color: 'var(--chart-1)',
+            note: '兼顾极高智力与 82 tok/s 流畅速度，64K 仓库游刃有余'
+          },
+          {
+            id: 'spark_q38',
+            label: 'Spark 64GB + Cline + Qwen3.8-27B (Dense + DFlash2)',
+            prefillTps: 2400, decodeTps: 46, maxCtx: 256, oom: false, color: 'var(--chart-3)',
+            note: '靠 DFlash2 投机采样把 Dense 从 15 拔高到 46 tok/s'
+          },
+          {
+            id: 'rtx5090_overflow',
+            label: 'RTX 5090 (32GB) + Qwen4-35B (34G) + 64K 仓库',
+            prefillTps: 4500, decodeTps: 140, maxCtx: 16, oom: true, oomAt: 18, color: 'var(--warning)',
+            note: '虽然算力极强，但 32GB 显存装不下 34G 权重+64K 上下文，被迫 PCIe Offload 或 OOM！'
+          },
+          {
+            id: 'spark_70b',
+            label: 'Spark 64GB + Cline + Llama-3.3-70B (Dense 无 MTP)',
+            prefillTps: 1100, decodeTps: 5.0, maxCtx: 32, oom: false, color: 'var(--error)',
+            note: '反面教材：273 GB/s 带宽下 70B Dense 仅 5 tok/s，5 轮工具思考需 8 分钟以上！'
+          }
+        ],
+        promptTokens: 64000,
+        genTokens: 2250,
+        insight: '<b>核心结论：</b>在 64K+ 长上下文自主 Agent 任务中，<b>Spark 64GB + MoE（如 Nemotron-3.5 / Qwen4-35B）</b>凭借 55 GiB 容量与高 Prefill 吞吐约 <b>50 秒</b>内完成 5 轮闭环；而 32GB 显卡因容量不足受困，70B Dense 则因 273 GB/s 带宽墙慢到不可用（超 500 秒）！'
+      },
+      ide_chat: {
+        desc: '模拟场景：IDE 实时单文件改写（8K 上下文，3 轮快速交互，共输出 1,200 tokens）',
+        tracks: [
+          {
+            id: 'rtx5090_fast',
+            label: 'RTX 5090 (32GB) + Cline + Qwen3-Coder-30B (1,792 GB/s)',
+            prefillTps: 4800, decodeTps: 145, maxCtx: 64, oom: false, color: 'var(--success)',
+            note: '32GB 内小上下文单流极速王者（约 10 秒完工），Spark 在此处完全追不上！'
+          },
+          {
+            id: 'spark_nemo_ide',
+            label: 'Spark 64GB + OpenCode + Nemotron-3.5-Lightning (DSpark)',
+            prefillTps: 2800, decodeTps: 120, maxCtx: 512, oom: false, color: 'var(--chart-1)',
+            note: '靠 MoE + DSpark 投机采样追至 ~12 秒完工，体验接近独立显卡'
+          },
+          {
+            id: 'spark_q3_coder',
+            label: 'Spark 64GB + Cline + Qwen3-Coder-30B-A3B',
+            prefillTps: 2300, decodeTps: 63, maxCtx: 256, oom: false, color: 'var(--chart-3)',
+            note: '约 22 秒完成，满足日常编程交互但不如 5090 脆爽'
+          },
+          {
+            id: 'spark_gemma31_raw',
+            label: 'Spark 64GB + Cline + Gemma 4 31B (无投机采样)',
+            prefillTps: 1800, decodeTps: 18, maxCtx: 128, oom: false, color: 'var(--warning)',
+            note: '稠密模型未开 MTP 明显偏慢（~71 秒），能感到打字机等待感'
+          }
+        ],
+        promptTokens: 8000,
+        genTokens: 1200,
+        insight: '<b>诚实短板揭示：</b>如果只是个人在 VS Code 里用 <b>Cline</b> 跑 8K–16K 小上下文快速改代码，<b>RTX 5090 (1,792 GB/s)</b> 凭借 6.5 倍带宽完胜 Spark；Spark 必须配 <code>Nemotron-3.5</code> 或 MoE 才不至于掉队。'
+      },
+      multi_agent: {
+        desc: '模拟场景：8 路子 Agent 并行批处理（每路 16K 上下文 + 800 输出，总计 6,400 输出 tokens）',
+        tracks: [
+          {
+            id: 'spark_vllm_batch',
+            label: 'Spark 64GB + LangGraph + vLLM Continuous Batching (Qwen3.5-35B)',
+            prefillTps: 3200, decodeTps: 340, maxCtx: 256, oom: false, color: 'var(--success)',
+            note: '8 路并发同时复用权重读取，聚合吞吐飙至 ~340 tok/s，吃满 FP4 算力！'
+          },
+          {
+            id: 'spark_gptoss_batch',
+            label: 'Spark 64GB + OpenHands + gpt-oss-20b (BS=8 实测 271.8 t/s)',
+            prefillTps: 4744, decodeTps: 271.8, maxCtx: 256, oom: false, color: 'var(--chart-1)',
+            note: '仅占 13.5 GB 留下 39+ GiB 纯 KV 池，多子 Agent 零排队'
+          },
+          {
+            id: 'spark_llama_seq',
+            label: 'Spark 64GB + CrewAI + Ollama 单并发串行排队',
+            prefillTps: 1900, decodeTps: 63, maxCtx: 128, oom: false, color: 'var(--warning)',
+            note: '未开启 vLLM 连续批处理，8 个 Agent 只能逐个排队，耗时暴增 4 倍'
+          }
+        ],
+        promptTokens: 128000,
+        genTokens: 6400,
+        insight: '<b>Spark 最被低估的杀手锏：</b>单流只有 273 GB/s，但 <b>8 路子 Agent 并发（如 LangGraph / OpenHands + vLLM）</b>时，一次读权重同时算出 8 路输出，总吞吐突破 <b>270–340+ tok/s</b>，完全发挥出 1 PFLOP FP4 的真正价值！'
+      }
+    };
+
+    // =========================================================================
+    // 2. 7 Agent Frameworks Data
+    // =========================================================================
+    const AGENTS = [
+      {
+        id: 'nemoclaw',
+        name: 'NVIDIA NemoClaw',
+        category: '安全常驻自主 Agent (官方栈)',
+        fitLabel: '★★★★★ 天选首选',
+        fitTier: 'sweet',
+        sandbox: '极强 (OpenShell + Landlock + YAML策略)',
+        arm64: '原生完美 (DGX OS 优化)',
+        bestModel: 'Nemotron-3.5-Lightning / Qwen3.5-35B / Qwen4-35B',
+        scores: { autonomy: 92, security: 99, longctx: 96, sparkFit: 99, coding: 82, ease: 88 },
+        pros: 'NVIDIA 官方为 DGX Spark 量身打造的安全参考栈。用 OpenShell 运行时锁死 OpenClaw 的文件目录（仅允许工作区）和出站网络白名单，同时原生调优本地 vLLM 路由。',
+        cons: '生态较新，部分社区第三方 ClawHub 非标准插件需逐一配置权限策略放行。',
+        when: '任何需要 7×24 运行、读取企业/个人敏感文件并执行自动脚本的 Spark 主力用户。'
+      },
+      {
+        id: 'openclaw',
+        name: 'OpenClaw (原生独立版)',
+        category: '个人全能常驻网关',
+        fitLabel: '★★★★☆ 极佳 (须套沙盒)',
+        fitTier: 'sweet',
+        sandbox: '较弱 (默认宿主机高权限)',
+        arm64: '良好 (Node/Python)',
+        bestModel: 'Qwen3.5-35B + Z-Image-Turbo + DeepSeek-OCR-2',
+        scores: { autonomy: 95, security: 42, longctx: 90, sparkFit: 90, coding: 78, ease: 94 },
+        pros: '支持 25+ 聊天软件（Telegram/Slack/WhatsApp/Discord）、ClawHub 庞大技能库与本地 Markdown 长效记忆，配合 ComfyUI MCP 极适合做全能媒体+日常管家。',
+        cons: '默认直接拥有宿主机读写与执行权限，遇到网页/邮件 Prompt 注入极危险；强烈建议通过 NemoClaw 托管运行！',
+        when: '个人桌面智能中枢，串联日常沟通、本地 RAG 与图像/视频自动化流水线。'
+      },
+      {
+        id: 'openhands',
+        name: 'OpenHands (原 OpenDevin)',
+        category: '自主软件工程沙盒',
+        fitLabel: '★★★★★ 工程首选',
+        fitTier: 'sweet',
+        sandbox: '极强 (独立 Docker 容器 + 终端/浏览器)',
+        arm64: '良好 (注意拉取 multi-arch/arm64 沙盒镜像)',
+        bestModel: 'Qwen4-35B-A3B / Qwen3-Coder-Next / Nemotron-3.5',
+        scores: { autonomy: 94, security: 90, longctx: 95, sparkFit: 92, coding: 98, ease: 78 },
+        pros: '自主读仓、改多文件、跑单元测试、抓浏览器报错闭环最强；极其吃 Spark 的高 Prefill 算力与 55 GiB 长上下文容量，非常适合夜间无人值守修 Issue。',
+        cons: '在 Spark ARM64 上部分项目构建的 Docker 基础镜像如果是 x86_64 专用（如含旧二进制依赖），需开 QEMU 或换 ARM64 镜像。',
+        when: '中大型代码库自动化研发、CI 报错自动修复、端到端功能开发。'
+      },
+      {
+        id: 'langgraph',
+        name: 'LangGraph',
+        category: '确定性状态机后端编排',
+        fitLabel: '★★★★★ 多并发首选',
+        fitTier: 'sweet',
+        sandbox: '可自控 (需自建工具沙盒)',
+        arm64: '极佳 (纯 Python 生态)',
+        bestModel: 'Qwen3.5-35B-A3B / gpt-oss-20b (vLLM 并发)',
+        scores: { autonomy: 86, security: 75, longctx: 92, sparkFit: 94, coding: 80, ease: 64 },
+        pros: '有向循环图精确控制分支与断点回放（Postgres Checkpointing），极易并行派生多个子 Agent 节点去打满 Spark vLLM 的 Continuous Batching 吞吐。',
+        cons: '开发编码门槛高于 CrewAI，需要程序员手写图状态与节点逻辑。',
+        when: '企业内部生产级多 Agent API 服务、高并发文档审批与结构化流水线。'
+      },
+      {
+        id: 'cline',
+        name: 'Cline / Roo Code',
+        category: 'VS Code IDE 编程伙伴',
+        fitLabel: '★★★☆☆ 需配 MoE',
+        fitTier: 'tight',
+        sandbox: '中等 (IDE 工作区 + 人工确认)',
+        arm64: '一般 (通过 Remote SSH 连 Spark)',
+        bestModel: 'Nemotron-3.5-Lightning / Qwen3-Coder-30B-A3B',
+        scores: { autonomy: 80, security: 62, longctx: 82, sparkFit: 72, coding: 92, ease: 96 },
+        pros: 'Plan/Act 模式直观可控，开箱对接本地 vLLM / Ollama；用电脑远程通过 NVIDIA Sync / VS Code Remote 连 Spark 即可开发。',
+        cons: '人眼紧盯实时流式输出时，Spark 273 GB/s 带宽不如 RTX 5090 爽快；且 2026 年初 Cline 曾曝出插件供应链安全事件，涉密环境需严格锁版本。',
+        when: '喜欢在 VS Code 内逐步审批改代码的个人日常开发（务必配 MoE 禁用大 Dense）。'
+      },
+      {
+        id: 'opencode',
+        name: 'OpenCode / Aider',
+        category: '轻量终端 CLI 编程代理',
+        fitLabel: '★★★★☆ 极轻快',
+        fitTier: 'sweet',
+        sandbox: '中等 (受限本地目录 + Git 回滚)',
+        arm64: '极佳',
+        bestModel: 'Qwen3-Coder-30B-A3B / Qwen3.8-27B (DFlash2)',
+        scores: { autonomy: 76, security: 72, longctx: 84, sparkFit: 86, coding: 90, ease: 92 },
+        pros: '开销极小（几乎不占额外内存与 CPU），与 llama.cpp / vLLM 配合纯净稳定，Git diff 自动提交回滚极适合 SSH 远程操作 Spark。',
+        cons: '缺少多渠道消息集成（Telegram/Slack）和复杂多角色状态机持久化能力。',
+        when: 'SSH 连上 Spark 终端直接写代码、跑脚本、轻量重构。'
+      },
+      {
+        id: 'crewai',
+        name: 'CrewAI',
+        category: '声明式多角色团队原型',
+        fitLabel: '★★★☆☆ 快速原型',
+        fitTier: 'tight',
+        sandbox: '较弱 (须外配 Docker 工具)',
+        arm64: '良好 (纯 Python，少量工具依赖需注意)',
+        bestModel: 'gpt-oss-20b / GLM-4.7-Flash / Qwen3.5-35B',
+        scores: { autonomy: 82, security: 58, longctx: 78, sparkFit: 76, coding: 70, ease: 94 },
+        pros: '用几行 Python 定义“研究员 + 撰稿人 + 质检员”角色分工，1 小时就能跑通多智能体协作原型。',
+        cons: '默认串行轮流调用时容易把延迟叠加放大；且框架 Prompt 冗余较多，建议对接 vLLM 并发服务以发挥速度。',
+        when: '快速验证多角色协作点子、内容生成与调研报告自动撰写。'
+      }
+    ];
+
+    // =========================================================================
+    // 3. Spark Pros & 6 Cons Interactive Data
+    // =========================================================================
+    const PROS_LIST = [
+      {
+        title: '1. 异步/长日志自治型 Agent (NemoClaw / OpenHands)',
+        desc: '一次塞入 30K–128K 代码库或网页日志，Spark 的 Blackwell FP4 算力让 Prefill 达到 2,000–3,000+ tok/s，55 GiB 空间稳扛几十轮不 OOM。'
+      },
+      {
+        title: '2. 高安全隔离政企/私有 Agent (OpenShell 沙盒)',
+        desc: '原生 DGX OS + NemoClaw + Landlock 策略隔离，不依赖苹果/第三方翻译层，完全满足代码/财务/法务不出内网的审计要求。'
+      },
+      {
+        title: '3. 多模态全栈同框 Agent (大脑 + 生图 + OCR + 语音)',
+        desc: '55 GiB 可同时塞入 Qwen3.5-35B (18G) + Z-Image (14G) + DeepSeek-OCR-2 (7.5G)，这是 32GB 的 RTX 5090 绝对做不到的。'
+      },
+      {
+        title: '4. 多子 Agent 并发批处理网关 (LangGraph + vLLM)',
+        desc: '8–64 路子 Agent 并发时复用权重读取，聚合吞吐可达 270–1,400+ tok/s，把低带宽单机变成团队级并发引擎。'
+      }
+    ];
+
+    const CONS_DATA = [
+      {
+        id: 'bandwidth',
+        title: '缺点 1：273 GB/s 带宽墙',
+        tag: '致命短板',
+        metric: '仅 RTX 5090 的 15%',
+        summary: '单流 Decode 速度远逊于 RTX 5090 (1,792 GB/s) 和 Mac Studio Ultra (819–1,200 GB/s)。跑 Dense 大模型多轮思考时体验极卡。',
+        vizTitle: '带宽瓶颈实测对比：同样输出 500 tokens 的思考时间',
+        vizType: 'bars',
+        vizData: [
+          { label: 'RTX 5090 (30B MoE · 1792 GB/s)', val: 3.4, max: 100, unit: '3.4s', color: 'var(--success)' },
+          { label: 'Spark 64GB (30B MoE · 273 GB/s)', val: 6.2, max: 100, unit: '6.2s', color: 'var(--chart-1)' },
+          { label: 'Spark 64GB (27B Dense 无 MTP)', val: 33.0, max: 100, unit: '33.0s', color: 'var(--warning)' },
+          { label: 'Spark 64GB (70B Dense · ~5 tok/s)', val: 100.0, max: 100, unit: '100.0s (卡死)', color: 'var(--error)' }
+        ],
+        fix: '规避方法：在 Spark 上跑 Agent <b>只选 3B 激活 MoE</b>（如 Nemotron-3.5 / Qwen4-35B）或<b>开启 DFlash2 MTP</b>，彻底避开无 MTP 的稠密大模型。'
+      },
+      {
+        id: 'cap55',
+        title: '缺点 2：55 GiB 净容量卡在“120B 门外”',
+        tag: '容量尴尬线',
+        metric: '差 8–20 GB 痛失旗舰',
+        summary: '64GB 物理池仅 55 GiB 净可用，恰好把 gpt-oss-120b (63G)、Mistral-Small-4 (71G)、Qwen3.5-122B (75G) 全挡在门外！',
+        vizTitle: '64GB 净可用上限 (55 GiB) vs 主流 120B 旗舰开源模型',
+        vizType: 'bars',
+        vizData: [
+          { label: 'Spark 64GB 净可用上限', val: 55.0, max: 80, unit: '55.0 GiB (红线)', color: 'var(--primary)' },
+          { label: 'Qwen3-Next-80B-A3B (NVFP4)', val: 43.0, max: 80, unit: '43.0 GB (极限塞入)', color: 'var(--success)' },
+          { label: 'gpt-oss-120b (MXFP4)', val: 63.0, max: 80, unit: '63.0 GB (OOM!)', color: 'var(--error)' },
+          { label: 'Mistral-Small-4-119B (NVFP4)', val: 70.8, max: 80, unit: '70.8 GB (OOM!)', color: 'var(--error)' },
+          { label: 'Qwen3.5-122B / Super-120B', val: 75.1, max: 80, unit: '75.1 GB (OOM!)', color: 'var(--error)' }
+        ],
+        fix: '规避方法：单机老实锚定 <b>18–35B MoE + 80B-A3B</b>；若公司刚需 120B 级模型，必须采购 128GB 版或两台 64GB 组 ConnectX-7 集群。'
+      },
+      {
+        id: 'thermal',
+        title: '缺点 3：小机身持续满载散热与噪声',
+        tag: '物理散热/降频',
+        metric: '150mm 体积塞 140W TDP',
+        summary: '巴掌大的桌面盒子长时间跑 7×24 满载 Agent 循环或 QLoRA 微调时，存在风扇噪声显著、热量积聚与早期功率/热降频争议。',
+        vizTitle: '持续 100% 满载下不同形态设备的散热稳态对比',
+        vizType: 'bars',
+        vizData: [
+          { label: 'Spark 64GB 峰值算力保持 (前 5 分钟)', val: 100, max: 100, unit: '100% 满血', color: 'var(--chart-1)' },
+          { label: 'Spark 64GB 连续数小时满载 (高室温/高噪声)', val: 82, max: 100, unit: '风扇高转 / 偶发功率墙波动', color: 'var(--warning)' },
+          { label: '独立全塔风冷/水冷工作站 (RTX 5090)', val: 98, max: 100, unit: '98% (散热冗余大)', color: 'var(--success)' }
+        ],
+        fix: '规避方法：切勿塞进密闭弱风柜；配合 <code>llama-swap</code> 闲置回收（不要让无关模型 24 小时空烧），并保持环境通风与更新最新固件。'
+      },
+      {
+        id: 'arm64',
+        title: '缺点 4：ARM64 (aarch64) 软件栈摩擦',
+        tag: '架构生态坑',
+        metric: '非 x86_64 宿主',
+        summary: '20 核 Arm Grace CPU 虽然兼容主流推理引擎，但不少 Agent 外围工具（冷门轮子、旧版 Docker 沙盒、浏览器 RPA 依赖、企业 VPN/安全插件）只发 x86 包。',
+        vizTitle: '常见 Agent 生态组件在 Spark ARM64 上的适配成本',
+        vizType: 'bars',
+        vizData: [
+          { label: 'NVIDIA 官方栈 (NemoClaw / vLLM / NIM)', val: 98, max: 100, unit: '98% 开箱即用', color: 'var(--success)' },
+          { label: '纯 Python Agent (LangGraph / OpenClaw)', val: 90, max: 100, unit: '90% 顺畅', color: 'var(--chart-1)' },
+          { label: '沙盒容器生态 (OpenHands 自定义镜像)', val: 72, max: 100, unit: '72% (部分需选 arm64 镜像)', color: 'var(--warning)' },
+          { label: '冷门 x86 二进制 RPA / 闭源桌面插件', val: 35, max: 100, unit: '35% (易缺轮子或报错)', color: 'var(--error)' }
+        ],
+        fix: '规避方法：把浏览器/RPA/沙盒业务尽量容器化且指定 <code>linux/arm64</code> 镜像；IDE（VS Code / Cursor）跑在个人 Mac/PC 上，只通过网络连 Spark API。'
+      },
+      {
+        id: 'uma_traps',
+        title: '缺点 5：UMA 内存“水土不服”陷阱多',
+        tag: '运维调优门槛',
+        metric: '3 大隐形死机坑',
+        summary: '默认 vLLM 0.92 会触发内核锁死；ComfyUI 不关 pin-memory 会双倍吃光内存；Sleep Level 1 完全无效，不懂调优极易死机。',
+        vizTitle: 'Spark 64GB 最常见 OOM 踩坑对比（59.6 GiB 物理池）',
+        vizType: 'bars',
+        vizData: [
+          { label: '正确调优 (Headless + eager + util 0.75 + drop_caches)', val: 45, max: 75, unit: '45 GiB 稳跑', color: 'var(--success)' },
+          { label: '默认 vLLM (util=0.92 + 页缓存未清)', val: 62, max: 75, unit: '62 GiB 硬锁死!', color: 'var(--error)' },
+          { label: 'ComfyUI 触发 pinned/mmap 双倍拷贝', val: 69, max: 75, unit: '69 GiB OOM!', color: 'var(--error)' }
+        ],
+        fix: '规避方法：严格套用 <code>--enforce-eager</code>、<code>--gpu-memory-utilization ≤0.75</code>、ComfyUI 防双倍参数、<code>llama-swap</code> 编排及 <code>vm.swappiness=1</code>。'
+      },
+      {
+        id: 'cost_value',
+        title: '缺点 6：$4,999 性价比错配风险',
+        tag: '投资回报评估',
+        metric: '非全能性价比神机',
+        summary: '如果只做单人小模型聊天，买 32GB RTX 5090 更便宜更快；如果纯跑 70B+ 本地慢推理且不需要 CUDA，Mac Studio 带宽是它的 3–4 倍。',
+        vizTitle: '不同需求下 $4,999 投入到 Spark 64GB 的综合匹配度',
+        vizType: 'bars',
+        vizData: [
+          { label: 'CUDA + OpenShell 安全长文 MoE Agent + 多模态同框', val: 95, max: 100, unit: '95% 高度匹配', color: 'var(--success)' },
+          { label: '团队多路并发 API + 轻中量 LoRA 微调实验盒', val: 88, max: 100, unit: '88% 很值', color: 'var(--chart-1)' },
+          { label: '个人单流极速写代码 (8K 上下文)', val: 45, max: 100, unit: '45% (不如买 RTX 5090)', color: 'var(--warning)' },
+          { label: '单机跑 120B–400B 大模型本地推理', val: 15, max: 100, unit: '15% (装不下/不如 Mac 192G+)', color: 'var(--error)' }
+        ],
+        fix: '决策忠告：买 Spark 64GB 买的是 <b>“全栈 CUDA/NVFP4 + >32GB 容量 + ConnectX-7 + OpenShell”</b> 四合一，明确需要这四项再下单！'
+      }
+    ];
+
+    // =========================================================================
+    // State & Tab Switching
+    // =========================================================================
+    let state = {
+      activeTab: 'race',
+      raceTask: 'long_repo',
+      racePlaying: true,
+      raceElapsed: 0,
+      raceTimer: null,
+      selectedAgent: 'nemoclaw',
+      agentRadarIds: ['nemoclaw', 'openclaw', 'openhands'],
+      selectedCon: 'bandwidth'
+    };
+
+    const AGENT_RADAR_DIMS = [
+      { key: 'autonomy', label: '自主能力' },
+      { key: 'security', label: '沙盒安全' },
+      { key: 'longctx', label: '长文收益' },
+      { key: 'sparkFit', label: 'Spark契合' },
+      { key: 'coding', label: '编程专精' },
+      { key: 'ease', label: '上手易用' }
+    ];
+    const RADAR_COLS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-5)'];
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const on = btn.dataset.tab === tabId;
+        btn.className = on
+          ? 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      });
+      if (tabId === 'matrix') {
+        renderAgentTable();
+        renderAgentRadarChks();
+        renderAgentRadar();
+      }
+      if (tabId === 'proscons') renderProsCons();
+      if (tabId === 'advisor') updateAdvisor();
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    // =========================================================================
+    // Tab 1: Animated Race Engine
+    // =========================================================================
+    function getTrackTimeSec(t, task) {
+      return (task.promptTokens / t.prefillTps) + (task.genTokens / t.decodeTps);
+    }
+
+    function renderRace() {
+      const task = RACE_TASKS[state.raceTask];
+      document.getElementById('raceTaskDesc').textContent = task.desc;
+      document.getElementById('raceClock').textContent = `模拟推进时间: ${state.raceElapsed.toFixed(1)} s`;
+
+      // Determine max reasonable finish time (ignoring slow 70b > 120s for race scale)
+      const normalTimes = task.tracks.filter(t => !t.oom && t.decodeTps > 10).map(t => getTrackTimeSec(t, task));
+      const maxCycle = Math.max(...normalTimes, 30) * 1.15;
+
+      const wrap = document.getElementById('raceTracks');
+      wrap.innerHTML = task.tracks.map(t => {
+        const totalSec = getTrackTimeSec(t, task);
+        let pct = Math.min(100, (state.raceElapsed / totalSec) * 100);
+        let statusTag = '';
+        if (t.oom) {
+          if (pct >= t.oomAt) {
+            pct = t.oomAt;
+            statusTag = `<span class="badge-nofit px-2 py-0.5 rounded-full text-xs font-semibold">🔴 在 ${t.oomAt}% 处爆显存 OOM!</span>`;
+          } else {
+            statusTag = `<span class="font-mono text-xs text-[var(--muted-foreground)]">${pct.toFixed(0)}%</span>`;
+          }
+        } else if (pct >= 100) {
+          statusTag = `<span class="badge-sweet px-2 py-0.5 rounded-full text-xs font-semibold">✓ 完成 (${totalSec.toFixed(1)}s)</span>`;
+        } else {
+          const curTok = Math.floor((pct / 100) * task.genTokens);
+          statusTag = `<span class="font-mono text-xs tabular-nums text-[var(--foreground)]">${pct.toFixed(0)}% · ${curTok}/${task.genTokens} tok (${t.decodeTps} t/s)</span>`;
+        }
+
+        return `
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-[var(--foreground)]">${t.label}</span>
+              ${statusTag}
+            </div>
+            <div class="w-full h-5 rounded-md bg-[var(--card)] border border-[var(--border)] overflow-hidden relative">
+              <div class="race-bar h-full rounded-l-md" style="width: ${pct}%; background: ${t.color}; opacity: ${t.oom && pct >= t.oomAt ? 0.45 : 0.88};"></div>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">${t.note}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('raceInsight').innerHTML = task.insight;
+
+      // Loop automatically when all non-crawl tracks finish
+      if (state.raceElapsed >= maxCycle) {
+        state.raceElapsed = 0;
+      }
+    }
+
+    function startRaceLoop() {
+      if (state.raceTimer) clearInterval(state.raceTimer);
+      if (!state.racePlaying) return;
+      state.raceTimer = setInterval(() => {
+        state.raceElapsed += 1.2;
+        renderRace();
+      }, 250);
+    }
+
+    document.getElementById('btnRacePlay').addEventListener('click', () => {
+      state.racePlaying = !state.racePlaying;
+      document.getElementById('btnRacePlay').textContent = state.racePlaying ? '⏸ 暂停赛跑' : '▶ 继续赛跑';
+      if (state.racePlaying) startRaceLoop();
+      else if (state.raceTimer) clearInterval(state.raceTimer);
+    });
+    document.getElementById('btnRaceReset').addEventListener('click', () => {
+      state.raceElapsed = 0;
+      state.racePlaying = true;
+      document.getElementById('btnRacePlay').textContent = '⏸ 暂停赛跑';
+      renderRace();
+      startRaceLoop();
+    });
+    document.getElementById('raceTaskSelect').addEventListener('change', e => {
+      state.raceTask = e.target.value;
+      state.raceElapsed = 0;
+      renderRace();
+    });
+
+    // =========================================================================
+    // Tab 2: Agent Selection Matrix & Radar
+    // =========================================================================
+    function badgeHtml(tier, label) {
+      if (tier === 'sweet') return `<span class="px-2 py-0.5 rounded-full text-xs font-medium badge-sweet whitespace-nowrap">${label}</span>`;
+      if (tier === 'tight') return `<span class="px-2 py-0.5 rounded-full text-xs font-medium badge-tight whitespace-nowrap">${label}</span>`;
+      return `<span class="px-2 py-0.5 rounded-full text-xs font-medium badge-nofit whitespace-nowrap">${label}</span>`;
+    }
+
+    function renderAgentTable() {
+      const tbody = document.getElementById('agentTableBody');
+      tbody.innerHTML = AGENTS.map(a => {
+        const sel = a.id === state.selectedAgent;
+        return `
+          <tr data-aid="${a.id}" class="cursor-pointer transition ${sel ? 'row-selected' : 'hover:bg-[var(--content)]'}">
+            <td class="py-2.5 px-3">
+              <div class="font-semibold text-[var(--foreground)]">${a.name}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${a.category}</div>
+            </td>
+            <td class="py-2.5 px-2.5">${badgeHtml(a.fitTier, a.fitLabel)}</td>
+            <td class="py-2.5 px-2.5 text-[var(--foreground)]">${a.sandbox}</td>
+            <td class="py-2.5 px-2.5 text-[var(--muted-foreground)]">${a.arm64}</td>
+            <td class="py-2.5 px-3 font-medium text-[var(--foreground)]">${a.bestModel}</td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('tr[data-aid]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          state.selectedAgent = tr.dataset.aid;
+          renderAgentTable();
+        });
+      });
+
+      const cur = AGENTS.find(x => x.id === state.selectedAgent) || AGENTS[0];
+      document.getElementById('agentDetailBox').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-[var(--foreground)]">${cur.name}</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">${cur.category} · 推荐拍档：${cur.bestModel}</p>
+          </div>
+          ${badgeHtml(cur.fitTier, cur.fitLabel)}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-lg border tint-success space-y-1">
+            <div class="font-semibold text-[var(--success)]">Spark 上核心优势</div>
+            <div class="text-[var(--foreground)] leading-relaxed">${cur.pros}</div>
+          </div>
+          <div class="p-3 rounded-lg border tint-warning space-y-1">
+            <div class="font-semibold text-[var(--warning)]">使用短板 / 注意事项</div>
+            <div class="text-[var(--foreground)] leading-relaxed">${cur.cons}</div>
+          </div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--foreground)]">
+          <b>何时选用：</b>${cur.when}
+        </div>
+      `;
+    }
+
+    function renderAgentRadarChks() {
+      const box = document.getElementById('agentRadarChks');
+      box.innerHTML = AGENTS.map(a => {
+        const chk = state.agentRadarIds.includes(a.id);
+        return `
+          <label class="inline-flex items-center gap-1 px-2 py-0.5 rounded border cursor-pointer text-xs ${chk ? 'tint-primary text-[var(--foreground)] font-medium' : 'border-[var(--card-border)] text-[var(--muted-foreground)]'}">
+            <input type="checkbox" value="${a.id}" ${chk ? 'checked' : ''} class="aradar-chk accent-[var(--primary)]" />
+            <span>${a.name}</span>
+          </label>
+        `;
+      }).join('');
+      box.querySelectorAll('.aradar-chk').forEach(el => {
+        el.addEventListener('change', () => {
+          const val = el.value;
+          if (el.checked) {
+            if (state.agentRadarIds.length >= 4) state.agentRadarIds.shift();
+            state.agentRadarIds.push(val);
+          } else {
+            if (state.agentRadarIds.length <= 1) { el.checked = true; return; }
+            state.agentRadarIds = state.agentRadarIds.filter(x => x !== val);
+          }
+          renderAgentRadarChks();
+          renderAgentRadar();
+        });
+      });
+    }
+
+    document.querySelectorAll('.apreset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.apreset === 'personal') state.agentRadarIds = ['nemoclaw', 'openclaw', 'cline'];
+        if (btn.dataset.apreset === 'coding') state.agentRadarIds = ['openhands', 'cline', 'opencode'];
+        if (btn.dataset.apreset === 'backend') state.agentRadarIds = ['langgraph', 'crewai', 'nemoclaw'];
+        renderAgentRadarChks();
+        renderAgentRadar();
+      });
+    });
+
+    function renderAgentRadar() {
+      const wrap = document.getElementById('agentRadarSvg');
+      const legend = document.getElementById('agentRadarLegend');
+      const size = 320, cx = 160, cy = 160, rMax = 104, n = AGENT_RADAR_DIMS.length;
+      let bg = '';
+      for (let lv = 0.25; lv <= 1; lv += 0.25) {
+        const pts = [];
+        for (let i = 0; i < n; i++) {
+          const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+          pts.push(`${cx + Math.cos(ang)*rMax*lv},${cy + Math.sin(ang)*rMax*lv}`);
+        }
+        bg += `<polygon points="${pts.join(' ')}" fill="none" stroke="var(--card-border)" stroke-width="1" />`;
+      }
+      let axes = '';
+      for (let i = 0; i < n; i++) {
+        const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const x2 = cx + Math.cos(ang)*rMax, y2 = cy + Math.sin(ang)*rMax;
+        const lx = cx + Math.cos(ang)*(rMax + 24), ly = cy + Math.sin(ang)*(rMax + 18);
+        axes += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="var(--card-border)" stroke-width="1" />`;
+        axes += `<text x="${lx}" y="${ly+4}" text-anchor="middle" fill="var(--muted-foreground)">${AGENT_RADAR_DIMS[i].label}</text>`;
+      }
+      const polys = state.agentRadarIds.map((id, idx) => {
+        const a = AGENTS.find(x => x.id === id);
+        if (!a) return '';
+        const col = RADAR_COLS[idx % RADAR_COLS.length];
+        const pts = AGENT_RADAR_DIMS.map((d, i) => {
+          const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+          const r = (a.scores[d.key] / 100) * rMax;
+          return `${cx + Math.cos(ang)*r},${cy + Math.sin(ang)*r}`;
+        }).join(' ');
+        return `<polygon points="${pts}" fill="${col}" fill-opacity="0.16" stroke="${col}" stroke-width="2" />`;
+      }).join('');
+      wrap.innerHTML = `<svg viewBox="0 0 ${size} ${size}" class="w-full max-w-[320px] h-auto">${bg}${axes}${polys}</svg>`;
+      legend.innerHTML = state.agentRadarIds.map((id, idx) => {
+        const a = AGENTS.find(x => x.id === id);
+        const col = RADAR_COLS[idx % RADAR_COLS.length];
+        return `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${col}"></span><span>${a ? a.name : id}</span></span>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // Tab 3: Pros & 6 Cons Interactive Visualizer
+    // =========================================================================
+    function renderProsCons() {
+      document.getElementById('prosList').innerHTML = PROS_LIST.map(p => `
+        <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">${p.title}</div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${p.desc}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('consGrid').innerHTML = CONS_DATA.map(c => {
+        const active = c.id === state.selectedCon;
+        return `
+          <button data-cid="${c.id}" type="button"
+            class="text-left p-2.5 rounded-lg border transition cursor-pointer ${active ? 'tint-error border-[var(--error)]' : 'bg-[var(--content)] border-[var(--card-border)] hover:border-[var(--muted-foreground)]'}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-semibold text-[var(--foreground)]">${c.title}</span>
+              <span class="text-xs text-[var(--error)] font-medium">${c.tag}</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${c.metric}</div>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('#consGrid button').forEach(b => {
+        b.addEventListener('click', () => { state.selectedCon = b.dataset.cid; renderProsCons(); });
+      });
+
+      const cur = CONS_DATA.find(x => x.id === state.selectedCon) || CONS_DATA[0];
+      const barsHtml = cur.vizData.map(d => {
+        const pct = Math.min(100, (d.val / d.max) * 100);
+        return `
+          <div class="space-y-1 text-xs">
+            <div class="flex justify-between">
+              <span class="text-[var(--foreground)]">${d.label}</span>
+              <span class="font-mono font-semibold tabular-nums" style="color:${d.color}">${d.unit}</span>
+            </div>
+            <div class="w-full h-3.5 rounded bg-[var(--card)] border border-[var(--card-border)] overflow-hidden">
+              <div class="race-bar h-full" style="width: 0%; background: ${d.color};" data-target="${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('conVisualizer').innerHTML = `
+        <div class="space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">${cur.vizTitle}</h3>
+            <span class="badge-nofit px-2 py-0.5 rounded-full text-xs">${cur.tag}</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${cur.summary}</p>
+        </div>
+        <div class="space-y-2 pt-1">${barsHtml}</div>
+        <div class="p-2.5 rounded-lg border tint-success text-xs text-[var(--foreground)] leading-relaxed">
+          ${cur.fix}
+        </div>
+      `;
+
+      // Trigger bar grow animation on next frame
+      requestAnimationFrame(() => {
+        document.querySelectorAll('#conVisualizer .race-bar').forEach(el => {
+          el.style.width = el.dataset.target;
+        });
+      });
+    }
+
+    // =========================================================================
+    // Tab 4: 1-Minute Decision Advisor
+    // =========================================================================
+    function updateAdvisor() {
+      const mode = document.getElementById('advMode').value;
+      const sec = document.getElementById('advSec').value;
+      const mod = document.getElementById('advModel').value;
+
+      let hwVerdict = '✅ 高度推荐购买 / 使用 DGX Spark 64GB', hwCls = 'tint-success', hwTitle = 'Spark 64GB 完全契合您的目标';
+      let agentRec = '', modelRec = '', warningNote = '';
+
+      if (mod === '120b') {
+        hwVerdict = '❌ 不建议买单台 Spark 64GB！', hwCls = 'tint-error', hwTitle = '单台 64GB 装不下 106B–122B+ 模型';
+        agentRec = sec === 'strict' ? 'NemoClaw (OpenClaw + OpenShell)' : 'OpenHands / LangGraph';
+        modelRec = 'gpt-oss-120b (63G) / Qwen3.5-122B (75G) / Mistral-Small-4 (71G)';
+        warningNote = '请直接预算 <b>DGX Spark 128GB 版</b>、<b>双台 64GB ConnectX-7 集群</b>（合并 128GB + 546 GB/s），或选 192GB+ Mac Studio Ultra。';
+      } else if (mode === 'ide_fast' && mod === '35b' && sec === 'normal') {
+        hwVerdict = '⚠ 建议对比 RTX 5090 (32GB) 后再下单', hwCls = 'tint-warning', hwTitle = 'RTX 5090 在此场景响应快 3–6 倍且更便宜';
+        agentRec = 'Cline / OpenCode (轻量极速)';
+        modelRec = 'Spark 端必选 Nemotron-3.5-Lightning (DSpark) 或 Qwen3-Coder-30B-A3B';
+        warningNote = '如果只需要在 8K–16K 上下文下快速补全，RTX 5090 (1,792 GB/s) 比 Spark (273 GB/s) 爽得多；只有在你需要 128K+ 长文、多模态同框或 OpenShell 沙盒时 Spark 才反超。';
+      } else {
+        if (mode === 'always_on') {
+          agentRec = sec === 'strict' ? 'NVIDIA NemoClaw (OpenClaw + OpenShell 沙盒)' : 'OpenClaw (配合 llama-swap 按需编排)';
+          modelRec = mod === '80b' ? 'Qwen3-Next-80B-A3B (独占) + bge-m3' : 'Qwen3.5-35B-A3B + DeepSeek-OCR-2 + Z-Image-Turbo';
+          warningNote = '开启 <code>multi-user.target</code> 无头模式，严禁暴露无沙盒的 OpenClaw 给外网消息通道；用 <code>llama-swap</code> 做闲置 TTL 回收避免热降频与占满内存。';
+        } else if (mode === 'ide_fast') {
+          agentRec = sec === 'strict' ? 'OpenCode / NemoClaw 终端沙盒' : 'Cline / OpenCode (Remote SSH 连 Spark)';
+          modelRec = 'Nemotron-3.5-Lightning-30B-A3B (DSpark 144 tok/s) 或 Qwen3.8-27B + DFlash2';
+          warningNote = '千万别用 70B Dense 模型！IDE 交互最怕单流卡顿，必须上 3B 激活 MoE 或开启 MTP 投机采样。';
+        } else if (mode === 'repo_auto') {
+          agentRec = 'OpenHands (独立 Docker 沙盒) 或 NemoClaw';
+          modelRec = mod === '80b' ? 'Qwen3-Coder-Next (80B-A3B · Q3_K_XL)' : 'Qwen4-35B-A3B (支持看 UI 报错截图) / Nemotron-3.5';
+          warningNote = '注意 Spark 为 <b>ARM64 (aarch64)</b>，OpenHands 测试容器请配置 multi-arch/arm64 镜像；注意重度连续运行时的机箱散热通风。';
+        } else if (mode === 'media_agent') {
+          agentRec = 'OpenClaw / NemoClaw + ComfyUI MCP + llama-swap';
+          modelRec = '日常同框：Qwen3.5-35B + Z-Image-Turbo | 重型电影级串行：Qwen4-35B → FLUX.2 dev → Wan 2.2 A14B';
+          warningNote = '启动 ComfyUI 必加 <code>--disable-async-offload --disable-pinned-memory</code> 防 UMA 双倍内存；重型视频前务必调 <code>/free</code> 与 <code>drop_caches</code>。';
+        } else {
+          agentRec = 'LangGraph + LiteLLM + vLLM Continuous Batching';
+          modelRec = 'Qwen3.5-35B-A3B (18G NVFP4) 或 gpt-oss-20b (13.5G MXFP4)';
+          warningNote = '设 <code>--gpu-memory-utilization 0.75 --kv-cache-dtype fp8</code>；并发路数越多，GB10 算力利用率越高（可突破 270–1400 tok/s）。';
+        }
+      }
+
+      document.getElementById('advOutput').innerHTML = `
+        <div class="p-3.5 rounded-xl border ${hwCls} space-y-1">
+          <div class="text-xs font-bold">${hwVerdict}</div>
+          <div class="text-base font-bold text-[var(--foreground)]">${hwTitle}</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="text-[var(--muted-foreground)] font-medium">首选推荐 Agent 架构</div>
+            <div class="text-sm font-bold text-[var(--primary)]">${agentRec}</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="text-[var(--muted-foreground)] font-medium">最佳本地模型拍档</div>
+            <div class="text-sm font-bold text-[var(--foreground)]">${modelRec}</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--foreground)] leading-relaxed">
+          <b>避坑与注意事项：</b>${warningNote}
+        </div>
+      `;
+    }
+    ['advMode', 'advSec', 'advModel'].forEach(id => document.getElementById(id).addEventListener('change', updateAdvisor));
+
+    // Boot
+    renderRace();
+    startRaceLoop();
+  </script>
+</body>
+</html>
