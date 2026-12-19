@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>全球加息周期研判与全品类资产配置动画报告 v2.0 (2026年12月)</title>
+<title>全球加息周期研判与全品类资产配置动画报告 v3.0 机构深度版 (2026年12月)</title>
 <style>
   :root {
     --bg-base: #070b14;
@@ -703,6 +703,149 @@
     flex-wrap: wrap;
     gap: 10px;
   }
+
+  /* v3.0 Institutional Deep Dive Modules */
+  .v3-grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-bottom: 18px; }
+  .v3-grid-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  @media (max-width: 920px) { .v3-grid-2, .v3-grid-eq { grid-template-columns: 1fr; } }
+
+  .v3-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .v3-card-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .v3-card-sub { font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px; }
+
+  .v3-pill-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+  .v3-pill {
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-bright);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .v3-pill:hover { border-color: var(--cyan); color: #fff; }
+  .v3-pill.active { background: rgba(56, 189, 248, 0.2); border-color: var(--cyan); color: #fff; }
+  .v3-pill.play-btn { background: rgba(245, 158, 11, 0.16); border-color: var(--gold); color: #fcd34d; }
+
+  .curve-svg-box {
+    background: #080f1d;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+  .curve-kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 600px) { .curve-kpi-row { grid-template-columns: 1fr; } }
+  .curve-kpi {
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .curve-kpi-lbl { font-size: 11px; color: var(--text-muted); }
+  .curve-kpi-val { font-size: 17px; font-weight: 800; font-family: var(--font-mono); margin-top: 2px; }
+
+  .dot-dist-bar {
+    display: flex;
+    height: 26px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-bright);
+    margin: 10px 0;
+  }
+  .dot-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  .sov-bar-row {
+    display: grid;
+    grid-template-columns: 98px 1fr 58px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+  }
+  .sov-track {
+    height: 12px;
+    background: #0a1222;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .sov-fill { height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+
+  .cn-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 780px) { .cn-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .cn-kpi {
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .corr-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 4px;
+    font-size: 12px;
+    text-align: center;
+  }
+  .corr-table th {
+    color: var(--text-secondary);
+    font-weight: 700;
+    padding: 6px 4px;
+    font-size: 11.5px;
+  }
+  .corr-cell {
+    border-radius: 6px;
+    padding: 8px 4px;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    color: #fff;
+    transition: background 0.35s ease, transform 0.2s ease;
+  }
+  .corr-cell:hover { transform: scale(1.04); }
+
+  .wall-alert-list { display: grid; gap: 10px; margin-top: 12px; }
+  .wall-alert-item {
+    background: var(--bg-card-alt);
+    border-left: 3px solid var(--crimson);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+  .wall-alert-item.warn { border-left-color: var(--gold); }
+  .wall-alert-item.info { border-left-color: var(--cyan); }
+
 </style>
 </head>
 <body>
@@ -751,7 +894,7 @@
     <div class="brand">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       <span>全球利率周期宏观研判</span>
-      <span class="brand-tag">v2.0 量化增强版</span>
+      <span class="brand-tag">v3.0 机构深度版</span>
     </div>
     <div class="nav-links">
       <a class="nav-btn" href="#sec-clock">1. 周期时钟</a>
@@ -759,7 +902,9 @@
       <a class="nav-btn" href="#sec-history">3. 六轮历史</a>
       <a class="nav-btn" href="#sec-assets">4. 全品类与微观拆解</a>
       <a class="nav-btn" href="#sec-lab">5. 传导沙盘</a>
-      <a class="nav-btn" href="#sec-outlook">6. 2027配置与避坑</a>
+      <a class="nav-btn" href="#sec-outlook">6. 2027配置</a>
+      <a class="nav-btn" href="#sec-curve-cn">7. 曲线与中美极化</a>
+      <a class="nav-btn" href="#sec-wall-corr">8. 到期墙与相关性</a>
     </div>
   </div>
 </nav>
@@ -769,7 +914,7 @@
   <section class="hero">
     <div class="hero-eyebrow">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-      核心研判 v2.0 · 截至 2026年12月18日
+      核心研判 v3.0 机构深度版 · 截至 2026年12月18日
     </div>
     <h1>全球步入“第二浪二次加息”中前期：高实际利率冲击与 K 型信用断层</h1>
     <p class="hero-lead">
@@ -1300,8 +1445,184 @@
     </div>
   </section>
 
-  <footer class="footer-note">
-    <span>数据基准日：2026年12月18日 · v2.0 量化增强版 · 离线零依赖单文件 HTML5 交互报告（无外部 CDN）</span>
+  
+  <!-- ==================== MODULE 07: YIELD CURVE, 2027 FOMC & CHINA-US POLARIZATION ==================== -->
+  <section class="section" id="sec-curve-cn">
+    <div class="section-head">
+      <div class="section-kicker">MODULE 07 · YIELD CURVE &amp; CHINA-US POLARIZATION</div>
+      <h2 class="section-title">美债收益率曲线变形、2027 FOMC 路径与中美利率极化专题</h2>
+      <p class="section-desc">2026年12月美债 2s10s 利差已压缩至 15–22bp（两年最平），市场以 85.8% 概率定价 2027年1月再加息；同期中债 10Y 跌至 1.52% 历史低位，中美 10Y 利差倒挂扩至 -346bp 却呈现人民币汇率稳守 6.71 的宏观悖论。</p>
+    </div>
+
+    <div class="v3-grid-2">
+      <!-- Panel A: Animated Yield Curve Morphing -->
+      <div class="v3-card">
+        <div class="v3-card-title">
+          <span>美债收益率曲线形态演变（2023–2027E）</span>
+          <span class="mono" id="curveSpreadBadge" style="font-size:12px; padding:3px 9px; border-radius:999px; background:rgba(245,158,11,0.16); color:#fcd34d;">2s10s: +20bp</span>
+        </div>
+        <div class="v3-card-sub">点击不同时期切换曲线形态，或一键播放从深度倒挂 → 降息牛陡 → 二次加息熊平的完整演变动画。</div>
+        <div class="v3-pill-bar" id="curveRegimeControls">
+          <button class="v3-pill active" type="button" data-curve="dec2026">2026.12 熊平（当前）</button>
+          <button class="v3-pill" type="button" data-curve="dec2025">2025.12 降息牛陡</button>
+          <button class="v3-pill" type="button" data-curve="oct2023">2023.10 深度倒挂</button>
+          <button class="v3-pill" type="button" data-curve="proj2027">2027E 再倒挂预警</button>
+          <button class="v3-pill play-btn" type="button" id="btnPlayCurve">▶ 播放演变动画</button>
+        </div>
+        <div class="curve-svg-box">
+          <svg id="yieldCurveSvg" viewBox="0 0 560 220" width="100%" height="220" role="img" aria-label="美债收益率曲线形态演变图"></svg>
+        </div>
+        <div class="curve-kpi-row">
+          <div class="curve-kpi">
+            <div class="curve-kpi-lbl">2Y 政策敏感端</div>
+            <div class="curve-kpi-val" id="ck2y" style="color:var(--cyan);">4.78%</div>
+          </div>
+          <div class="curve-kpi">
+            <div class="curve-kpi-lbl">10Y 资产定价锚</div>
+            <div class="curve-kpi-val" id="ck10y" style="color:var(--gold);">4.98%</div>
+          </div>
+          <div class="curve-kpi">
+            <div class="curve-kpi-lbl">曲线形态定性</div>
+            <div class="curve-kpi-val" id="ckShape" style="font-size:13.5px; color:#f8fafc;">二次加息熊平</div>
+          </div>
+        </div>
+        <p id="curveNarrative" style="font-size:12.5px; color:var(--text-secondary); margin-top:10px; line-height:1.6;"></p>
+      </div>
+
+      <!-- Panel B: 2027 FOMC 8-Meeting Path & Dot Plot -->
+      <div class="v3-card">
+        <div class="v3-card-title">
+          <span>2027 FOMC 8次会议路径与点阵分布</span>
+          <span class="mono" style="font-size:11.5px; color:var(--crimson);">1月27日加息概率 85.8%</span>
+        </div>
+        <div class="v3-card-sub">2026年12月9日 SEP 点阵图（18位委员）：17/18 预计 2027 年继续加息，中位数 4.6%（较9月大幅上修）。</div>
+
+        <div style="font-size:12px; color:var(--text-secondary); display:flex; justify-content:space-between;">
+          <span>2027 点阵分布（18位委员）</span>
+          <span class="mono" style="color:var(--gold);">中位数 4.6%</span>
+        </div>
+        <div class="dot-dist-bar">
+          <div class="dot-seg" style="width:50%; background:linear-gradient(90deg,#f59e0b,#d97706);">9人：+2次 (4.50–4.75%)</div>
+          <div class="dot-seg" style="width:44.4%; background:linear-gradient(90deg,#ef4444,#b91c1c);">8人：+3次 (4.75–5.00%)</div>
+          <div class="dot-seg" style="width:5.6%; background:#10b981;" title="1人预计降息">1</div>
+        </div>
+
+        <div class="v3-pill-bar" id="fomcPathControls" style="margin-top:12px;">
+          <button class="v3-pill active" type="button" data-fpath="base">基准：加息2次 (4.625%)</button>
+          <button class="v3-pill" type="button" data-fpath="hawk">鹰派：加息3次 (4.875%)</button>
+          <button class="v3-pill" type="button" data-fpath="pause">滞胀停顿：1月后暂停</button>
+        </div>
+        <div class="curve-svg-box">
+          <svg id="fomcPathSvg" viewBox="0 0 460 175" width="100%" height="175" role="img" aria-label="2027 FOMC 8次会议利率路径阶梯图"></svg>
+        </div>
+        <div id="fomcPathNote" style="font-size:12px; color:var(--text-secondary); line-height:1.55;"></div>
+      </div>
+    </div>
+
+    <!-- Panel C: China-US Polarization & Global 10Y Sovereign Matrix -->
+    <div class="v3-card">
+      <div class="v3-card-title">
+        <span>中美利率极化专题与全球 10Y 主权债收益率谱系（截至 2026年12月18日）</span>
+        <span class="mono" style="font-size:12px; color:var(--emerald);">中美 10Y 利差: -346 bps</span>
+      </div>
+      <div class="v3-card-sub">全球唯一结构性宽松主要央行（PBOC）对垒美联储二次加息：中债牛市创新低、顺差托底人民币汇率、权益估值受外资贴现率压制。</div>
+
+      <div class="cn-kpi-grid">
+        <div class="cn-kpi">
+          <div class="curve-kpi-lbl">中债 10Y / 30Y 收益率</div>
+          <div class="curve-kpi-val" style="color:var(--emerald);">1.52% / 1.98%</div>
+          <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">贴近 1.50% 历史纪录低位（YoY -33bp）</div>
+        </div>
+        <div class="cn-kpi">
+          <div class="curve-kpi-lbl">USD/CNY 汇率悖论</div>
+          <div class="curve-kpi-val" style="color:var(--cyan);">6.7060</div>
+          <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">11月贸易顺差 $117.54B 强力托底</div>
+        </div>
+        <div class="cn-kpi">
+          <div class="curve-kpi-lbl">中国 CPI / LPR 锚</div>
+          <div class="curve-kpi-val" style="color:var(--gold);">0.60% / 3.00%</div>
+          <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">5Y LPR 3.50% · 中央经济工作会议定调适度宽松</div>
+        </div>
+        <div class="cn-kpi">
+          <div class="curve-kpi-lbl">关键事件窗口</div>
+          <div class="curve-kpi-val" style="color:var(--violet); font-size:15px;">2027年1月10日</div>
+          <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">中美贸易休战到期，G20 后正磋商延期</div>
+        </div>
+      </div>
+
+      <div class="v3-grid-eq" style="margin-bottom:0;">
+        <div>
+          <div style="font-size:13px; font-weight:700; color:#e2e8f0; margin-bottom:10px;">全球 12 国 10Y 主权债收益率排序（2026年12月18日）</div>
+          <div id="globalSovBars"></div>
+        </div>
+        <div style="background:var(--bg-card-alt); border:1px solid var(--border); border-radius:10px; padding:14px;">
+          <div style="font-size:13px; font-weight:700; color:#e2e8f0; margin-bottom:8px;">中美极化下的中国资产三维映射</div>
+          <div class="wall-alert-list" style="margin-top:0;">
+            <div class="wall-alert-item info" style="border-left-color:var(--emerald);">
+              <strong>中债与高股息红利（胜率最高）：</strong>10Y 中债（1.52%）与 30Y（1.98%）处于低通胀 + 2027 降准降息预期顺风期；A股红利低波与央国企高股息相对 1.52% 无风险利率的股息溢价处于历史高位。
+            </div>
+            <div class="wall-alert-item warn">
+              <strong>沪深300 (-14.2%) 与恒生指数 (-14.9%)：</strong>内需修复偏缓叠加美债 10Y 4.98% 压制离岸估值分母，港股互联网与高 Beta 成长股对 2027年1月10日贸易休战延期及美债筑顶高度敏感。
+            </div>
+            <div class="wall-alert-item" style="border-left-color:var(--cyan);">
+              <strong>法国 10Y (4.52%) 高于意大利 (4.19%) 的警示：</strong>不仅中美分化，欧元区内部亦因财政赤字定价倒挂；日本 10Y JGB 飙升至 <strong>2.702%</strong>（两年前仅 1.07%），全球“低息锚”仅剩中国与瑞士（0.50%）。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODULE 08: MATURITY WALL & CORRELATION REGIME ==================== -->
+  <section class="section" id="sec-wall-corr">
+    <div class="section-head">
+      <div class="section-kicker">MODULE 08 · REFINANCING WALL &amp; 60/40 REGIME BREAKDOWN</div>
+      <h2 class="section-title">主权利息与企业“到期墙”风险雷达 + 跨资产相关性范式切换</h2>
+      <p class="section-desc">二次加息真正的滞后杀伤力不在 2026 年当下，而在 2028–2029 年集中爆发的垃圾债/杠杆贷款再融资悬崖与突破 1 万亿美元的美国联邦净利息账单；同时高通胀范式已改写股债相关性，传统 60/40 面临结构性失效。</p>
+    </div>
+
+    <div class="v3-grid-eq">
+      <!-- Panel A: Sovereign & Corporate Maturity Wall -->
+      <div class="v3-card">
+        <div class="v3-card-title">
+          <span>美国高收益债与杠杆贷款“到期墙”（2026–2029）</span>
+          <span class="mono" style="font-size:11.5px; color:var(--crimson);">2027–2031 累计 $1.92T</span>
+        </div>
+        <div class="v3-card-sub">数据来源：J.P. Morgan / Moody's / Fitch / CBO（2026年12月更新）。借新还旧已将短期悬崖推后，但 2028–2029 陡增 3.3–4.8 倍。</div>
+        <div class="curve-svg-box">
+          <svg id="maturityWallSvg" viewBox="0 0 480 205" width="100%" height="205" role="img" aria-label="2026至2029年美国高收益债与杠杆贷款到期墙柱状图"></svg>
+        </div>
+        <div class="wall-alert-list">
+          <div class="wall-alert-item">
+            <strong>美国联邦净利息突破 $1.0 万亿（CBO / Fiscal Lab）：</strong>FY2026 净利息占 GDP 达 <strong>3.2%–3.3%</strong>（1940年以来最高），吞噬 FY2026 $1.9T 财政赤字的约 <strong>50%</strong>；若高利率持续，2037 年将升至 GDP 的 5.3%。
+          </div>
+          <div class="wall-alert-item warn">
+            <strong>再融资利率跃升 +100~118bp（Moody's / BofA）：</strong>34% 美国杠杆贷款与 40% 欧洲杠杆贷款于 2028–2029 到期；软件类 CLO 借款人中位杠杆达 <strong>7.3x Debt/EBITDA</strong>，利息覆盖率仅 <strong>1.7x</strong>，构成高息环境下最脆弱一环。
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel B: 6x6 Cross-Asset Correlation Matrix -->
+      <div class="v3-card">
+        <div class="v3-card-title">
+          <span>6×6 跨资产相关性热力图与 60/40 范式切换</span>
+          <span class="mono" id="corrRegimeBadge" style="font-size:11.5px; color:var(--crimson);">股债正相关 +0.55</span>
+        </div>
+        <div class="v3-card-sub">切换宏观通胀范式，观察股债相关性如何从“自动缓冲垫”翻转为“同涨同跌放大器”（区间范式方向基准，结合 VanEck / KKR 2026 研究）。</div>
+        <div class="v3-pill-bar" id="corrRegimeControls">
+          <button class="v3-pill active" type="button" data-corr="highInf">2022–2026 高通胀二次加息（当前）</button>
+          <button class="v3-pill" type="button" data-corr="lowInf">2010–2021 低通胀 QE 旧常态</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="corr-table" id="corrMatrixTable"></table>
+        </div>
+        <div id="corrInsightBox" class="wall-alert-item info" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </section>
+
+<footer class="footer-note">
+    <span>数据基准日：2026年12月18日 · v3.0 机构深度版 · 离线零依赖单文件 HTML5 交互报告（无外部 CDN）</span>
     <span>注：本报告仅供宏观研究与历史规律复盘参考，不构成个性化投资建议。</span>
   </footer>
 </main>
@@ -2102,6 +2423,319 @@
     STATE.riskProfile = btn.getAttribute('data-risk');
     Array.prototype.forEach.call(this.querySelectorAll('button'), function(b) { b.classList.toggle('active', b === btn); });
     renderAllocation();
+  renderYieldCurve();
+  renderFomcPath();
+  renderGlobalSov();
+  renderMaturityWall();
+  renderCorrMatrix();
+  });
+
+
+  // ==================== v3.0 MODULE 07 & 08 DATA & INTERACTION ====================
+  var YIELD_CURVES = {
+    dec2026: {
+      label: '2026.12 二次加息熊平',
+      spread: '+20bp',
+      color: '#f59e0b',
+      pts: [
+        { t: '3M', y: 4.36 }, { t: '1Y', y: 4.70 }, { t: '2Y', y: 4.78 },
+        { t: '5Y', y: 4.78 }, { t: '10Y', y: 4.98 }, { t: '30Y', y: 5.41 }
+      ],
+      note: '2026年12月最新：2Y 年内暴涨 +139bp，远超 10Y（+90bp），2s10s 利差从年初 71bp 急剧压缩至 15–22bp（两年最平）。短端被美联储二次加息钉死，长端受增长放缓预期牵制。'
+    },
+    dec2025: {
+      label: '2025.12 降息牛陡',
+      spread: '+71bp',
+      color: '#10b981',
+      pts: [
+        { t: '3M', y: 3.65 }, { t: '1Y', y: 3.55 }, { t: '2Y', y: 3.45 },
+        { t: '5Y', y: 3.82 }, { t: '10Y', y: 4.16 }, { t: '30Y', y: 4.72 }
+      ],
+      note: '2025年末降息尾声：短端随宽松下行至 3.45%，曲线恢复陡峭正斜率（+71bp），市场彼时普遍误判 2026 年将继续降息，未计入霍尔木兹油价二次冲击。'
+    },
+    oct2023: {
+      label: '2023.10 深度倒挂',
+      spread: '-27bp',
+      color: '#38bdf8',
+      pts: [
+        { t: '3M', y: 5.48 }, { t: '1Y', y: 5.42 }, { t: '2Y', y: 5.07 },
+        { t: '5Y', y: 4.84 }, { t: '10Y', y: 4.80 }, { t: '30Y', y: 4.95 }
+      ],
+      note: '首轮加息峰值期：政策利率 5.25%–5.50% 推动 3M/2Y 显著高于 10Y，曲线深度倒挂，但 AI 资本开支与财政赤字延迟了传统衰退传导。'
+    },
+    proj2027: {
+      label: '2027E 再倒挂预警',
+      spread: '-20bp',
+      color: '#ef4444',
+      pts: [
+        { t: '3M', y: 4.85 }, { t: '1Y', y: 5.05 }, { t: '2Y', y: 5.10 },
+        { t: '5Y', y: 4.95 }, { t: '10Y', y: 4.90 }, { t: '30Y', y: 5.25 }
+      ],
+      note: '2027年压力情景：若美联储按点阵图再加息 2–3 次至 4.75%–5.00%，2Y 将冲破 5.10% 而长端因经济降温回落至 4.90% 下方，触发“二次倒挂”与信贷收缩共振。'
+    }
+  };
+  var curveKeys = ['oct2023', 'dec2025', 'dec2026', 'proj2027'];
+  var activeCurveKey = 'dec2026';
+  var curvePlayTimer = null;
+
+  function renderYieldCurve() {
+    var d = YIELD_CURVES[activeCurveKey];
+    var svg = document.getElementById('yieldCurveSvg');
+    var W = 560, H = 220, padL = 46, padR = 24, padT = 22, padB = 34;
+    var minY = 3.0, maxY = 5.8;
+    function xPos(i) { return padL + (i / (d.pts.length - 1)) * (W - padL - padR); }
+    function yPos(v) { return H - padB - ((v - minY) / (maxY - minY)) * (H - padT - padB); }
+
+    var out = '';
+    [3.5, 4.0, 4.5, 5.0, 5.5].forEach(function(gv) {
+      var gy = yPos(gv);
+      out += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="#1e293b" stroke-dasharray="3,3"/>';
+      out += '<text x="' + (padL - 8) + '" y="' + (gy + 4) + '" text-anchor="end" fill="#8fa3bf" font-size="11" font-family="monospace">' + gv.toFixed(1) + '%</text>';
+    });
+
+    if (activeCurveKey !== 'dec2026') {
+      var refPts = YIELD_CURVES.dec2026.pts.map(function(p, i) { return xPos(i) + ',' + yPos(p.y); }).join(' ');
+      out += '<polyline points="' + refPts + '" fill="none" stroke="rgba(245,158,11,0.32)" stroke-width="2" stroke-dasharray="5,4"/>';
+    }
+
+    var polyPts = d.pts.map(function(p, i) { return xPos(i) + ',' + yPos(p.y); }).join(' ');
+    var areaPts = padL + ',' + (H - padB) + ' ' + polyPts + ' ' + xPos(d.pts.length - 1) + ',' + (H - padB);
+    out += '<polygon points="' + areaPts + '" fill="' + d.color + '" fill-opacity="0.12"/>';
+    out += '<polyline points="' + polyPts + '" fill="none" stroke="' + d.color + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+
+    d.pts.forEach(function(p, i) {
+      var cx = xPos(i), cy = yPos(p.y);
+      out += '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#070b14" stroke="' + d.color + '" stroke-width="2.5"/>';
+      out += '<text x="' + cx + '" y="' + (cy - 10) + '" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700" font-family="monospace">' + p.y.toFixed(2) + '%</text>';
+      out += '<text x="' + cx + '" y="' + (H - 12) + '" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-weight="700">' + p.t + '</text>';
+    });
+
+    svg.innerHTML = out;
+    document.getElementById('curveSpreadBadge').textContent = '2s10s: ' + d.spread;
+    document.getElementById('ck2y').textContent = d.pts[2].y.toFixed(2) + '%';
+    document.getElementById('ck10y').textContent = d.pts[4].y.toFixed(2) + '%';
+    document.getElementById('ckShape').textContent = d.label;
+    document.getElementById('curveNarrative').textContent = d.note;
+  }
+
+  document.getElementById('curveRegimeControls').addEventListener('click', function(e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.id === 'btnPlayCurve') {
+      if (curvePlayTimer) {
+        clearInterval(curvePlayTimer);
+        curvePlayTimer = null;
+        btn.textContent = '▶ 播放演变动画';
+      } else {
+        var idx = 0;
+        btn.textContent = '⏸ 停止播放';
+        var step = function() {
+          activeCurveKey = curveKeys[idx % curveKeys.length];
+          Array.prototype.forEach.call(document.querySelectorAll('#curveRegimeControls button[data-curve]'), function(b) {
+            b.classList.toggle('active', b.getAttribute('data-curve') === activeCurveKey);
+          });
+          renderYieldCurve();
+          idx++;
+        };
+        step();
+        curvePlayTimer = setInterval(step, 1900);
+      }
+      return;
+    }
+    var key = btn.getAttribute('data-curve');
+    if (!key) return;
+    if (curvePlayTimer) {
+      clearInterval(curvePlayTimer);
+      curvePlayTimer = null;
+      document.getElementById('btnPlayCurve').textContent = '▶ 播放演变动画';
+    }
+    activeCurveKey = key;
+    Array.prototype.forEach.call(this.querySelectorAll('button[data-curve]'), function(b) { b.classList.toggle('active', b === btn); });
+    renderYieldCurve();
+  });
+
+  var FOMC_PATHS = {
+    base: {
+      color: '#f59e0b',
+      rates: [4.375, 4.375, 4.625, 4.625, 4.625, 4.625, 4.625, 4.625],
+      note: '基准路径（9/18 委员共识 + 期货隐含）：1月27日加息 25bp（市场定价 85.8%），Q2 再加 25bp 至 4.50%–4.75%（中值 4.625%）后进入高位观察期。'
+    },
+    hawk: {
+      color: '#ef4444',
+      rates: [4.375, 4.625, 4.625, 4.875, 4.875, 4.875, 4.875, 4.875],
+      note: '鹰派路径（8/18 委员预测）：若霍尔木兹油价站稳 $100+ 且核心 PCE 粘滞在 3.5% 以上，上半年连续加息 3 次至 4.75%–5.00%（中值 4.875%）。'
+    },
+    pause: {
+      color: '#10b981',
+      rates: [4.375, 4.375, 4.375, 4.375, 4.375, 4.125, 4.125, 3.875],
+      note: '滞胀转鸽路径（尾部情景）：1月保险式加息 25bp 后，受 NFIB 小企业信心下滑（95.2）与 CCC 利差破 1,500bp 信用事件倒逼，下半年转向预防性降息。'
+    }
+  };
+  var FOMC_MEETINGS = ['1月', '3月', '4月', '6月', '7月', '9月', '10月', '12月'];
+  var activeFpath = 'base';
+
+  function renderFomcPath() {
+    var p = FOMC_PATHS[activeFpath];
+    var svg = document.getElementById('fomcPathSvg');
+    var W = 460, H = 175, padL = 44, padR = 18, padT = 18, padB = 30;
+    var minR = 3.6, maxR = 5.1;
+    function xPos(i) { return padL + (i / (FOMC_MEETINGS.length - 1)) * (W - padL - padR); }
+    function yPos(v) { return H - padB - ((v - minR) / (maxR - minR)) * (H - padT - padB); }
+
+    var out = '';
+    [3.75, 4.125, 4.50, 4.875].forEach(function(gv) {
+      var gy = yPos(gv);
+      out += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="#1e293b" stroke-dasharray="3,3"/>';
+      out += '<text x="' + (padL - 6) + '" y="' + (gy + 4) + '" text-anchor="end" fill="#8fa3bf" font-size="10.5" font-family="monospace">' + gv.toFixed(2) + '%</text>';
+    });
+
+    var baseY = yPos(4.125);
+    out += '<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padR) + '" y2="' + baseY + '" stroke="rgba(56,189,248,0.45)" stroke-dasharray="4,3"/>';
+
+    var dStr = 'M ' + xPos(0) + ' ' + yPos(p.rates[0]);
+    for (var i = 1; i < p.rates.length; i++) {
+      dStr += ' H ' + xPos(i) + ' V ' + yPos(p.rates[i]);
+    }
+    out += '<path d="' + dStr + '" fill="none" stroke="' + p.color + '" stroke-width="3"/>';
+
+    p.rates.forEach(function(r, i) {
+      var cx = xPos(i), cy = yPos(r);
+      out += '<circle cx="' + cx + '" cy="' + cy + '" r="4.5" fill="#070b14" stroke="' + p.color + '" stroke-width="2.2"/>';
+      if (i === 0 || i === p.rates.length - 1 || r !== p.rates[i - 1]) {
+        out += '<text x="' + cx + '" y="' + (cy - 9) + '" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700" font-family="monospace">' + r.toFixed(2) + '%</text>';
+      }
+      out += '<text x="' + cx + '" y="' + (H - 10) + '" text-anchor="middle" fill="#94a3b8" font-size="11">' + FOMC_MEETINGS[i] + '</text>';
+    });
+
+    svg.innerHTML = out;
+    document.getElementById('fomcPathNote').textContent = p.note;
+  }
+
+  document.getElementById('fomcPathControls').addEventListener('click', function(e) {
+    var btn = e.target.closest('button[data-fpath]');
+    if (!btn) return;
+    activeFpath = btn.getAttribute('data-fpath');
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(b) { b.classList.toggle('active', b === btn); });
+    renderFomcPath();
+  });
+
+  var GLOBAL_SOV_10Y = [
+    { name: '巴西 10Y', y: 14.19, color: '#ef4444' },
+    { name: '印度 10Y', y: 7.24, color: '#f97316' },
+    { name: '英国 10Y', y: 5.02, color: '#f59e0b' },
+    { name: '美国 10Y', y: 4.98, color: '#fbbf24' },
+    { name: '澳大利亚 10Y', y: 4.79, color: '#eab308' },
+    { name: '法国 10Y', y: 4.52, color: '#a855f7' },
+    { name: '意大利 10Y', y: 4.19, color: '#8b5cf6' },
+    { name: '加拿大 10Y', y: 3.70, color: '#6366f1' },
+    { name: '德国 10Y', y: 3.18, color: '#3b82f6' },
+    { name: '日本 10Y', y: 2.70, color: '#0ea5e9' },
+    { name: '中国 10Y', y: 1.52, color: '#10b981' },
+    { name: '瑞士 10Y', y: 0.50, color: '#14b8a6' }
+  ];
+
+  function renderGlobalSov() {
+    var maxV = 14.5;
+    document.getElementById('globalSovBars').innerHTML = GLOBAL_SOV_10Y.map(function(s) {
+      var w = Math.max(4, (s.y / maxV) * 100);
+      var highlight = (s.name === '美国 10Y' || s.name === '中国 10Y' || s.name === '日本 10Y') ? 'font-weight:800; color:#fff;' : 'color:#cbd5e1;';
+      return '<div class="sov-bar-row"><span style="' + highlight + '">' + s.name + '</span><div class="sov-track"><div class="sov-fill" style="width:' + w.toFixed(1) + '%; background:' + s.color + ';"></div></div><span class="mono" style="text-align:right; ' + highlight + '">' + s.y.toFixed(2) + '%</span></div>';
+    }).join('');
+  }
+
+  function renderMaturityWall() {
+    var data = [
+      { yr: '2026–2027', val: 104, color: '#38bdf8', tag: '延期缓释' },
+      { yr: '2028', val: 345, color: '#f59e0b', tag: '3.3× 跃升' },
+      { yr: '2029', val: 500, color: '#ef4444', tag: '悬崖峰值' }
+    ];
+    var svg = document.getElementById('maturityWallSvg');
+    var W = 480, H = 205, padL = 52, padR = 24, padT = 26, padB = 36;
+    var maxVal = 560;
+    var out = '';
+    [0, 150, 300, 450].forEach(function(gv) {
+      var gy = H - padB - (gv / maxVal) * (H - padT - padB);
+      out += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="#1e293b" stroke-dasharray="3,3"/>';
+      out += '<text x="' + (padL - 8) + '" y="' + (gy + 4) + '" text-anchor="end" fill="#8fa3bf" font-size="11" font-family="monospace">$' + gv + 'B</text>';
+    });
+    var barW = 86;
+    var gap = (W - padL - padR - barW * data.length) / (data.length + 1);
+    data.forEach(function(d, i) {
+      var bx = padL + gap * (i + 1) + barW * i;
+      var bh = (d.val / maxVal) * (H - padT - padB);
+      var by = H - padB - bh;
+      out += '<rect x="' + bx + '" y="' + by + '" width="' + barW + '" height="' + bh + '" rx="8" fill="' + d.color + '" fill-opacity="0.88"/>';
+      out += '<text x="' + (bx + barW / 2) + '" y="' + (by - 8) + '" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="monospace">$' + d.val + 'B</text>';
+      out += '<text x="' + (bx + barW / 2) + '" y="' + (by + Math.min(20, bh / 2 + 4)) + '" text-anchor="middle" fill="#070b14" font-size="11" font-weight="800">' + d.tag + '</text>';
+      out += '<text x="' + (bx + barW / 2) + '" y="' + (H - 12) + '" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">' + d.yr + '</text>';
+    });
+    svg.innerHTML = out;
+  }
+
+  var CORR_ASSETS = ['美股', '长美债', '原油', '黄金', '美元', 'BTC'];
+  var CORR_REGIMES = {
+    highInf: {
+      badge: '股债正相关 +0.55（60/40 失效）',
+      badgeColor: '#ef4444',
+      matrix: [
+        [ 1.00,  0.55, -0.25,  0.15, -0.45,  0.65],
+        [ 0.55,  1.00, -0.40,  0.35, -0.50,  0.40],
+        [-0.25, -0.40,  1.00,  0.20,  0.25, -0.30],
+        [ 0.15,  0.35,  0.20,  1.00, -0.60,  0.10],
+        [-0.45, -0.50,  0.25, -0.60,  1.00, -0.55],
+        [ 0.65,  0.40, -0.30,  0.10, -0.55,  1.00]
+      ],
+      insight: '<strong>2022–2026 高通胀二次加息范式结论（VanEck / KKR 实证）：</strong>当通胀冲击迫使央行加息时，股债相关性转为显著正相关，传统 60/40 失去分散保护（2022 股债双杀期 60/40 回撤 -16%，加入 10% 商品的 55/35/10 减亏至 -13%，商品当年 +16%）。当前全球公募商品配置仍不足 1%，能源/实物资产与短久期现金仍是核心分散器。'
+    },
+    lowInf: {
+      badge: '股债负相关 -0.45（60/40 黄金期）',
+      badgeColor: '#10b981',
+      matrix: [
+        [ 1.00, -0.45,  0.35,  0.05, -0.20,  0.35],
+        [-0.45,  1.00, -0.25,  0.30,  0.15, -0.10],
+        [ 0.35, -0.25,  1.00,  0.15, -0.35,  0.20],
+        [ 0.05,  0.30,  0.15,  1.00, -0.50,  0.15],
+        [-0.20,  0.15, -0.35, -0.50,  1.00, -0.20],
+        [ 0.35, -0.10,  0.20,  0.15, -0.20,  1.00]
+      ],
+      insight: '<strong>2010–2021 低通胀 QE 旧常态：</strong>增长担忧主导市场而非通胀失控，每次股市回调都触发长端美债大涨（相关性 -0.45），使静态 60/40 组合享有长达 40 年的利率下行顺风。但在 10Y 重回 5% 附近的二次加息周期中，不能再沿用旧范式假设。'
+    }
+  };
+  var activeCorrRegime = 'highInf';
+
+  function corrColor(v) {
+    if (v === 1) return '#1e293b';
+    if (v > 0) {
+      var a = Math.min(0.85, 0.18 + Math.abs(v) * 0.8);
+      return 'rgba(239, 68, 68, ' + a.toFixed(2) + ')';
+    }
+    var b = Math.min(0.85, 0.18 + Math.abs(v) * 0.8);
+    return 'rgba(16, 185, 129, ' + b.toFixed(2) + ')';
+  }
+
+  function renderCorrMatrix() {
+    var reg = CORR_REGIMES[activeCorrRegime];
+    var tbl = document.getElementById('corrMatrixTable');
+    var head = '<thead><tr><th>资产</th>' + CORR_ASSETS.map(function(a) { return '<th>' + a + '</th>'; }).join('') + '</tr></thead>';
+    var body = '<tbody>' + reg.matrix.map(function(row, i) {
+      return '<tr><th style="text-align:left;">' + CORR_ASSETS[i] + '</th>' + row.map(function(v) {
+        var txt = v === 1 ? '1.00' : (v > 0 ? '+' + v.toFixed(2) : v.toFixed(2));
+        return '<td><div class="corr-cell" style="background:' + corrColor(v) + ';">' + txt + '</div></td>';
+      }).join('') + '</tr>';
+    }).join('') + '</tbody>';
+    tbl.innerHTML = head + body;
+    var badge = document.getElementById('corrRegimeBadge');
+    badge.textContent = reg.badge;
+    badge.style.color = reg.badgeColor;
+    document.getElementById('corrInsightBox').innerHTML = reg.insight;
+  }
+
+  document.getElementById('corrRegimeControls').addEventListener('click', function(e) {
+    var btn = e.target.closest('button[data-corr]');
+    if (!btn) return;
+    activeCorrRegime = btn.getAttribute('data-corr');
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(b) { b.classList.toggle('active', b === btn); });
+    renderCorrMatrix();
   });
 
   // Init
