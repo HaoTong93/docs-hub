@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>全球加息周期研判与全品类资产配置动画报告 v3.0 机构深度版 (2026年12月)</title>
+<title>全球加息周期研判与全品类资产配置动画报告 v4.0 深水区终极版 (2026年12月)</title>
 <style>
   :root {
     --bg-base: #070b14;
@@ -846,6 +846,80 @@
   .wall-alert-item.warn { border-left-color: var(--gold); }
   .wall-alert-item.info { border-left-color: var(--cyan); }
 
+
+  /* v4.0 Second-Order Fractures & Forced Pivot Radar */
+  .v4-pillar-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 820px) { .v4-pillar-tabs { grid-template-columns: repeat(2, 1fr); } }
+  .v4-tab {
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text-secondary);
+  }
+  .v4-tab:hover { border-color: var(--cyan); color: #fff; }
+  .v4-tab.active {
+    background: linear-gradient(135deg, rgba(56,189,248,0.18), rgba(15,23,42,0.95));
+    border-color: var(--cyan);
+    color: #fff;
+  }
+  .v4-tab-kicker { font-size: 11px; font-weight: 800; color: var(--gold); font-family: var(--font-mono); }
+  .v4-tab-title { font-size: 14px; font-weight: 800; margin-top: 2px; color: #f8fafc; }
+  .v4-tab-stat { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+
+  .v4-radar-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px;
+    margin-top: 18px;
+  }
+  @media (max-width: 860px) { .v4-radar-grid { grid-template-columns: 1fr; } }
+
+  .v4-trigger-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+  }
+  .v4-trigger-btn:hover { border-color: var(--gold); }
+  .v4-trigger-btn.triggered {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: var(--crimson);
+    color: #fff;
+  }
+  .v4-switch-pill {
+    font-size: 11.5px;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #1e293b;
+    color: #94a3b8;
+    white-space: nowrap;
+  }
+  .v4-trigger-btn.triggered .v4-switch-pill {
+    background: var(--crimson);
+    color: #fff;
+  }
+
 </style>
 </head>
 <body>
@@ -894,17 +968,18 @@
     <div class="brand">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       <span>全球利率周期宏观研判</span>
-      <span class="brand-tag">v3.0 机构深度版</span>
+      <span class="brand-tag">v4.0 深水区终极版</span>
     </div>
     <div class="nav-links">
       <a class="nav-btn" href="#sec-clock">1. 周期时钟</a>
       <a class="nav-btn" href="#sec-cb">2. 11大央行</a>
       <a class="nav-btn" href="#sec-history">3. 六轮历史</a>
-      <a class="nav-btn" href="#sec-assets">4. 全品类与微观拆解</a>
+      <a class="nav-btn" href="#sec-assets">4. 全品类</a>
       <a class="nav-btn" href="#sec-lab">5. 传导沙盘</a>
       <a class="nav-btn" href="#sec-outlook">6. 2027配置</a>
-      <a class="nav-btn" href="#sec-curve-cn">7. 曲线与中美极化</a>
-      <a class="nav-btn" href="#sec-wall-corr">8. 到期墙与相关性</a>
+      <a class="nav-btn" href="#sec-curve-cn">7. 曲线/中美</a>
+      <a class="nav-btn" href="#sec-wall-corr">8. 到期墙</a>
+      <a class="nav-btn" href="#sec-deep-fractures">9. 四维深水区</a>
     </div>
   </div>
 </nav>
@@ -914,7 +989,7 @@
   <section class="hero">
     <div class="hero-eyebrow">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-      核心研判 v3.0 机构深度版 · 截至 2026年12月18日
+      核心研判 v4.0 深水区终极版 · 截至 2026年12月18日
     </div>
     <h1>全球步入“第二浪二次加息”中前期：高实际利率冲击与 K 型信用断层</h1>
     <p class="hero-lead">
@@ -1621,8 +1696,117 @@
     </div>
   </section>
 
+
+  <!-- ==================== MODULE 09: SECOND-ORDER FRACTURES & FORCED PIVOT RADAR ==================== -->
+  <section class="section" id="sec-deep-fractures">
+    <div class="section-head">
+      <div class="section-kicker">MODULE 09 · SECOND-ORDER FRACTURES &amp; 2027 PIVOT RADAR</div>
+      <h2 class="section-title">二阶深水区传导解剖与 2027 上半年“谁先被压断？”触发器雷达</h2>
+      <p class="section-desc">决定 2027 年拐点的并非“是否再加息 25bp”，而是水下正在积累的四条隐性裂痕：美元回购管道（SRF $65B）、私募信贷（6.3% 广义违约）、AI 资本开支换挡与电价通胀溢出、以及日本 2.70% 日债引发的全球长债买盘退潮。</p>
+    </div>
+
+    <div class="v3-card">
+      <div class="v4-pillar-tabs" id="v4PillarTabs">
+        <button class="v4-tab active" type="button" data-pillar="plumbing">
+          <div class="v4-tab-kicker">PILLAR 01 · 资金管道</div>
+          <div class="v4-tab-title">美联储加息+RMP 真相</div>
+          <div class="v4-tab-stat">SRF $650亿 · SOFR反超+13bp</div>
+        </button>
+        <button class="v4-tab" type="button" data-pillar="privateCredit">
+          <div class="v4-tab-kicker">PILLAR 02 · 影子银行</div>
+          <div class="v4-tab-title">私募信贷与 BDC 裂痕</div>
+          <div class="v4-tab-stat">Fitch 6.3% vs 狭义 2.41%</div>
+        </button>
+        <button class="v4-tab" type="button" data-pillar="aiPower">
+          <div class="v4-tab-kicker">PILLAR 03 · AI反噬</div>
+          <div class="v4-tab-title">Capex 换挡与电价通胀</div>
+          <div class="v4-tab-stat">增速 90%→30% · 电价 +6%</div>
+        </button>
+        <button class="v4-tab" type="button" data-pillar="japanFlow">
+          <div class="v4-tab-kicker">PILLAR 04 · 全球锚</div>
+          <div class="v4-tab-title">2.70% 日债与资金回流</div>
+          <div class="v4-tab-stat">Q1 净卖美债 $296亿</div>
+        </button>
+      </div>
+
+      <div class="v3-grid-2" style="margin-bottom:0;">
+        <div class="curve-svg-box" style="margin-bottom:0;">
+          <div id="v4ChartTitle" style="font-size:13px; font-weight:800; color:#e2e8f0; margin-bottom:6px; padding:4px 6px;"></div>
+          <svg id="v4PillarSvg" viewBox="0 0 540 215" width="100%" height="215" role="img" aria-label="二阶深水区实证数据可视化"></svg>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div class="curve-kpi-row" style="grid-template-columns:1fr 1fr;">
+            <div class="curve-kpi">
+              <div class="curve-kpi-lbl" id="v4Kpi1Lbl">关键指标 A</div>
+              <div class="curve-kpi-val" id="v4Kpi1Val" style="color:var(--crimson);">--</div>
+            </div>
+            <div class="curve-kpi">
+              <div class="curve-kpi-lbl" id="v4Kpi2Lbl">关键指标 B</div>
+              <div class="curve-kpi-val" id="v4Kpi2Val" style="color:var(--gold);">--</div>
+            </div>
+          </div>
+          <div class="wall-alert-list" style="margin-top:0;" id="v4PillarPoints"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive 2027 Forced Pivot Trigger Simulator -->
+    <div class="v4-radar-grid">
+      <div class="v3-card">
+        <div class="v3-card-title">
+          <span>2027 Q1–Q2 “被迫转向”压力触发器模拟器</span>
+          <span class="mono" style="font-size:11.5px; color:var(--cyan);">点击切换临界条件</span>
+        </div>
+        <div class="v3-card-sub">勾亮任意 1–4 项临界风险，实时测算美联储在通胀尚未回到 2% 前“被迫提前停加/转松”的压力指数与一阶资产反应。</div>
+        <div id="v4TriggerList">
+          <button class="v4-trigger-btn triggered" type="button" data-trig="plumbing">
+            <div>
+              <div style="font-size:13.5px; font-weight:800;">① 美元回购管道失血</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">SOFR 持续高于 IORB +15bp，或 1 月中旬 RMP 扩至 $300B+/月</div>
+            </div>
+            <span class="v4-switch-pill">已触发 +30</span>
+          </button>
+          <button class="v4-trigger-btn" type="button" data-trig="credit">
+            <div>
+              <div style="font-size:13.5px; font-weight:800;">② 私募信贷与 BDC 赎回潮</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">Fitch 广义违约破 7.5%（现 6.3%），常青基金大面积限赎</div>
+            </div>
+            <span class="v4-switch-pill">未触发</span>
+          </button>
+          <button class="v4-trigger-btn" type="button" data-trig="ai">
+            <div>
+              <div style="font-size:13.5px; font-weight:800;">③ AI Capex 下修叠加电价滞胀</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">AI 资本开支跌破 30% 增速预期且核心 PCE 突破 3.5%</div>
+            </div>
+            <span class="v4-switch-pill">未触发</span>
+          </button>
+          <button class="v4-trigger-btn" type="button" data-trig="japan">
+            <div>
+              <div style="font-size:13.5px; font-weight:800;">④ 日本 10Y 破 3.0% / USDJPY 穿 150</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">日本险资加速撤离美债，引发全球长端利率与套息共振</div>
+            </div>
+            <span class="v4-switch-pill">未触发</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="v3-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="v3-card-title">
+            <span>2027 美联储“被迫转向”压力仪表</span>
+            <span class="mono" id="v4ScoreBadge" style="font-size:13px; color:var(--gold);">30 / 100</span>
+          </div>
+          <div class="curve-svg-box" style="margin-top:8px;">
+            <svg id="v4GaugeSvg" viewBox="0 0 360 155" width="100%" height="155" role="img" aria-label="2027 美联储被迫转向压力仪表盘"></svg>
+          </div>
+        </div>
+        <div id="v4PivotVerdict" class="wall-alert-item warn" style="margin-top:0;"></div>
+      </div>
+    </div>
+  </section>
+
 <footer class="footer-note">
-    <span>数据基准日：2026年12月18日 · v3.0 机构深度版 · 离线零依赖单文件 HTML5 交互报告（无外部 CDN）</span>
+    <span>数据基准日：2026年12月18日 · v4.0 深水区终极版 · 离线零依赖单文件 HTML5 交互报告（无外部 CDN）</span>
     <span>注：本报告仅供宏观研究与历史规律复盘参考，不构成个性化投资建议。</span>
   </footer>
 </main>
@@ -2428,6 +2612,8 @@
   renderGlobalSov();
   renderMaturityWall();
   renderCorrMatrix();
+  renderV4Pillar();
+  renderV4Gauge();
   });
 
 
@@ -2736,6 +2922,175 @@
     activeCorrRegime = btn.getAttribute('data-corr');
     Array.prototype.forEach.call(this.querySelectorAll('button'), function(b) { b.classList.toggle('active', b === btn); });
     renderCorrMatrix();
+  });
+
+
+  // ==================== v4.0 MODULE 09 SECOND-ORDER FRACTURES ====================
+  var V4_PILLARS = {
+    plumbing: {
+      chartTitle: '美联储短债购买 (RMP) 期间比特币走势对比（打破“RMP=QE”错觉）',
+      k1Lbl: '12月初 SRF 紧急提取',
+      k1Val: '$650 亿 (2日纪录)',
+      k2Lbl: 'SOFR - IORB 倒挂',
+      k2Val: '+13 bps (11月底)',
+      bars: [
+        { lbl: '25.12 RMP首启', val: 90.3, disp: '$90.3k', color: '#38bdf8' },
+        { lbl: '26.04 减至$25B', val: 74.2, disp: '$74.2k', color: '#818cf8' },
+        { lbl: '26.08 暂停RMP', val: 63.0, disp: '$63.0k', color: '#f59e0b' },
+        { lbl: '26.12 重启$10B', val: 44.3, disp: '$44.3k (-51%)', color: '#ef4444' }
+      ],
+      maxVal: 105,
+      points: [
+        '<strong>管道缺水而非放水：</strong>12月9日加息后仅 5 天重启 $10B 短债 RMP（+ $12.4B 再投资），主因是 11 月底 SOFR 飙破 IORB +13bp、12 月初一级交易商被迫动用 $65B SRF 救急。',
+        '<strong>政策利率压倒短债补水：</strong>过去一年 RMP 期间比特币反跌 51%，证明沃什时代“决定风险资产定价的是利率方向而非技术性补水”。重点盯防 2027年1月中旬 RMP 是否扩至 $300B+。'
+      ]
+    },
+    privateCredit: {
+      chartTitle: '私募信贷违约率口径撕裂与 BDC 估值落差（2026年Q3–12月）',
+      k1Lbl: 'Fitch 广义违约率',
+      k1Val: '6.3% (历史新高)',
+      k2Lbl: '二级市场转让折价',
+      k2Val: '89% NAV (前91%)',
+      bars: [
+        { lbl: '大企业违约($50M+)', val: 1.7, disp: '1.7%', color: '#10b981' },
+        { lbl: 'Proskauer狭义', val: 2.41, disp: '2.41%', color: '#38bdf8' },
+        { lbl: '中小企业($25-50M)', val: 3.3, disp: '3.3%', color: '#f59e0b' },
+        { lbl: 'Fitch广义(含PIK)', val: 6.3, disp: '6.3%', color: '#ef4444' }
+      ],
+      maxVal: 7.5,
+      points: [
+        '<strong>PIK 实物付息掩盖真实压力：</strong>2025 年直接借贷利息收入中 7.3% 为“借新还息”的 PIK 挂账；Fitch 计入困境 PIK 与展期后的 12M 违约率飙至 6.3%。',
+        '<strong>估值平滑幻觉破裂：</strong>截至 2026年9月底，非上市 BDC 账面回报 +5.3%，但上市 BDC 市场价回报 -4.4%（近 10pp 剪刀差），多家常青基金已出现季度赎回排队超限。'
+      ]
+    },
+    aiPower: {
+      chartTitle: 'AI 资本开支增速换挡 vs 美国电力通胀溢出效应（2026–2027E）',
+      k1Lbl: 'AI Capex 增速换挡',
+      k1Val: '90% → 30% (2027E)',
+      k2Lbl: '数据中心占5年电力增量',
+      k2Val: '~40% (电价 +6%)',
+      bars: [
+        { lbl: '2026 AI Capex增速', val: 90, disp: '~90%', color: '#10b981' },
+        { lbl: '2027E Capex增速', val: 30, disp: '~30%', color: '#f59e0b' },
+        { lbl: '数据中心占电力增量', val: 40, disp: '~40%', color: '#38bdf8' },
+        { lbl: '26-27 电价通胀(悲观)', val: 8, disp: '6%–8%', color: '#ef4444' }
+      ],
+      maxVal: 100,
+      points: [
+        '<strong>免利率引擎减速：</strong>Morningstar 指出 AI 资本开支增速将从 2026 年的近 90% 骤降至 2027 年的约 30%，高利率对非 AI 部门的拖累将更难被掩盖。',
+        '<strong>电价反向锁死高利率：</strong>高盛测算数据中心推高 2026–2027 美国电价 6%（悲观 8%），直接与间接推高 PCE 通胀 +0.20pp / +0.15pp，同时拖累居民消费增速 -0.2pp。'
+      ]
+    },
+    japanFlow: {
+      chartTitle: '日本 10Y 日债三年三级跳与全球无风险利率锚重估',
+      k1Lbl: 'Q1 日本净卖美债',
+      k1Val: '$296 亿 (私部门回流)',
+      k2Lbl: '日本银行超额流动性',
+      k2Val: '¥400万亿+ (无LDI崩盘)',
+      bars: [
+        { lbl: '2024.12 日债10Y', val: 1.07, disp: '1.07%', color: '#38bdf8' },
+        { lbl: '2025.12 日债10Y', val: 2.08, disp: '2.08%', color: '#f59e0b' },
+        { lbl: '2026.12 日债10Y', val: 2.70, disp: '2.702%', color: '#ef4444' },
+        { lbl: '2027E 警戒线', val: 3.00, disp: '3.00%', color: '#a855f7' }
+      ],
+      maxVal: 3.5,
+      points: [
+        '<strong>非英国式闪崩：</strong>日本养老金几乎无杠杆、居民金融资产近国债两倍、银行坐拥超 400 万亿日元超额流动性，短期缺乏 LDI 强制追保连环崩盘机制。',
+        '<strong>长端买盘结构性退潮：</strong>尽管 15 年来首次美日联合干预抬高做空日元成本，但日债升至 2.70% 后，日本机构从全球长债最大边际买家转为净卖家，持续抬升欧美长端期限溢价。'
+      ]
+    }
+  };
+  var activeV4Pillar = 'plumbing';
+
+  function renderV4Pillar() {
+    var p = V4_PILLARS[activeV4Pillar];
+    document.getElementById('v4ChartTitle').textContent = p.chartTitle;
+    document.getElementById('v4Kpi1Lbl').textContent = p.k1Lbl;
+    document.getElementById('v4Kpi1Val').textContent = p.k1Val;
+    document.getElementById('v4Kpi2Lbl').textContent = p.k2Lbl;
+    document.getElementById('v4Kpi2Val').textContent = p.k2Val;
+    document.getElementById('v4PillarPoints').innerHTML = p.points.map(function(txt, idx) {
+      return '<div class="wall-alert-item ' + (idx === 0 ? '' : 'warn') + '">' + txt + '</div>';
+    }).join('');
+
+    var svg = document.getElementById('v4PillarSvg');
+    var W = 540, H = 215, padL = 20, padR = 20, padT = 26, padB = 38;
+    var barW = 84;
+    var gap = (W - padL - padR - barW * p.bars.length) / (p.bars.length + 1);
+    var out = '';
+    out += '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="#334155"/>';
+    p.bars.forEach(function(b, i) {
+      var bx = padL + gap * (i + 1) + barW * i;
+      var bh = Math.max(14, (b.val / p.maxVal) * (H - padT - padB));
+      var by = H - padB - bh;
+      out += '<rect x="' + bx + '" y="' + by + '" width="' + barW + '" height="' + bh + '" rx="8" fill="' + b.color + '" fill-opacity="0.88"/>';
+      out += '<text x="' + (bx + barW / 2) + '" y="' + (by - 8) + '" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="monospace">' + b.disp + '</text>';
+      out += '<text x="' + (bx + barW / 2) + '" y="' + (H - 14) + '" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">' + b.lbl + '</text>';
+    });
+    svg.innerHTML = out;
+  }
+
+  document.getElementById('v4PillarTabs').addEventListener('click', function(e) {
+    var btn = e.target.closest('button[data-pillar]');
+    if (!btn) return;
+    activeV4Pillar = btn.getAttribute('data-pillar');
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(b) { b.classList.toggle('active', b === btn); });
+    renderV4Pillar();
+  });
+
+  // 2027 Forced Pivot Simulator
+  var V4_TRIG_STATE = { plumbing: true, credit: false, ai: false, japan: false };
+  var V4_TRIG_WEIGHTS = { plumbing: 30, credit: 30, ai: 20, japan: 20 };
+
+  function renderV4Gauge() {
+    var score = 0;
+    Object.keys(V4_TRIG_STATE).forEach(function(k) {
+      if (V4_TRIG_STATE[k]) score += V4_TRIG_WEIGHTS[k];
+    });
+    var color = score >= 70 ? '#ef4444' : (score >= 45 ? '#f59e0b' : '#38bdf8');
+    var status = score >= 70 ? '高危：美联储被迫提前转向' : (score >= 45 ? '警戒：局部流动性/信用承压' : '基线：沃什维持鹰派加息');
+
+    document.getElementById('v4ScoreBadge').textContent = score + ' / 100';
+    document.getElementById('v4ScoreBadge').style.color = color;
+
+    var svg = document.getElementById('v4GaugeSvg');
+    var cx = 180, cy = 128, r = 95;
+    var angle = Math.PI * (1 - score / 100);
+    var nx = cx + Math.cos(angle) * (r - 12);
+    var ny = cy - Math.sin(angle) * (r - 12);
+    var out = '';
+    out += '<path d="M 85 128 A 95 95 0 0 1 275 128" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="round"/>';
+    var endX = cx + Math.cos(angle) * r;
+    var endY = cy - Math.sin(angle) * r;
+    out += '<path d="M 85 128 A 95 95 0 0 1 ' + endX.toFixed(1) + ' ' + endY.toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width="18" stroke-linecap="round"/>';
+    out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + nx.toFixed(1) + '" y2="' + ny.toFixed(1) + '" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>';
+    out += '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#f8fafc"/>';
+    out += '<text x="' + cx + '" y="96" text-anchor="middle" fill="' + color + '" font-size="24" font-weight="900" font-family="monospace">' + score + '</text>';
+    out += '<text x="' + cx + '" y="149" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">' + status + '</text>';
+    svg.innerHTML = out;
+
+    var verdict = '';
+    if (score >= 70) {
+      verdict = '<strong>高危转向研判：</strong>多条水下裂痕共振，美联储大概率在通胀未回 2% 前被迫暂停加息并扩大流动性注入。<strong>一阶交易：</strong>立刻切换至 2Y 短债做多 + 黄金左侧加仓，规避低评级信用与高估值成长股。';
+    } else if (score >= 45) {
+      verdict = '<strong>警戒震荡研判：</strong>水下压力已开始向公开市场外溢，资产波动率急剧放大。<strong>一阶交易：</strong>压缩高收益债与中小盘敞口，保持 30%+ 美元短债/现金与能源对冲，静待 1 月中旬 RMP 与 FOMC 信号。';
+    } else {
+      verdict = '<strong>当前基线研判：</strong>仅回购管道出现局部预警，尚未动摇美联储抗通胀决心（1 月加息概率 85.8%）。<strong>一阶交易：</strong>维持“高息短债/现金 + 能源/电力实物资产 + 严避低评级浮息信用”防守阵型。';
+    }
+    var box = document.getElementById('v4PivotVerdict');
+    box.innerHTML = verdict;
+    box.className = 'wall-alert-item ' + (score >= 70 ? '' : (score >= 45 ? 'warn' : 'info'));
+  }
+
+  document.getElementById('v4TriggerList').addEventListener('click', function(e) {
+    var btn = e.target.closest('button[data-trig]');
+    if (!btn) return;
+    var k = btn.getAttribute('data-trig');
+    V4_TRIG_STATE[k] = !V4_TRIG_STATE[k];
+    btn.classList.toggle('triggered', V4_TRIG_STATE[k]);
+    var pill = btn.querySelector('.v4-switch-pill');
+    if (pill) pill.textContent = V4_TRIG_STATE[k] ? ('已触发 +' + V4_TRIG_WEIGHTS[k]) : '未触发';
+    renderV4Gauge();
   });
 
   // Init
