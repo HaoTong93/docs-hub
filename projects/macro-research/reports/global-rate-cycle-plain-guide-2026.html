@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一文看懂2026全球加息：普通人的钱袋子怎么放？（通俗动画版）</title>
+<style>
+  :root {
+    --bg-page: #faf8f5;
+    --bg-card: #ffffff;
+    --bg-warm: #fef9ef;
+    --bg-soft: #f1f5f9;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --amber: #d97706;
+    --amber-bg: #fef3c7;
+    --teal: #0f766e;
+    --teal-bg: #ccfbf1;
+    --rose: #e11d48;
+    --rose-bg: #ffe4e6;
+    --blue: #2563eb;
+    --blue-bg: #dbeafe;
+    --violet: #7c3aed;
+    --violet-bg: #ede9fe;
+    --radius: 18px;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg-page);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Sticky Top Bar */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 248, 245, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .top-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  .brand-pill {
+    background: var(--amber-bg);
+    color: #92400e;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    text-decoration: none;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+  }
+  .nav-link:hover { background: var(--bg-soft); color: var(--blue); }
+
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 64px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #fffbeb 0%, #ffffff 55%, #f0fdfa 100%);
+    border: 1px solid #fde68a;
+    border-radius: 24px;
+    padding: 34px 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 3.6vw, 36px);
+    line-height: 1.28;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .hero-lead {
+    font-size: 16px;
+    color: var(--ink-2);
+    max-width: 820px;
+    margin-bottom: 22px;
+  }
+  .hero-lead strong { color: var(--ink); background: linear-gradient(transparent 62%, #fde68a 62%); padding: 0 2px; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .summary-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .summary-grid { grid-template-columns: 1fr; } }
+
+  .sum-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .sum-icon { font-size: 22px; margin-bottom: 6px; }
+  .sum-title { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .sum-big { font-size: 20px; font-weight: 900; margin: 4px 0; font-family: var(--font-mono); }
+  .sum-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+
+  /* Section Headers */
+  .sec { margin-top: 38px; scroll-margin-top: 76px; }
+  .sec-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--blue);
+    background: var(--blue-bg);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .sec h2 {
+    font-size: clamp(20px, 2.8vw, 27px);
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .sec-sub { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Pill Buttons */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .pill-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 15px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .pill-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .pill-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* Module 1: Faucet Pool Canvas */
+  .pool-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+  @media (max-width: 860px) { .pool-layout { grid-template-columns: 1fr; } }
+  .canvas-frame {
+    background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    min-height: 310px;
+  }
+  #poolCanvas { width: 100%; height: 310px; display: block; }
+  .pool-explain {
+    background: var(--bg-warm);
+    border: 1px solid #fde68a;
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pool-explain h3 { font-size: 17px; font-weight: 900; color: #92400e; }
+  .pool-point {
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 12px;
+    border: 1px solid #fde68a;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+
+  /* Module 2: Asset Cards */
+  .asset-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .asset-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .asset-grid { grid-template-columns: 1fr; } }
+
+  .asset-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .asset-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09); }
+  .asset-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .asset-name { font-size: 16px; font-weight: 900; }
+  .asset-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+  }
+  .badge-up { background: var(--teal-bg); color: #115e59; }
+  .badge-down { background: var(--rose-bg); color: #9f1239; }
+  .badge-safe { background: var(--blue-bg); color: #1e40af; }
+  .asset-price { font-size: 13px; color: var(--muted); font-family: var(--font-mono); }
+  .asset-why { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+  .asset-tip {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Module 3: History Stories */
+  .story-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 820px) { .story-grid { grid-template-columns: repeat(2, 1fr); } }
+  .story-tab {
+    background: var(--bg-soft);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .story-tab:hover { background: #e2e8f0; }
+  .story-tab.active { background: #fff; border-color: var(--amber); box-shadow: 0 4px 14px rgba(217, 119, 6, 0.14); }
+  .story-yr { font-size: 12px; font-weight: 800; color: var(--amber); font-family: var(--font-mono); }
+  .story-name { font-size: 15px; font-weight: 900; color: var(--ink); margin-top: 2px; }
+  .story-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .story-detail {
+    background: var(--bg-warm);
+    border: 1px solid #fde68a;
+    border-radius: 16px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 780px) { .story-detail { grid-template-columns: 1fr; } }
+  .story-col {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 1px solid #fef3c7;
+  }
+  .story-col-lbl { font-size: 12px; font-weight: 800; color: var(--amber); margin-bottom: 6px; }
+  .story-col-txt { font-size: 13.5px; color: var(--ink-2); line-height: 1.65; }
+
+  /* Module 4: Family Wallet Simulator */
+  .sim-layout {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 22px;
+  }
+  @media (max-width: 860px) { .sim-layout { grid-template-columns: 1fr; } }
+
+  .slider-box { margin-bottom: 18px; }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .slider-val { font-size: 20px; color: var(--blue); font-family: var(--font-mono); }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--blue);
+    cursor: pointer;
+    height: 8px;
+  }
+
+  .alloc-bar-row {
+    margin-bottom: 12px;
+  }
+  .alloc-bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .alloc-track {
+    height: 14px;
+    background: var(--bg-soft);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .alloc-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+  .advice-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  @media (max-width: 560px) { .advice-pair { grid-template-columns: 1fr; } }
+  .advice-do {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #065f46;
+  }
+  .advice-dont {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #9f1239;
+  }
+
+  /* Module 5: Signals & Checklist */
+  .sig-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 720px) { .sig-grid { grid-template-columns: 1fr; } }
+  .sig-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .sig-light {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .light-red { background: var(--rose); box-shadow: 0 0 0 5px var(--rose-bg); }
+  .light-amber { background: var(--amber); box-shadow: 0 0 0 5px var(--amber-bg); }
+  .light-blue { background: var(--blue); box-shadow: 0 0 0 5px var(--blue-bg); }
+
+  .avoid-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 780px) { .avoid-grid { grid-template-columns: 1fr; } }
+  .avoid-card {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+  .avoid-card h4 { font-size: 15px; font-weight: 900; color: #9f1239; margin-bottom: 6px; }
+  .avoid-card p { font-size: 13.5px; color: #4c0519; line-height: 1.6; }
+
+  .footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-inner">
+    <div class="brand">
+      <span>💡 2026 全球加息白话指南</span>
+      <span class="brand-pill">普通人也能秒懂</span>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link" href="#s-pool">1. 水龙头动画</a>
+      <a class="nav-link" href="#s-wallet">2. 钱袋子红黑榜</a>
+      <a class="nav-link" href="#s-history">3. 历史故事</a>
+      <a class="nav-link" href="#s-sim">4. 家庭配置器</a>
+      <a class="nav-link" href="#s-signals">5. 盯盘与避坑</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">📅 数据截至 2026年12月18日 · 零专业术语 · 5分钟看懂大势</div>
+    <h1>一句话看懂现在：全球刚准备松油门，油价又逼着央行“二次踩刹车”</h1>
+    <p class="hero-lead">
+      本来大家以为加息早就结束了，结果 2026 年中东局势把国际油价推涨了近 <strong>50%</strong>（约 $90/桶），再加上全球科技巨头砸 <strong>1 万亿美元</strong>建 AI 数据中心，物价又压不住了。于是欧美日被迫开启 70 年罕见的<strong>“二次加息”</strong>；而唯独中国反着来，正处于<strong>降息放水</strong>通道。对普通人来说，这意味着：<strong>借钱更贵、存美元吃息更香、乱加杠杆最容易爆雷。</strong>
+    </p>
+
+    <div class="summary-grid">
+      <div class="sum-card">
+        <div class="sum-icon">🇺🇸</div>
+        <div class="sum-title">美国：重新拧紧水龙头</div>
+        <div class="sum-big" style="color:var(--rose);">4.00%–4.25%</div>
+        <div class="sum-desc">12月刚加息，市场认为 2027年1月再加的概率高达 85.8%，美国 30年房贷飙至 7.15%。</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-icon">🇪🇺🇯🇵</div>
+        <div class="sum-title">欧日：今年连加 3 次</div>
+        <div class="sum-big" style="color:var(--amber);">2.75% / 1.50%</div>
+        <div class="sum-desc">欧洲与日本今年各加息 3 次，日本利率创 31 年新高，全球“免费便宜钱”时代彻底结束。</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-icon">🇨🇳</div>
+        <div class="sum-title">中国：唯一反向宽松</div>
+        <div class="sum-big" style="color:var(--teal);">LPR 3.0% / 3.5%</div>
+        <div class="sum-desc">物价温和（0.6%），10年国债利率降到 1.52% 历史新低，存款利息变薄，但人民币稳在 6.71。</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-icon">🛢️</div>
+        <div class="sum-title">核心导火索：高油价</div>
+        <div class="sum-big" style="color:var(--blue);">$90.48 / 桶</div>
+        <div class="sum-desc">霍尔木兹海峡风险令油价同比大涨 49.6%，只要油价不下台阶，海外高利率就难回头。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: FAUCET ANIMATION -->
+  <section class="sec" id="s-pool">
+    <div class="sec-tag">第 1 步 · 动画秒懂原理</div>
+    <h2>用“冷热水龙头”看懂全球资金现在怎么流</h2>
+    <p class="sec-sub">把全球金融市场想象成一个大水池：央行利率就是“水龙头”，油价就是池底的“加热棒”。点击下方 3 个情景，看水位和资产如何浮沉。</p>
+
+    <div class="card">
+      <div class="pill-row" id="poolControls">
+        <button class="pill-btn active" type="button" data-mode="now">🔥 现在（2026.12 二次加息）</button>
+        <button class="pill-btn" type="button" data-mode="hikeMore">🧊 压力情景（2027 再猛加）</button>
+        <button class="pill-btn" type="button" data-mode="coolDown">🌱 转机情景（油价熄火停加）</button>
+      </div>
+
+      <div class="pool-layout">
+        <div class="canvas-frame">
+          <canvas id="poolCanvas"></canvas>
+        </div>
+        <div class="pool-explain">
+          <div>
+            <h3 id="poolTitle">现在：水龙头拧紧，池底还在烧水</h3>
+            <p id="poolLead" style="font-size:13.5px; color:var(--ink-2); margin-top:6px;"></p>
+          </div>
+          <div class="pool-point" id="poolP1"></div>
+          <div class="pool-point" id="poolP2"></div>
+          <div class="pool-point" id="poolP3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: WALLET WINNERS & LOSERS -->
+  <section class="sec" id="s-wallet">
+    <div class="sec-tag">第 2 步 · 2026 全品类红黑榜</div>
+    <h2>普通人常买的 9 类资产，今年为什么冰火两重天？</h2>
+    <p class="sec-sub">所有涨跌幅均为截至 2026年12月18日 的真实市场表现。点击分类按钮，一眼看清谁吃肉、谁挨打、谁最稳。</p>
+
+    <div class="pill-row" id="assetFilters">
+      <button class="pill-btn active" type="button" data-cat="all">全部 9 类</button>
+      <button class="pill-btn" type="button" data-cat="win">📈 今年赚翻了</button>
+      <button class="pill-btn" type="button" data-cat="safe">🛡️ 稳健避风港</button>
+      <button class="pill-btn" type="button" data-cat="lose">📉 今年挨打了</button>
+    </div>
+
+    <div class="asset-grid" id="assetGrid"></div>
+  </section>
+
+  <!-- SECTION 3: HISTORY STORIES -->
+  <section class="sec" id="s-history">
+    <div class="sec-tag">第 3 步 · 以史为鉴</div>
+    <h2>太阳底下没有新鲜事：4 个历史故事告诉你接下来怎么走</h2>
+    <p class="sec-sub">过去 50 年全球遇到过类似的“油价反弹+二次加息”和“日本加息”风暴。点击任意故事，看历史给普通人的三条铁律。</p>
+
+    <div class="story-grid" id="storyTabs">
+      <button class="story-tab active" type="button" data-story="s1979">
+        <div class="story-yr">1973–1981 · 最像今天</div>
+        <div class="story-name">石油危机“二次加息”</div>
+        <div class="story-sub">降息太早→通胀卷土重来</div>
+      </button>
+      <button class="story-tab" type="button" data-story="s1994">
+        <div class="story-yr">1994–1995 · 软着陆范本</div>
+        <div class="story-name">突袭加息与债市震荡</div>
+        <div class="story-sub">长债先跌→科技股后暴涨</div>
+      </button>
+      <button class="story-tab" type="button" data-story="s2006">
+        <div class="story-yr">2004–2007 · 滞后雷区</div>
+        <div class="story-name">高息拖垮借钱大户</div>
+        <div class="story-sub">当下没事→2年后集中暴雷</div>
+      </button>
+      <button class="story-tab" type="button" data-story="s2024jp">
+        <div class="story-yr">2024.8 · 日本警示</div>
+        <div class="story-name">日元加息引发全球踩踏</div>
+        <div class="story-sub">便宜日元消失→高杠杆急跌</div>
+      </button>
+    </div>
+
+    <div class="story-detail" id="storyDetail"></div>
+  </section>
+
+  <!-- SECTION 4: FAMILY WALLET SIMULATOR -->
+  <section class="sec" id="s-sim">
+    <div class="sec-tag">第 4 步 · 家庭钱包模拟器</div>
+    <h2>手里的钱怎么放？拖动滑块生成你的 2027 备选方案</h2>
+    <p class="sec-sub">不讲复杂公式，直接按你的资金量、胆量大小和对明年形势的判断，算出一份直观的分散思路（仅供理财科普参考，不构成具体投资建议）。</p>
+
+    <div class="card">
+      <div class="sim-layout">
+        <div>
+          <div class="slider-box">
+            <div class="slider-head">
+              <span>💰 可投资闲钱金额</span>
+              <span class="slider-val" id="amtDisplay">50 万元</span>
+            </div>
+            <input type="range" id="amtSlider" min="10" max="500" step="10" value="50">
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:4px;">
+              <span>10 万</span><span>100 万</span><span>300 万</span><span>500 万</span>
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="font-size:14px; font-weight:800; margin-bottom:8px;">🧭 你的风险承受能力</div>
+            <div class="pill-row" id="simRiskRow" style="margin-bottom:0;">
+              <button class="pill-btn" type="button" data-r="safe">怕亏求稳</button>
+              <button class="pill-btn active" type="button" data-r="bal">稳中求进</button>
+              <button class="pill-btn" type="button" data-r="agg">能扛波动</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:14px; font-weight:800; margin-bottom:8px;">🌤️ 你觉得 2027 年会怎样？</div>
+            <div class="pill-row" id="simSceneRow" style="margin-bottom:0;">
+              <button class="pill-btn active" type="button" data-s="base">大概率：再加 2 次息</button>
+              <button class="pill-btn" type="button" data-s="bad">最坏：油价破百再猛加</button>
+              <button class="pill-btn" type="button" data-s="good">好消息：中东缓和停加</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:15px; font-weight:900; margin-bottom:12px;" id="simResultTitle">推荐分散示意（共 50 万元）</div>
+          <div id="simBars"></div>
+          <div class="advice-pair">
+            <div class="advice-do" id="simDo"></div>
+            <div class="advice-dont" id="simDont"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: SIGNALS & AVOID LIST -->
+  <section class="sec" id="s-signals">
+    <div class="sec-tag">第 5 步 · 行动清单</div>
+    <h2>普通人 2027 年盯紧这 4 盏“红绿灯” + 3 条保命底线</h2>
+    <p class="sec-sub">不用天天看复杂 K 线，只要关注这 4 个看得懂的大信号，就能判断市场什么时候从“挨打”转向“吃肉”。</p>
+
+    <div class="sig-grid">
+      <div class="sig-card">
+        <div class="sig-light light-red"></div>
+        <div>
+          <div style="font-weight:900; font-size:15px;">信号 1：国际油价能否跌回 $75 以下（目前 $90.48）</div>
+          <div style="font-size:13px; color:var(--ink-2); margin-top:4px;">油价是本轮二次加息的“总开关”。油价居高不下，欧美就不敢停手；一旦中东局势降温、油价回落至 $75 下方，加息警报就会大幅解除。</div>
+        </div>
+      </div>
+      <div class="sig-card">
+        <div class="sig-light light-red"></div>
+        <div>
+          <div style="font-weight:900; font-size:15px;">信号 2：美国 10 年期国债利率能否跌破 4.5%（目前 4.98%）</div>
+          <div style="font-size:13px; color:var(--ink-2); margin-top:4px;">这是全球资产的“重力线”。站上 5% 时，黄金、成长股、港股都被死死压着；只有它掉头跌破 4.5%，这些跌深的资产才迎来顺风。</div>
+        </div>
+      </div>
+      <div class="sig-card">
+        <div class="sig-light light-amber"></div>
+        <div>
+          <div style="font-weight:900; font-size:15px;">信号 3：2027年1月10日 中美贸易休战是否延期</div>
+          <div style="font-size:13px; color:var(--ink-2); margin-top:4px;">当前中美正磋商延期。若顺利延长，配合国内“适度宽松”降准降息预期，A股与港股将迎来重要情绪修复窗口。</div>
+        </div>
+      </div>
+      <div class="sig-card">
+        <div class="sig-light light-blue"></div>
+        <div>
+          <div style="font-weight:900; font-size:15px;">信号 4：2027年1月27日 美联储新年首场议息</div>
+          <div style="font-size:13px; color:var(--ink-2); margin-top:4px;">目前市场给出 85.8% 的概率会再加息 0.25%。重点不是加不加，而是美联储会不会放出“下半年到此为止”的口风。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="avoid-grid">
+      <div class="avoid-card">
+        <h4>🚫 避坑 1：千万别借高息钱炒股/投资</h4>
+        <p>现在海外高风险企业借钱利息已经飙上天（垃圾债利差飙至 13.8%），2028–2029 更是企业还债高峰（$345B→$500B）。普通人加杠杆，一点波动就会被迫割肉。</p>
+      </div>
+      <div class="avoid-card">
+        <h4>🚫 避坑 2：别迷信“60%股票 + 40%长债”躺赢</h4>
+        <p>过去低通胀时代，股票跌、长债涨能互相兜底；但在高通胀加息期，股债会一起跌！手里必须留一部分<strong>短期现金/货基</strong>和少量<strong>抗通胀实物资产</strong>当安全垫。</p>
+      </div>
+      <div class="avoid-card">
+        <h4>🚫 避坑 3：跌多了别一把梭哈，分批定投更稳</h4>
+        <p>像黄金（年内 -16%）、港股（-15%）虽然跌出性价比，但加息还没彻底结束，抄底抄在半山腰很折磨人。用“分 6–12 个月慢慢买”代替一次押注。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>数据基准日：2026年12月18日 · 离线零依赖单文件 HTML5 交互版 · 基于机构版 v3.0 实证数据转译</span>
+    <span>免责声明：本报告仅为宏观科普与理财思路演示，不构成任何具体投资建议。</span>
+  </footer>
+</main>
+
+<script>
+(function() {
+  // ==================== 1. WATER POOL CANVAS ANIMATION ====================
+  var POOL_MODES = {
+    now: {
+      waterLevel: 0.48,
+      temp: 78,
+      fedFlow: 0.15,
+      cnFlow: 0.85,
+      heat: 0.85,
+      title: '现在（2026.12）：欧美拧紧水龙头，油价在底下猛烧水',
+      lead: '欧美日把“放水龙头”拧紧（加息），资金水位下降；同时油价大涨把池水烧得很烫（通胀反弹），逼着央行不敢松手。只有中国一侧的水龙头还在放水。',
+      p1: '🔥 <strong>为什么黄金和比特币今年大跌？</strong>因为水池水位变浅，且存现金拿无风险高息太香，不生息的资产被抽水。',
+      p2: '⛽ <strong>为什么石油和能源股大涨？</strong>因为它们就是池底那根“加热棒”，物价越热它们赚得越多。',
+      p3: '🇨🇳 <strong>为什么中国反着来？</strong>国内物价很低（0.6%），需要放水刺激消费，所以中债走牛、存款利息越来越低。'
+    },
+    hikeMore: {
+      waterLevel: 0.30,
+      temp: 92,
+      fedFlow: 0.05,
+      cnFlow: 0.90,
+      heat: 1.0,
+      title: '压力情景（2027再猛加）：水位抽干，只剩现金和能源抗打',
+      lead: '如果油价冲破 $100 逼着美联储 2027 年再加息 3 次到近 5%，全球资金水位会进一步下降，高负债企业和加密资产承压最大。',
+      p1: '💵 <strong>谁最安全？</strong>短期高息货币基金、美元短债、以及国内国债，先保住本金不挨打。',
+      p2: '⚠️ <strong>谁最危险？</strong>借了很多钱的垃圾债公司、高估值题材股、高杠杆加密货币。',
+      p3: '🧭 <strong>普通人策略：</strong>多留现金过冬，耐心等高利率把经济和通胀彻底压凉。'
+    },
+    coolDown: {
+      waterLevel: 0.72,
+      temp: 38,
+      fedFlow: 0.75,
+      cnFlow: 0.75,
+      heat: 0.20,
+      title: '转机情景（油价熄火）：停止加息，跌深的资产迎来春天',
+      lead: '一旦中东缓和、油价跌回 $75 以下，池底加热棒关掉，欧美停止加息并酝酿降息，水池重新注满活水。',
+      p1: '🥇 <strong>谁反弹最快？</strong>此前被高实际利率砸惨的黄金、长债、以及估值偏低的港股与科技成长股。',
+      p2: '🏠 <strong>民生好消息：</strong>居高不下的美国房贷（7.15%）开始回落，全球消费与购房压力减轻。',
+      p3: '🧭 <strong>普通人策略：</strong>把之前囤着的短债/货基，逐步切换回股债与黄金资产。'
+    }
+  };
+
+  var activePoolMode = 'now';
+  var curLevel = 0.48;
+  var curHeat = 0.85;
+  var bubbles = [];
+  for (var i = 0; i < 28; i++) {
+    bubbles.push({ x: Math.random(), y: Math.random(), r: 2 + Math.random() * 4, s: 0.004 + Math.random() * 0.008 });
+  }
+
+  var canvas = document.getElementById('poolCanvas');
+  var ctx = canvas.getContext('2d');
+  var rafId = null;
+
+  function resizePool() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var rect = canvas.getBoundingClientRect();
+    canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+    canvas.height = Math.floor(310 * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resizePool);
+
+  function updatePoolText() {
+    var m = POOL_MODES[activePoolMode];
+    document.getElementById('poolTitle').textContent = m.title;
+    document.getElementById('poolLead').textContent = m.lead;
+    document.getElementById('poolP1').innerHTML = m.p1;
+    document.getElementById('poolP2').innerHTML = m.p2;
+    document.getElementById('poolP3').innerHTML = m.p3;
+  }
+
+  var tick = 0;
+  function drawPool() {
+    tick += 0.04;
+    var m = POOL_MODES[activePoolMode];
+    curLevel += (m.waterLevel - curLevel) * 0.06;
+    curHeat += (m.heat - curHeat) * 0.06;
+
+    var w = canvas.getBoundingClientRect().width || 560;
+    var h = 310;
+    ctx.clearRect(0, 0, w, h);
+
+    // Tank frame
+    var tx = 36, ty = 74, tw = w - 72, th = 190;
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(tx, ty, tw, th, 14) : ctx.rect(tx, ty, tw, th);
+    ctx.fill();
+    ctx.stroke();
+
+    // Faucets on top
+    var leftFx = tx + tw * 0.24;
+    var rightFx = tx + tw * 0.76;
+
+    // Fed Faucet
+    ctx.fillStyle = m.fedFlow < 0.3 ? '#e11d48' : '#0f766e';
+    ctx.fillRect(leftFx - 22, 18, 44, 24);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(m.fedFlow < 0.3 ? '美欧日:紧' : '美欧日:松', leftFx, 34);
+
+    // China Faucet
+    ctx.fillStyle = '#0f766e';
+    ctx.fillRect(rightFx - 24, 18, 48, 24);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('中国:放水', rightFx, 34);
+
+    // Water streams
+    var waterTop = ty + th * (1 - curLevel);
+    ctx.strokeStyle = 'rgba(37, 99, 235, 0.45)';
+    ctx.lineWidth = 2 + m.fedFlow * 8;
+    ctx.beginPath();
+    ctx.moveTo(leftFx, 42);
+    ctx.lineTo(leftFx, waterTop);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(15, 118, 110, 0.55)';
+    ctx.lineWidth = 2 + m.cnFlow * 8;
+    ctx.beginPath();
+    ctx.moveTo(rightFx, 42);
+    ctx.lineTo(rightFx, waterTop);
+    ctx.stroke();
+
+    // Water body with wave
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(tx + 1, ty + 1, tw - 2, th - 2);
+    ctx.clip();
+
+    var grad = ctx.createLinearGradient(0, waterTop, 0, ty + th);
+    if (curHeat > 0.6) {
+      grad.addColorStop(0, 'rgba(59, 130, 246, 0.38)');
+      grad.addColorStop(1, 'rgba(245, 158, 11, 0.36)');
+    } else {
+      grad.addColorStop(0, 'rgba(14, 165, 233, 0.38)');
+      grad.addColorStop(1, 'rgba(16, 185, 129, 0.32)');
+    }
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(tx, ty + th);
+    for (var x = tx; x <= tx + tw; x += 12) {
+      var wy = waterTop + Math.sin(x * 0.03 + tick * 1.4) * 4;
+      ctx.lineTo(x, wy);
+    }
+    ctx.lineTo(tx + tw, ty + th);
+    ctx.closePath();
+    ctx.fill();
+
+    // Rising inflation bubbles
+    ctx.fillStyle = curHeat > 0.6 ? 'rgba(239, 68, 68, 0.38)' : 'rgba(14, 165, 233, 0.3)';
+    bubbles.forEach(function(b) {
+      b.y -= b.s * (0.4 + curHeat * 1.6);
+      if (b.y < 0) { b.y = 1; b.x = Math.random(); }
+      var bx = tx + 14 + b.x * (tw - 28);
+      var by = waterTop + b.y * (ty + th - waterTop);
+      if (by > waterTop + 4) {
+        ctx.beginPath();
+        ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+
+    // Floating asset badges
+    var floats = [
+      { lbl: '⛽原油', x: 0.16, yOff: curHeat > 0.6 ? -14 : 18, bg: '#fef3c7', fg: '#92400e' },
+      { lbl: '💵货基', x: 0.38, yOff: curLevel < 0.55 ? -10 : 12, bg: '#dbeafe', fg: '#1e40af' },
+      { lbl: '🥇黄金', x: 0.62, yOff: curLevel < 0.55 ? 24 : -14, bg: '#ffe4e6', fg: '#9f1239' },
+      { lbl: '₿加密', x: 0.84, yOff: curLevel < 0.55 ? 34 : -16, bg: '#ede9fe', fg: '#5b21b6' }
+    ];
+    floats.forEach(function(fl, idx) {
+      var fx = tx + fl.x * tw;
+      var fy = Math.min(ty + th - 20, Math.max(ty + 22, waterTop + fl.yOff + Math.sin(tick + idx) * 4));
+      ctx.fillStyle = fl.bg;
+      ctx.strokeStyle = 'rgba(15,23,42,0.12)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(fx - 30, fy - 12, 60, 24, 12) : ctx.rect(fx - 30, fy - 12, 60, 24);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = fl.fg;
+      ctx.font = 'bold 11.5px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(fl.lbl, fx, fy + 4);
+    });
+    ctx.restore();
+
+    // Bottom heater bar (Oil / Inflation)
+    var heatColor = curHeat > 0.6 ? '#ef4444' : '#10b981';
+    ctx.fillStyle = heatColor;
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(tx + 30, ty + th + 10, tw - 60, 22, 11) : ctx.rect(tx + 30, ty + th + 10, tw - 60, 22);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(curHeat > 0.6 ? '🔥 池底加热棒：中东高油价 ($90+) 持续推高通胀' : '❄️ 加热棒降温：油价回落至 $75 下方，通胀缓解', w / 2, ty + th + 25);
+
+    rafId = requestAnimationFrame(drawPool);
+  }
+
+  document.getElementById('poolControls').addEventListener('click', function(e) {
+    var btn = e.target.closest('button[data-mode]');
+    if (!btn) return;
+    activePoolMode = btn.getAttribute('data-mode');
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(b) { b.classList.toggle('active', b === btn); });
+    updatePoolText();
+  });
+
+  // ==================== 2. ASSET WINNERS & LOSERS ====================
+  var ASSETS = [
+    { name: '⛽ 国际原油 / 能源股', cat: 'win', badge: '+49.6% / +32.9%', bClass: 'badge-up', price: '布伦特原油 $90.48/桶', why: '中东局势推高油价，能源板块拿下今年美股行业第一名，是最直接的抗通胀资产。', tip: '👉 定位：对冲通胀的盾牌，但油价波动极快，只适合小仓位配置。' },
+    { name: '🇯🇵 日本股市（日经225）', cat: 'win', badge: '+20.15% YTD', bClass: 'badge-up', price: '60,482 点', why: '走出 30 年通缩、企业盈利改善，哪怕日本央行年内连加 3 次息到 1.50%，日股依然领跑全球。', tip: '👉 定位：顺周期赢家，但需留意日元升值带来的短期波动。' },
+    { name: '💻 美股科技龙头（纳指100）', cat: 'win', badge: '+9.29% YTD', bClass: 'badge-up', price: '27,827 点（标普 +5.87%）', why: 'AI 算力建设今年狂投 1 万亿美元（明年 1.4 万亿），头部科技巨头靠真利润硬扛住了高利率。', tip: '👉 定位：长期核心配置，但估值不便宜，适合定投而非追高。' },
+    { name: '💵 美元货基 / 短期美债', cat: 'safe', badge: '年化约 4.0%', bClass: 'badge-safe', price: '全球囤资 $8.07 万亿', why: '几乎零风险还能拿近 4% 的利息，是二次加息周期里最舒服的“资金避风港”。', tip: '👉 定位：稳健压舱石，进可攻退可守，等好机会再分批抄底。' },
+    { name: '🇨🇳 中国国债 / 高股息红利', cat: 'safe', badge: '10Y 收益率 1.52%', bClass: 'badge-safe', price: '30Y 国债 1.98%', why: '国内物价温和且政策适度宽松，买国债和稳健高股息资产，性价比明显跑赢银行定存。', tip: '👉 定位：人民币家庭理财主力底仓，追求稳稳的幸福。' },
+    { name: '💱 人民币汇率（稳健意外）', cat: 'safe', badge: '6.7060', bClass: 'badge-safe', price: '11月贸易顺差 $1175亿', why: '虽然中美利差倒挂很深，但中国出口赚回来的巨额顺差稳稳托住了人民币汇率。', tip: '👉 定位：无需恐慌性换汇，按实际留学、消费或分散需求配置即可。' },
+    { name: '🥇 现货黄金', cat: 'lose', badge: '-15.85% YoY', bClass: 'badge-down', price: '$3,655/盎司（曾冲高 $5,608）', why: '不是黄金不好，而是美国扣除通胀后的真实利息高达 2.86%，存现金太香，把不生息的黄金砸下来了。', tip: '👉 定位：跌出了长期配置价值，但别一次买满，等利率见顶信号分批接。' },
+    { name: '📉 A股（沪深300）/ 港股', cat: 'lose', badge: '-14.2% / -14.9%', bClass: 'badge-down', price: '沪深300 3,991 · 恒指 22,007', why: '国内消费修复偏慢，加上美债近 5% 高息吸走外资，市场正等待 2027年1月10日贸易休战延期等催化。', tip: '👉 定位：便宜但缺催化剂，优选高股息或分批定投宽基，忌借钱抄底。' },
+    { name: '₿ 比特币 / 加密货币', cat: 'lose', badge: '-48.20% YTD', bClass: 'badge-down', price: '$47,032（以太坊 -49%）', why: '对全球流动性最敏感的“高弹资产”，欧美二次加息直接抽干投机资金，跌幅居全品类之首。', tip: '👉 定位：高风险品种，利率没明确转鸽前，普通人尽量少碰或极轻仓。' }
+  ];
+
+  var activeCat = 'all';
+  function renderAssets() {
+    var list = activeCat === 'all' ? ASSETS : ASSETS.filter(function(a) { return a.cat === activeCat; });
+    document.getElementById('assetGrid').innerHTML = list.map(function(a) {
+      return '<div class="asset-card">' +
+        '<div class="asset-top"><span class="asset-name">' + a.name + '</span><span class="asset-badge ' + a.bClass + '">' + a.badge + '</span></div>' +
+        '<div class="asset-price">参考价：' + a.price + '</div>' +
+        '<div class="asset-why">' + a.why + '</div>' +
+        '<div class="asset-tip">' + a.tip + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  document.getElementById('assetFilters').addEventListener('click', function(e) {
+    var btn = e.target.closest('button[data-cat]');
+    if (!btn) return;
+    activeCat = btn.getAttribute('data-cat');
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(b) { b.classList.toggle('active', b === btn); });
+    renderAssets();
+  });
+
+  // ==================== 3. HISTORY STORIES ====================
+  var STORIES = {
+    s1979: {
+      what: '1970年代两次中东石油危机把油价打上天。美联储第一次加息后降得太早，结果通胀卷土重来，被迫由沃尔克暴力“二次加息”到 20%，彻底把通胀打服。',
+      end: '在二次加息中途，股票和长债都很惨，只有现金和大宗商品抗打；但一旦利率彻底见顶、开始降息，美股和美债开启了长达 40 年的大牛市。',
+      lesson: '跟 2026 年底最像！在“二次加息”还在半山腰时，手里多留高息现金+一点抗通胀资产，千万别急着押注立刻大降息。'
+    },
+    s1994: {
+      what: '1994 年美国经济很强，美联储为了防止通胀失控，一年内突然把利率翻倍（3%→6%），把市场打得措手不及。',
+      end: '1994 年当年长债跌得很惨，股市横盘震荡；但因为经济没衰退、科技革命（互联网）爆发，1995 年一停止加息，纳斯达克迎来了史诗级大涨。',
+      lesson: '只要 AI 科技盈利还在增长、经济没崩盘，二次加息造成的回调往往是后面布局优质科技龙头的黄金坑。'
+    },
+    s2006: {
+      what: '2004–2006 年美联储连续 17 次小步加息，把利率从 1% 抬到 5.25%。加息期间大家觉得“经济好着呢，房价还在涨”。',
+      end: '高利率的威力延迟了 1–2 年才爆发：借了高息房贷和次级债的人还不起钱，2007–2008 年集中暴雷。',
+      lesson: '现在同样如此！2028–2029 年美国有近 $845B 高收益债集中到期，远离资质差的高息垃圾债和网红高收益理财。'
+    },
+    s2024jp: {
+      what: '过去几十年全世界的机构都喜欢借“几乎零利息的日元”去买美股和加密币。2024 年 8 月日本央行意外加息，逼着大家紧急卖股票还日元。',
+      end: '短短几天全球股市闪崩、日经单日暴跌 12%，等恐慌情绪释放后才逐步企稳。',
+      lesson: '2026 年 12 月 18 日日本利率已经加到 1.50%（31 年新高），明年全球市场随时可能出现类似“急跌急涨”，不加杠杆就能平安熬过去。'
+    }
+  };
+
+  var activeStory = 's1979';
+  function renderStory() {
+    var s = STORIES[activeStory];
+    document.getElementById('storyDetail').innerHTML =
+      '<div class="story-col"><div class="story-col-lbl">📖 当年发生了什么</div><div class="story-col-txt">' + s.what + '</div></div>' +
+      '<div class="story-col"><div class="story-col-lbl">🏁 后来怎么收场</div><div class="story-col-txt">' + s.end + '</div></div>' +
+      '<div class="story-col"><div class="story-col-lbl">💡 给 2027 普通人的启发</div><div class="story-col-txt">' + s.lesson + '</div></div>';
+  }
+
+  document.getElementById('storyTabs').addEventListener('click', function(e) {
+    var btn = e.target.closest('button[data-story]');
+    if (!btn) return;
+    activeStory = btn.getAttribute('data-story');
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(b) { b.classList.toggle('active', b === btn); });
+    renderStory();
+  });
+
+  // ==================== 4. FAMILY WALLET SIMULATOR ====================
+  var simAmt = 50;
+  var simRisk = 'bal';
+  var simScene = 'base';
+
+  var BASE_WEIGHTS = {
+    safe: { cash: 45, bond: 35, real: 10, eq: 10 },
+    bal:  { cash: 30, bond: 25, real: 15, eq: 30 },
+    agg:  { cash: 15, bond: 15, real: 20, eq: 50 }
+  };
+
+  function renderSim() {
+    var w = Object.assign({}, BASE_WEIGHTS[simRisk]);
+    if (simScene === 'bad') {
+      w.cash += 10; w.real += 5; w.eq = Math.max(5, w.eq - 10); w.bond = Math.max(10, w.bond - 5);
+    } else if (simScene === 'good') {
+      w.cash = Math.max(10, w.cash - 10); w.eq += 10;
+    }
+    var sum = w.cash + w.bond + w.real + w.eq;
+    var items = [
+      { name: '💵 高息现金 / 货币基金（随时能用、稳拿利息）', pct: Math.round(w.cash / sum * 100), color: '#2563eb' },
+      { name: '🇨🇳 国内国债 / 稳健高股息（人民币压舱石）', pct: Math.round(w.bond / sum * 100), color: '#0f766e' },
+      { name: '⛽🥇 能源 / 黄金分批定投（防通胀 + 跌深布局）', pct: Math.round(w.real / sum * 100), color: '#d97706' },
+      { name: '📈 全球优质股票宽基定投（美日AI龙头 + 低位中概/A股）', pct: 0, color: '#7c3aed' }
+    ];
+    items[3].pct = 100 - items[0].pct - items[1].pct - items[2].pct;
+
+    document.getElementById('amtDisplay').textContent = simAmt + ' 万元';
+    document.getElementById('simResultTitle').textContent = '推荐分散示意（共 ' + simAmt + ' 万元）';
+    document.getElementById('simBars').innerHTML = items.map(function(it) {
+      var money = (simAmt * it.pct / 100).toFixed(1);
+      return '<div class="alloc-bar-row">' +
+        '<div class="alloc-bar-head"><span>' + it.name + '</span><span style="font-family:var(--font-mono); color:' + it.color + ';">' + it.pct + '%（约 ' + money + ' 万）</span></div>' +
+        '<div class="alloc-track"><div class="alloc-fill" style="width:' + it.pct + '%; background:' + it.color + ';"></div></div>' +
+      '</div>';
+    }).join('');
+
+    var doText = simScene === 'bad'
+      ? '✅ <strong>现在最该做：</strong>把一半以上资金放进短久期现金和国债里“躲风暴”，静待高利率把市场砸出黄金坑。'
+      : (simScene === 'good'
+        ? '✅ <strong>现在最该做：</strong>趁利率筑顶前，按月定投此前被错杀的黄金、科技宽基与高股息权益资产。'
+        : '✅ <strong>现在最该做：</strong>采用“现金/国债打底 + 能源黄金防通胀 + 股票分批定投”的哑铃策略，不赌单边。');
+    var dontText = simRisk === 'safe'
+      ? '🚫 <strong>千万别踩的坑：</strong>别为了多赚 2% 利息去买高风险企业债或来路不明的“高息定融”。'
+      : '🚫 <strong>千万别踩的坑：</strong>别在美联储 1 月议息前加杠杆一把梭哈，留足现金才能在急跌时睡得着觉。';
+
+    document.getElementById('simDo').innerHTML = doText;
+    document.getElementById('simDont').innerHTML = dontText;
+  }
+
+  document.getElementById('amtSlider').addEventListener('input', function(e) {
+    simAmt = parseInt(e.target.value, 10) || 50;
+    renderSim();
+  });
+  document.getElementById('simRiskRow').addEventListener('click', function(e) {
+    var btn = e.target.closest('button[data-r]');
+    if (!btn) return;
+    simRisk = btn.getAttribute('data-r');
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(b) { b.classList.toggle('active', b === btn); });
+    renderSim();
+  });
+  document.getElementById('simSceneRow').addEventListener('click', function(e) {
+    var btn = e.target.closest('button[data-s]');
+    if (!btn) return;
+    simScene = btn.getAttribute('data-s');
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(b) { b.classList.toggle('active', b === btn); });
+    renderSim();
+  });
+
+  // Init
+  updatePoolText();
+  renderAssets();
+  renderStory();
+  renderSim();
+  resizePool();
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(drawPool);
+})();
+</script>
+</body>
+</html>

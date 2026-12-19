@@ -11,6 +11,16 @@
       "tags": ["Macro", "Fed", "BoJ", "PBOC", "Equities", "Real Estate", "Oil", "Gold", "Crypto"],
       "docs": [
         {
+          "id": "global-rate-cycle-plain-guide-2026",
+          "title": "一文看懂 2026 全球加息：普通人的钱袋子怎么放？（通俗动画版）",
+          "summary": "基于 v3.0 机构实证数据转译的零术语白话交互版：用“冷热水龙头与池底加热棒”Canvas 动画讲透二次加息与中美反向政策，配套 9 类常见资产红黑榜、4 个通俗历史故事、家庭闲钱配置计算器与 2027 盯盘红绿灯避坑清单。",
+          "category": "animation",
+          "format": "html",
+          "path": "projects/macro-research/reports/global-rate-cycle-plain-guide-2026.html",
+          "date": "2026-12-18",
+          "featured": true
+        },
+        {
           "id": "global-rate-cycle-all-assets-2026",
           "title": "全球加息周期阶段研判、以史为鉴与全品类资产配置动画报告 v3.0 机构深度版（2026年12月）",
           "summary": "截至 2026 年 12 月 18 日 8 大交互模块全景研报：覆盖全球 11 大央行利率矩阵、10Y 实际利率 2.86% 拆解与 CCC 1,380bp 信用断层、HTML5 Canvas 宏观粒子传导沙盘、美债 2023–2027E 收益率曲线变形动画、2027 FOMC 8次会议路径（1月加息概率 85.8%）、中美 -346bp 利差与汇率 6.71 极化专题、$1.92T 企业到期墙与 $1.0T 美国联邦净利息雷达及 6×6 跨资产相关性热力图。",
