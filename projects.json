@@ -8,8 +8,18 @@
       "name": "全球宏观与大类资产深度研究",
       "description": "基于多维度 Swarm 调研的宏观央行政策、利率周期、股债汇商品（石油/黄金）及中美地产民生交互式动画研报库。",
       "status": "active",
-      "tags": ["Macro", "Fed", "PBOC", "Equities", "Real Estate", "Oil", "Gold"],
+      "tags": ["Macro", "Fed", "BoJ", "PBOC", "Equities", "Real Estate", "Oil", "Gold", "Crypto"],
       "docs": [
+        {
+          "id": "global-rate-cycle-all-assets-2026",
+          "title": "全球加息周期阶段研判、以史为鉴与全品类资产配置动画报告（2026年12月）",
+          "summary": "截至 2026 年 12 月 18 日 3 路 Swarm 深度实证：覆盖全球 11 大央行利率矩阵（美联储 4.00%–4.25%、欧央行 2.75%、日本央行 1.50% 年内 3 连加、仅 PBOC 宽松）、交互式 6 象限全球利率周期时钟动画、1973–2024 六轮历史周期三阶段回测与日元套息平仓警示、全品类 30 项资产极化图谱及 2027 三情景压力推演。",
+          "category": "animation",
+          "format": "html",
+          "path": "projects/macro-research/reports/global-rate-cycle-all-assets-2026.html",
+          "date": "2026-12-18",
+          "featured": true
+        },
         {
           "id": "interest-rate-cycle-2026",
           "title": "全球加息降息周期全景深度分析（含石油与黄金专题）",
